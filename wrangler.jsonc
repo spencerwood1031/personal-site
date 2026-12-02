@@ -1,0 +1,12 @@
+// Cloudflare deploy settings: the whole repo is served as a static site, and worker.js
+// answers only /api/... requests (the FPL team lookup on the FPL xPTS tab).
+{
+  "name": "personal-site",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
