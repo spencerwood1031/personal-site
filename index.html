@@ -375,6 +375,7 @@
   .fpl-table .cap { color: var(--red); font-weight: 700; font-size: 11px; margin-left: 6px; }
   .fpl-table .up { color: #1a7f37; } .fpl-table .down { color: var(--red); }
   .fpl-note { margin-top: 22px; font-size: 13px; }
+  .lc { text-transform: none; }
 </style>
 </head>
 <body>
@@ -416,7 +417,7 @@
       <a href="#books" data-tab="books">Bookshelf</a>
       <a href="#photography" data-tab="photography">Photography</a>
       <a href="#quotes" data-tab="quotes">Commonplace Book</a>
-      <a href="#fpl" data-tab="fpl">FPL xPts</a>
+      <a href="#fpl" data-tab="fpl">FPL <span class="lc">x</span>Pts</a>
     </nav>
   </aside>
 
@@ -564,7 +565,7 @@
     <!-- FPL xPts: numbers come from data/fpl.json, rebuilt every few hours by .github/workflows/fpl.yml -->
     <section id="fpl">
       <div class="fpl-head">
-        <h2 style="margin:0">Expected points from xG and xA</h2>
+        <h2 style="margin:0">Expected points from <span class="lc">x</span>G and <span class="lc">x</span>A</h2>
         <select id="fpl-gw" aria-label="Gameweek"></select>
       </div>
       <div id="fpl-view"><p>Loading…</p></div>
@@ -1121,9 +1122,9 @@
         `<td class="${d > 0.05 ? "up" : d < -0.05 ? "down" : ""}">${signed(d)}</td></tr>`;
     }).join("");
     fplView.innerHTML =
-      `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>xPts</span></div><div><b>${g.pts}</b><span>Actual</span></div>` +
+      `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span><span class="lc">x</span>Pts</span></div><div><b>${g.pts}</b><span>Actual</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div></div>` +
-      `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th>xG</th><th>xA</th><th>xPts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th><span class="lc">x</span>G</th><th><span class="lc">x</span>A</th><th><span class="lc">x</span>Pts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>` +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
       (g.hits ? `<p class="fpl-note">Transfer hits: −${g.hits} (not in the totals above)</p>` : "");
   }
