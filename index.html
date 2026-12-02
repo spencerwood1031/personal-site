@@ -384,7 +384,6 @@
   .fpl-two tr.exp td { border-top: 0; padding-top: 0; opacity: 0.8; }
   .fpl-two tbody.bench td { opacity: 0.45; }
   .fpl-two tbody.bench-first tr.act td { border-top: 2px solid var(--red); }
-  .fpl-two .z { opacity: 0.35; }
   .fpl-ranks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -8px 0 22px; font-size: 13px; }
   .fpl-ranks b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 4px; }
   .fpl-ranks em { font-style: normal; opacity: 0.7; }
@@ -1184,7 +1183,7 @@
   // Show only the categories that score something for someone this gameweek
   // Core columns always show; pens, own goals and other only when someone has them
   const usedCats = ps => FPL_CATS.filter(([c]) => !["pen", "og", "oth"].includes(c) || ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
-  const ptsCell = v => v === 0 ? '<span class="z">0</span>' : Number.isInteger(v) ? v : v.toFixed(1);
+  const ptsCell = v => Number.isInteger(v) ? v : v.toFixed(1);
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
     return `<tr class="act">${lead}<td class="kind">Actual</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td><b>${at}</b></td><td rowspan="2" class="${diffCls(d)}">${signed(d)}</td></tr>` +
