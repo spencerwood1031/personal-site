@@ -84,8 +84,58 @@ def gameweek(gw, players):
             "xa": round(float(s["expected_assists"]), 2),
             "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 1), "pts": a,
         })
+    eh = picks["entry_history"]
     return {"gw": gw, "chip": picks.get("active_chip"), "players": rows,
-            "xpts": round(tx, 1), "pts": ta, "hits": picks["entry_history"]["event_transfers_cost"]}
+            "xpts": round(tx, 1), "pts": ta, "hits": eh["event_transfers_cost"],
+            "overall_rank": eh.get("overall_rank"), "total": eh.get("total_points")}
+
+
+def rank_for_total(target, total_players):
+    """Estimated overall rank for a season total: where that many real points sits in the
+    Overall league (314) standings right now. Binary search over its 50-per-page standings."""
+    cache = {}
+
+    def page(n):
+        if n not in cache:
+            cache[n] = get(f"leagues-classic/314/standings/?page_standings={n}")["standings"]["results"]
+        return cache[n]
+
+    lo, hi = 1, max(1, math.ceil(total_players / 50))
+    while lo < hi:  # first page whose last entry is at or below the target
+        mid = (lo + hi) // 2
+        res = page(mid)
+        if res and res[-1]["total"] > target:
+            lo = mid + 1
+        else:
+            hi = mid
+    for e in page(lo):
+        if e["total"] <= target:
+            return e["rank"]
+    return total_players
+
+
+def add_usa_rank(gws):
+    """USA (country league) rank at the time of each gameweek. The API only gives the current
+    and previous gameweek's rank, so older values are carried over from the last fpl.json."""
+    try:
+        prev = {g["gw"]: g.get("usa_rank") for g in json.loads(OUT.read_text())["gameweeks"]}
+    except Exception:
+        prev = {}
+    for g in gws:
+        g["usa_rank"] = prev.get(g["gw"])
+    try:
+        entry = get(f"entry/{TEAM_ID}/")
+        names = {entry.get("player_region_name"), "USA"}
+        lg = next((l for l in entry["leagues"]["classic"] if l["name"] in names), None)
+    except Exception as e:
+        print("USA rank skipped:", e)
+        return
+    if not lg or not gws:
+        return
+    if lg.get("entry_rank"):
+        gws[-1]["usa_rank"] = lg["entry_rank"]
+    if len(gws) > 1 and lg.get("entry_last_rank"):
+        gws[-2]["usa_rank"] = lg["entry_last_rank"]
 
 
 def main():
@@ -99,8 +149,18 @@ def main():
         except urllib.error.HTTPError as e:
             if e.code != 404:  # 404 = team didn't exist yet that gameweek
                 raise
+    add_usa_rank(gws)
+    expected = None
+    if gws:
+        xtotal = sum(g["xpts"] - g["hits"] for g in gws)
+        try:
+            expected = {"gw": gws[-1]["gw"], "xtotal": round(xtotal, 1),
+                        "rank": rank_for_total(xtotal, boot["total_players"])}
+        except Exception as e:  # never let the estimate break the page data
+            print("Expected rank skipped:", e)
     OUT.write_text(json.dumps({
         "team_id": TEAM_ID,
+        "expected_rank": expected,
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "gameweeks": gws,
     }, indent=1) + "\n")
