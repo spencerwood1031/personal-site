@@ -94,30 +94,6 @@ def gameweek(gw, players, teams, elements):
             "overall_rank": eh.get("overall_rank"), "total": eh.get("total_points")}
 
 
-def rank_for_total(target, total_players):
-    """Estimated overall rank for a season total: where that many real points sits in the
-    Overall league (314) standings right now. Binary search over its 50-per-page standings."""
-    cache = {}
-
-    def page(n):
-        if n not in cache:
-            cache[n] = get(f"leagues-classic/314/standings/?page_standings={n}")["standings"]["results"]
-        return cache[n]
-
-    lo, hi = 1, max(1, math.ceil(total_players / 50))
-    while lo < hi:  # first page whose last entry is at or below the target
-        mid = (lo + hi) // 2
-        res = page(mid)
-        if res and res[-1]["total"] > target:
-            lo = mid + 1
-        else:
-            hi = mid
-    for e in page(lo):
-        if e["total"] <= target:
-            return e["rank"]
-    return total_players
-
-
 def write_shared(boot, players, teams, live):
     """Compact files the page uses to work out any visitor's team in the browser:
     data/fpl-players.json (names, photo codes, clubs, positions) and
@@ -163,17 +139,8 @@ def main():
         except urllib.error.HTTPError as e:
             if e.code != 404:  # 404 = team didn't exist yet that gameweek
                 raise
-    expected = None
-    if gws:
-        xtotal = sum(g["xpts"] - g["hits"] for g in gws)
-        try:
-            expected = {"gw": gws[-1]["gw"], "xtotal": round(xtotal, 1),
-                        "rank": rank_for_total(xtotal, boot["total_players"])}
-        except Exception as e:  # never let the estimate break the page data
-            print("Expected rank skipped:", e)
     OUT.write_text(json.dumps({
         "team_id": TEAM_ID,
-        "expected_rank": expected,
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "gameweeks": gws,
     }, indent=1) + "\n")

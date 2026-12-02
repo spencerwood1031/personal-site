@@ -7,7 +7,6 @@ const FPL = "https://fantasy.premierleague.com/api/";
 const ALLOWED = [
   [/^entry\/\d{1,10}\/$/, 300],                          // team name and summary
   [/^entry\/\d{1,10}\/event\/\d{1,2}\/picks\/$/, 300],    // a team's picks for one gameweek
-  [/^leagues-classic\/314\/standings\/$/, 900],          // overall standings (for the expected rank)
 ];
 
 export default {
@@ -21,11 +20,7 @@ export default {
     const rule = ALLOWED.find(([re]) => re.test(path));
     if (!rule) return json({ error: "not allowed" }, 404);
 
-    let query = "";
-    const page = url.searchParams.get("page_standings");
-    if (path.startsWith("leagues-classic/") && page && /^\d{1,7}$/.test(page)) query = `?page_standings=${page}`;
-
-    const res = await fetch(FPL + path + query, {
+    const res = await fetch(FPL + path, {
       headers: { "User-Agent": "Mozilla/5.0" },
       cf: { cacheTtl: rule[1], cacheEverything: true },
     });
