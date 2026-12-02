@@ -391,6 +391,12 @@
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   .fpl-two tbody.bench td { opacity: 0.45; }
   .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
+  .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: -6px 0 20px; font-size: 13px; }
+  .fpl-team #fpl-who { flex-basis: 100%; }
+  .fpl-team input { font: inherit; width: 130px; padding: 5px 8px; color: var(--red); background: none; border: 1px solid var(--red); }
+  .fpl-team button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); background: var(--red); border: 0; padding: 7px 12px; cursor: pointer; }
+  .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
+  .fpl-help { flex-basis: 100%; }
   .fpl-ranks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -8px 0 22px; font-size: 13px; }
   .fpl-ranks b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 4px; }
   .fpl-ranks em { font-style: normal; opacity: 0.7; }
@@ -428,7 +434,7 @@
     .fpl-card b { font-size: 17px; }
     .fpl-card .sub { font-size: 9px; }
   }
-  .lc { text-transform: none; }
+  .lc { text-transform: none !important; }
 </style>
 </head>
 <body>
@@ -621,6 +627,12 @@
         <h2 style="margin:0">Expected points from <span class="lc">x</span>G and <span class="lc">x</span>A</h2>
         <select id="fpl-gw" aria-label="Gameweek"></select>
       </div>
+      <form id="fpl-team" class="fpl-team" autocomplete="off">
+        <span id="fpl-who"></span>
+        <label><span>See your team:</span> <input id="fpl-id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="FPL team ID" aria-label="FPL team ID"></label>
+        <button type="submit">Show</button>
+        <details class="fpl-help"><summary>Where's my ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
+      </form>
       <div id="fpl-view"><p>Loading…</p></div>
       <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
     </section>
@@ -1250,14 +1262,75 @@
     if (c) { fplPick = +c.dataset.i; renderFpl(); }
     else if (m) { fplMode = m.dataset.mode; renderFpl(); }
   });
+  // Any visitor's team: picks come through /api/fpl (worker.js), player stats from the
+  // shared files the GitHub Action writes (data/fpl-players.json, data/fpl-live/<gw>.json)
+  let MINE = null, fplMeta = null;
+  const fplTeams = {}, fplLive = {};
+  const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  async function loadTeam(id) {
+    fplMeta = fplMeta || getJSON("data/fpl-players.json");
+    const meta = await fplMeta;
+    const entry = await getJSON(`/api/fpl/entry/${id}/`).catch(e => {
+      throw new Error(e.message === "404" ? `There's no FPL team with ID ${id}.` : "FPL isn't answering right now. Try again in a minute.");
+    });
+    const gws = meta.gws.filter(gw => gw >= (entry.started_event || 1));
+    const built = await Promise.all(gws.map(async gw => {
+      fplLive[gw] = fplLive[gw] || getJSON(`data/fpl-live/${gw}.json`);
+      const [live, picks] = await Promise.all([fplLive[gw], getJSON(`/api/fpl/entry/${id}/event/${gw}/picks/`).catch(() => null)]);
+      if (!picks) return null;
+      const st = el => live.p[el] || {}, mins = el => st(el).min || 0;
+      const mult = {};
+      picks.picks.forEach(p => { mult[p.element] = p.multiplier; });
+      (picks.automatic_subs || []).forEach(s => { mult[s.element_in] = 1; mult[s.element_out] = 0; });
+      const cap = picks.picks.find(p => p.is_captain)?.element, vice = picks.picks.find(p => p.is_vice_captain)?.element;
+      if (cap && vice && mins(cap) === 0 && mins(vice) > 0) { mult[vice] = mult[cap]; mult[cap] = 0; }
+      let tx = 0, ta = 0;
+      const players = picks.picks.map(p => {
+        const el = p.element, s = st(el), info = meta.players[el] || ["?", null, null, "MID"], m = mult[el];
+        const act = {}, exp = {};
+        FPL_CATS.forEach(([c]) => { act[c] = (s.act || {})[c] || 0; exp[c] = (s.exp || {})[c] || 0; });
+        const xpts = Object.values(exp).reduce((x, v) => x + v, 0), pts = s.pts || 0;
+        if (m) { tx += xpts * m; ta += pts * m; }
+        return { name: info[0], id: el, code: info[1], team: info[2], pos: info[3], mult: m, min: s.min || 0,
+          xg: s.xg || 0, xa: s.xa || 0, xgc: s.xgc || 0, act, exp, xpts, pts };
+      });
+      const eh = picks.entry_history || {};
+      return { gw, chip: picks.active_chip, players, xpts: Math.round(tx * 10) / 10, pts: ta,
+        hits: eh.event_transfers_cost || 0, overall_rank: eh.overall_rank, total: eh.total_points };
+    }));
+    const gameweeks = built.filter(Boolean);
+    if (!gameweeks.length) throw new Error("That team has no gameweeks to show yet.");
+    return { team_id: id, team_name: entry.name, manager: `${entry.player_first_name || ""} ${entry.player_last_name || ""}`.trim(),
+      updated: MINE && MINE.updated, gameweeks };
+  }
+  const fplWho = document.getElementById("fpl-who"), fplId = document.getElementById("fpl-id");
+  document.getElementById("fpl-team").addEventListener("submit", e => {
+    e.preventDefault();
+    const id = fplId.value.replace(/\D/g, "");
+    if (id) location.hash = "#fpl/" + id;
+  });
   async function showFpl() {
-    fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).catch(() => fetch("data/fpl.json?t=" + Date.now()).then(r => r.json())).then(d => (FPL = d)).catch(() => null);
+    fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).catch(() => fetch("data/fpl.json?t=" + Date.now()).then(r => r.json())).then(d => (MINE = d)).catch(() => null);
     await fplLoading;
-    if (!FPL || !FPL.gameweeks.length) { fplView.innerHTML = "<p>The FPL numbers couldn't be loaded.</p>"; return; }
-    if (!fplSel.options.length) {
-      fplSel.innerHTML = FPL.gameweeks.slice().reverse().map(g => `<option value="${g.gw}">Gameweek ${g.gw}</option>`).join("");
+    const m = location.hash.match(/^#fpl\/(\d{1,10})/), id = m ? +m[1] : null;
+    let d = MINE;
+    if (id && (!MINE || id !== MINE.team_id)) {
+      if (FPL?.team_id !== id) fplView.innerHTML = `<p>Loading team ${id}…</p>`;
+      fplTeams[id] = fplTeams[id] || loadTeam(id).catch(e => { delete fplTeams[id]; return { error: e.message }; });
+      d = await fplTeams[id];
+      if ((location.hash.match(/^#fpl\/(\d{1,10})/) || [])[1] !== String(id)) return;  // moved on meanwhile
+    }
+    if (!d || d.error || !d.gameweeks.length) { fplView.innerHTML = `<p>${esc(d?.error || "The FPL numbers couldn't be loaded.")}</p>`; return; }
+    fplWho.innerHTML = d === MINE ? "Showing Spencer's team." :
+      `Showing <b>${esc(d.team_name)}</b>${d.manager ? " (" + esc(d.manager) + ")" : ""}. <a href="#fpl">Back to Spencer's team</a>`;
+    if (FPL !== d) {
+      FPL = d; fplPick = null;
+      fplSel.innerHTML = d.gameweeks.slice().reverse().map(g => `<option value="${g.gw}">Gameweek ${g.gw}</option>`).join("");
+    }
+    if (!fplSel.dataset.on) {
+      fplSel.dataset.on = 1;
       fplSel.addEventListener("change", () => { fplPick = null; renderFpl(); });
-      document.getElementById("fpl-updated").textContent = "Updated " + new Date(FPL.updated.replace("Z", ":00Z")).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
+      if (MINE) document.getElementById("fpl-updated").textContent = "Updated " + new Date(MINE.updated.replace("Z", ":00Z")).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
     }
     renderFpl();
   }
