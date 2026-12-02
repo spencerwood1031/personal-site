@@ -1169,8 +1169,7 @@
     const n = v => v == null ? null : Number(v).toLocaleString("en-US");
     const er = FPL.expected_rank, latest = g.gw === FPL.gameweeks[FPL.gameweeks.length - 1].gw;
     const bits = [];
-    if (g.overall_rank != null) bits.push(`<span><b>${n(g.overall_rank)}</b>Overall rank${latest ? " (live)" : ""}</span>`);
-    if (g.usa_rank != null) bits.push(`<span><b>${n(g.usa_rank)}</b>USA rank${latest ? " (live)" : ""}</span>`);
+    if (g.overall_rank != null) bits.push(`<span><b>${n(g.overall_rank)}</b>Overall rank</span>`);
     if (latest && er && er.rank) bits.push(`<span><b>~${n(er.rank)}</b>${X}Rank <em>(estimate: where ${er.xtotal.toFixed(0)} season ${X}Pts would sit today)</em></span>`);
     return bits.length ? `<div class="fpl-ranks">${bits.join("")}</div>` : "";
   }

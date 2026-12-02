@@ -119,30 +119,6 @@ def rank_for_total(target, total_players):
     return total_players
 
 
-def add_usa_rank(gws):
-    """USA (country league) rank at the time of each gameweek. The API only gives the current
-    and previous gameweek's rank, so older values are carried over from the last fpl.json."""
-    try:
-        prev = {g["gw"]: g.get("usa_rank") for g in json.loads(OUT.read_text())["gameweeks"]}
-    except Exception:
-        prev = {}
-    for g in gws:
-        g["usa_rank"] = prev.get(g["gw"])
-    try:
-        entry = get(f"entry/{TEAM_ID}/")
-        names = {entry.get("player_region_name"), "USA"}
-        lg = next((l for l in entry["leagues"]["classic"] if l["name"] in names), None)
-    except Exception as e:
-        print("USA rank skipped:", e)
-        return
-    if not lg or not gws:
-        return
-    if lg.get("entry_rank"):
-        gws[-1]["usa_rank"] = lg["entry_rank"]
-    if len(gws) > 1 and lg.get("entry_last_rank"):
-        gws[-2]["usa_rank"] = lg["entry_last_rank"]
-
-
 def main():
     boot = get("bootstrap-static/")
     players = {p["id"]: p for p in boot["elements"]}
@@ -155,7 +131,6 @@ def main():
         except urllib.error.HTTPError as e:
             if e.code != 404:  # 404 = team didn't exist yet that gameweek
                 raise
-    add_usa_rank(gws)
     expected = None
     if gws:
         xtotal = sum(g["xpts"] - g["hits"] for g in gws)
