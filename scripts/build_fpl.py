@@ -16,7 +16,6 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "fpl.json"
 GOAL = {1: 10, 2: 6, 3: 5, 4: 4}
 CLEAN_SHEET = {1: 4, 2: 4, 3: 1, 4: 0}
 ASSIST = 3
-DEFCON_THRESHOLD = {1: None, 2: 10, 3: 12, 4: 12}  # 2 pts when reached
 POS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
 
 
@@ -26,37 +25,42 @@ def get(path):
         return json.load(r)
 
 
-def parts(s, pos):
-    """xPts split into pieces. Expected: xG x goal pts, xA x assist pts, chance of a clean sheet
-    (e^-xGC) x CS pts, and -0.5 x xGC for GK/DEF. "other" is what actually happened and is always
-    a whole number: minutes, saves, pen saves, defensive contributions, bonus, cards, pen misses, OGs."""
-    mins = s["minutes"]
-    if mins == 0:
-        return {"xg_pts": 0.0, "xa_pts": 0.0, "xcs_pts": 0.0, "xgc_pts": 0.0, "other": 0}
+# Scoring categories, in table order. FPL's "explain" identifiers map onto them.
+CATS = ["min", "g", "a", "cs", "gc", "sv", "dc", "bon", "cards", "pen", "og"]
+IDENT = {"minutes": "min", "goals_scored": "g", "assists": "a", "clean_sheets": "cs",
+         "goals_conceded": "gc", "saves": "sv", "defensive_contribution": "dc", "bonus": "bon",
+         "yellow_cards": "cards", "red_cards": "cards", "penalties_saved": "pen",
+         "penalties_missed": "pen", "own_goals": "og"}
+
+
+def actual_points(explain):
+    """Actual points by category, straight from FPL's own breakdown (summed over fixtures)."""
+    act = dict.fromkeys(CATS, 0)
+    for fx in explain:
+        for st in fx["stats"]:
+            cat = IDENT.get(st["identifier"], "oth")
+            act[cat] = act.get(cat, 0) + st["points"]
+    return act
+
+
+def expected_points(s, pos, act):
+    """Same categories, with goals, assists, clean sheet and goals conceded swapped for their
+    expected versions. Every other category is copied from the actual points."""
+    exp = dict(act)
+    if s["minutes"] == 0:
+        return {k: 0 for k in exp}
     xg, xa, xgc = (float(s[k]) for k in ("expected_goals", "expected_assists", "expected_goals_conceded"))
-    other = 1 + (1 if mins >= 60 else 0)
-    if pos == 1:
-        other += s["saves"] // 3 + 5 * s["penalties_saved"]
-    t = DEFCON_THRESHOLD[pos]
-    if t and s.get("defensive_contribution", 0) >= t:
-        other += 2
-    other += s["bonus"] - s["yellow_cards"] - 3 * s["red_cards"] - 2 * s["own_goals"] - 2 * s["penalties_missed"]
-    return {
-        "xg_pts": round(xg * GOAL[pos], 2),
-        "xa_pts": round(xa * ASSIST, 2),
-        "xcs_pts": round(math.exp(-xgc) * CLEAN_SHEET[pos], 2) if mins >= 60 else 0.0,
-        "xgc_pts": round(-0.5 * xgc, 2) if pos in (1, 2) else 0.0,
-        "other": other,
-    }
-
-
-def xpts(s, pos):
-    q = parts(s, pos)
-    return q["xg_pts"] + q["xa_pts"] + q["xcs_pts"] + q["xgc_pts"] + q["other"]
+    exp["g"] = round(xg * GOAL[pos], 2)
+    exp["a"] = round(xa * ASSIST, 2)
+    exp["cs"] = round(math.exp(-xgc) * CLEAN_SHEET[pos], 2) if s["minutes"] >= 60 else 0
+    exp["gc"] = round(-0.5 * xgc, 2) if pos in (1, 2) else 0
+    return exp
 
 
 def gameweek(gw, players, teams):
-    live = {e["id"]: e["stats"] for e in get(f"event/{gw}/live/")["elements"]}
+    elements = get(f"event/{gw}/live/")["elements"]
+    live = {e["id"]: e["stats"] for e in elements}
+    explain = {e["id"]: e.get("explain", []) for e in elements}
     picks = get(f"entry/{TEAM_ID}/event/{gw}/picks/")
     mult = {p["element"]: p["multiplier"] for p in picks["picks"]}
     for sub in picks.get("automatic_subs", []):
@@ -70,7 +74,12 @@ def gameweek(gw, players, teams):
     for p in picks["picks"]:
         el, m = p["element"], mult[p["element"]]
         pl, s = players[el], live[el]
-        x, a = xpts(s, pl["element_type"]), s["total_points"]
+        act, a = actual_points(explain[el]), s["total_points"]
+        if sum(act.values()) != a:  # FPL added something we don't have a category for
+            act["oth"] = act.get("oth", 0) + a - sum(act.values())
+            print(f"GW{gw} {pl['web_name']}: points not in explain, shown as Other")
+        exp = expected_points(s, pl["element_type"], act)
+        x = sum(exp.values())
         if m:
             tx += x * m
             ta += a * m
@@ -78,7 +87,7 @@ def gameweek(gw, players, teams):
             "name": pl["web_name"], "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
-            "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 2), "pts": a,
+            "xgc": round(float(s["expected_goals_conceded"]), 2), "act": act, "exp": exp, "xpts": round(x, 2), "pts": a,
         })
     eh = picks["entry_history"]
     return {"gw": gw, "chip": picks.get("active_chip"), "players": rows,
