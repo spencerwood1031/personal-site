@@ -382,6 +382,7 @@
   .fpl-two td.who .pos { display: block; font-weight: 400; margin-top: 2px; }
   .fpl-two td.kind { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
   .fpl-two tr.exp td { border-top: 0; padding-top: 0; opacity: 0.8; }
+  .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   .fpl-two tbody.bench td { opacity: 0.45; }
   .fpl-two tbody.bench-first tr.act td { border-top: 2px solid var(--red); }
   .fpl-ranks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -8px 0 22px; font-size: 13px; }
@@ -1185,7 +1186,7 @@
   const ptsCell = v => Number.isInteger(v) ? v : v.toFixed(1);
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
-    return `<tr class="act">${lead}<td class="kind">Actual</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td><b>${at}</b></td><td rowspan="2" class="${diffCls(d)}">${signed(d)}</td></tr>` +
+    return `<tr class="act">${lead}<td class="kind">Actual</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td><b>${at}</b></td><td rowspan="2" class="pm ${diffCls(d)}">${signed(d)}</td></tr>` +
       `<tr class="exp"><td class="kind">Expected</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}<td><b>${xt.toFixed(1)}</b></td></tr>`;
   }
   const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th>${cats.map(([, l, tip]) => `<th title="${tip}">${l}</th>`).join("")}<th>Total</th><th>+/−</th></tr></thead>`;
