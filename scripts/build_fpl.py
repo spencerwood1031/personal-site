@@ -57,8 +57,7 @@ def expected_points(s, pos, act):
     return exp
 
 
-def gameweek(gw, players, teams):
-    elements = get(f"event/{gw}/live/")["elements"]
+def gameweek(gw, players, teams, elements):
     live = {e["id"]: e["stats"] for e in elements}
     explain = {e["id"]: e.get("explain", []) for e in elements}
     picks = get(f"entry/{TEAM_ID}/event/{gw}/picks/")
@@ -119,15 +118,48 @@ def rank_for_total(target, total_players):
     return total_players
 
 
+def write_shared(boot, players, teams, live):
+    """Compact files the page uses to work out any visitor's team in the browser:
+    data/fpl-players.json (names, photo codes, clubs, positions) and
+    data/fpl-live/<gw>.json (each player's minutes, xG, xA, xGC, and actual and expected
+    points by category, for players who played or scored)."""
+    (OUT.parent / "fpl-live").mkdir(exist_ok=True)
+    (OUT.parent / "fpl-players.json").write_text(json.dumps({
+        "gws": sorted(live), "total_players": boot["total_players"],
+        "players": {el: [pl["web_name"], pl["code"], teams.get(pl["team"]), POS[pl["element_type"]]]
+                    for el, pl in players.items()},
+    }, separators=(",", ":"), ensure_ascii=False) + "\n")
+    for gw, elements in live.items():
+        out = {}
+        for e in elements:
+            el, s = e["id"], e["stats"]
+            if el not in players:
+                continue
+            act = actual_points(e.get("explain", []))
+            if s["total_points"] != sum(act.values()):
+                act["oth"] = act.get("oth", 0) + s["total_points"] - sum(act.values())
+            if not s["minutes"] and not any(act.values()):
+                continue
+            exp = expected_points(s, players[el]["element_type"], act)
+            out[el] = {"min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
+                       "xa": round(float(s["expected_assists"]), 2),
+                       "xgc": round(float(s["expected_goals_conceded"]), 2), "pts": s["total_points"],
+                       "act": {k: v for k, v in act.items() if v}, "exp": {k: v for k, v in exp.items() if v}}
+        (OUT.parent / "fpl-live" / f"{gw}.json").write_text(
+            json.dumps({"gw": gw, "p": out}, separators=(",", ":")) + "\n")
+
+
 def main():
     boot = get("bootstrap-static/")
     players = {p["id"]: p for p in boot["elements"]}
     teams = {t["id"]: t["name"] for t in boot["teams"]}
     started = [e["id"] for e in boot["events"] if e["finished"] or e["is_current"]]
+    live = {gw: get(f"event/{gw}/live/")["elements"] for gw in started}
+    write_shared(boot, players, teams, live)
     gws = []
     for gw in started:
         try:
-            gws.append(gameweek(gw, players, teams))
+            gws.append(gameweek(gw, players, teams, live[gw]))
         except urllib.error.HTTPError as e:
             if e.code != 404:  # 404 = team didn't exist yet that gameweek
                 raise

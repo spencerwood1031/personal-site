@@ -19,7 +19,7 @@ jobs:
       - run: python3 scripts/build_fpl.py
       - name: Commit if the numbers changed
         run: |
-          git add data/fpl.json
+          git add data/fpl.json data/fpl-players.json data/fpl-live
           # Ignore the timestamp line so an unchanged gameweek doesn't make a new commit
           if git diff --cached -I '"updated"' --quiet; then
             echo "No change"; exit 0
