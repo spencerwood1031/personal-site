@@ -405,7 +405,7 @@
   .fpl-team input { font: inherit; width: 130px; padding: 5px 8px; color: var(--red); background: none; border: 1px solid var(--red); }
   .fpl-team button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); background: var(--red); border: 0; padding: 7px 12px; cursor: pointer; }
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
-  .fpl-help { flex-basis: 100%; font-size: 12px; }
+  .fpl-help { margin-top: 14px; font-size: 13px; }
   .fpl-help[open] summary { margin-bottom: 6px; }
   .fpl-modes { display: flex; gap: 18px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-modes button { font: inherit; color: var(--red); background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 3px; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
@@ -638,10 +638,10 @@
         <span id="fpl-who"></span>
         <label><span>See your team</span> <input id="fpl-id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="FPL Team ID" aria-label="FPL Team ID"></label>
         <button type="submit">Show</button>
-        <details class="fpl-help"><summary>Where's my ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
       </form>
       <div id="fpl-view"><p>Loading…</p></div>
       <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
+      <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
     </section>
   </main>
 
