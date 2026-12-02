@@ -5,7 +5,7 @@
   "xtotal": 790.2,
   "rank": 697712
  },
- "updated": "2026-12-02T22:39Z",
+ "updated": "2026-12-02T23:29Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -616,8 +616,7 @@
    "pts": 74,
    "hits": 0,
    "overall_rank": 279827,
-   "total": 74,
-   "usa_rank": null
+   "total": 74
   },
   {
    "gw": 2,
@@ -1228,8 +1227,7 @@
    "pts": 110,
    "hits": 0,
    "overall_rank": 112355,
-   "total": 184,
-   "usa_rank": null
+   "total": 184
   },
   {
    "gw": 3,
@@ -1840,8 +1838,7 @@
    "pts": 42,
    "hits": 0,
    "overall_rank": 390143,
-   "total": 226,
-   "usa_rank": null
+   "total": 226
   },
   {
    "gw": 4,
@@ -2452,8 +2449,7 @@
    "pts": 85,
    "hits": 0,
    "overall_rank": 349993,
-   "total": 311,
-   "usa_rank": null
+   "total": 311
   },
   {
    "gw": 5,
@@ -3064,8 +3060,7 @@
    "pts": 50,
    "hits": 0,
    "overall_rank": 363364,
-   "total": 361,
-   "usa_rank": null
+   "total": 361
   },
   {
    "gw": 6,
@@ -3676,8 +3671,7 @@
    "pts": 88,
    "hits": 0,
    "overall_rank": 104244,
-   "total": 449,
-   "usa_rank": null
+   "total": 449
   },
   {
    "gw": 7,
@@ -4288,8 +4282,7 @@
    "pts": 69,
    "hits": 0,
    "overall_rank": 131613,
-   "total": 518,
-   "usa_rank": null
+   "total": 518
   },
   {
    "gw": 8,
@@ -4900,8 +4893,7 @@
    "pts": 58,
    "hits": 0,
    "overall_rank": 66561,
-   "total": 576,
-   "usa_rank": null
+   "total": 576
   },
   {
    "gw": 9,
@@ -5512,8 +5504,7 @@
    "pts": 84,
    "hits": 0,
    "overall_rank": 11706,
-   "total": 660,
-   "usa_rank": null
+   "total": 660
   },
   {
    "gw": 10,
@@ -6124,8 +6115,7 @@
    "pts": 71,
    "hits": 0,
    "overall_rank": 9327,
-   "total": 731,
-   "usa_rank": null
+   "total": 731
   },
   {
    "gw": 11,
@@ -6736,8 +6726,7 @@
    "pts": 35,
    "hits": 0,
    "overall_rank": 12092,
-   "total": 766,
-   "usa_rank": null
+   "total": 766
   },
   {
    "gw": 12,
@@ -7348,8 +7337,7 @@
    "pts": 49,
    "hits": 0,
    "overall_rank": 21321,
-   "total": 815,
-   "usa_rank": 842
+   "total": 815
   },
   {
    "gw": 13,
@@ -7960,8 +7948,7 @@
    "pts": 45,
    "hits": 0,
    "overall_rank": 23750,
-   "total": 815,
-   "usa_rank": 1106
+   "total": 815
   }
  ]
 }
