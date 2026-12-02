@@ -70,7 +70,8 @@ def gameweek(gw, players):
         rows.append({
             "name": pl["web_name"], "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
-            "xa": round(float(s["expected_assists"]), 2), "xpts": round(x, 1), "pts": a,
+            "xa": round(float(s["expected_assists"]), 2),
+            "xgc": round(float(s["expected_goals_conceded"]), 2), "xpts": round(x, 1), "pts": a,
         })
     return {"gw": gw, "chip": picks.get("active_chip"), "players": rows,
             "xpts": round(tx, 1), "pts": ta, "hits": picks["entry_history"]["event_transfers_cost"]}

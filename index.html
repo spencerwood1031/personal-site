@@ -569,7 +569,7 @@
         <select id="fpl-gw" aria-label="Gameweek"></select>
       </div>
       <div id="fpl-view"><p>Loading…</p></div>
-      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the opposition's xG. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain counted double; bench not counted. <span id="fpl-updated"></span></p>
+      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain counted double; bench not counted. <span id="fpl-updated"></span></p>
     </section>
   </main>
 
@@ -1118,13 +1118,13 @@
       const cls = bench ? "bench" + (firstBench ? " bench-first" : "") : "";
       if (bench) firstBench = false;
       return `<tr class="${cls}"><td>${esc(p.name)}${tag(p.mult)}</td><td class="pos">${esc(p.pos)}</td><td>${p.min}</td>` +
-        `<td>${p.xg.toFixed(2)}</td><td>${p.xa.toFixed(2)}</td><td><b>${p.xpts.toFixed(1)}</b></td><td>${p.pts}</td>` +
+        `<td>${p.xg.toFixed(2)}</td><td>${p.xa.toFixed(2)}</td><td>${p.xgc == null ? "–" : p.xgc.toFixed(2)}</td><td><b>${p.xpts.toFixed(1)}</b></td><td>${p.pts}</td>` +
         `<td class="${d > 0.05 ? "up" : d < -0.05 ? "down" : ""}">${signed(d)}</td></tr>`;
     }).join("");
     fplView.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span><span class="lc">x</span>Pts</span></div><div><b>${g.pts}</b><span>Actual</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div></div>` +
-      `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th><span class="lc">x</span>G</th><th><span class="lc">x</span>A</th><th><span class="lc">x</span>Pts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th><span class="lc">x</span>G</th><th><span class="lc">x</span>A</th><th><span class="lc">x</span>GC</th><th><span class="lc">x</span>Pts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>` +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
       (g.hits ? `<p class="fpl-note">Transfer hits: −${g.hits} (not in the totals above)</p>` : "");
   }
