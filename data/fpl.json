@@ -5,7 +5,7 @@
   "xtotal": 790.3,
   "rank": 697713
  },
- "updated": "2026-12-02T22:27Z",
+ "updated": "2026-12-02T22:29Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -13,6 +13,8 @@
    "players": [
     {
      "name": "Raya",
+     "id": 1,
+     "code": 154561,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -27,6 +29,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 80,
@@ -41,6 +45,8 @@
     },
     {
      "name": "Maguire",
+     "id": 418,
+     "code": 95658,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -55,6 +61,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -69,6 +77,8 @@
     },
     {
      "name": "Shaw",
+     "id": 423,
+     "code": 106760,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -83,6 +93,8 @@
     },
     {
      "name": "B.Fernandes",
+     "id": 426,
+     "code": 141746,
      "pos": "MID",
      "mult": 2,
      "min": 90,
@@ -97,6 +109,8 @@
     },
     {
      "name": "Szoboszlai",
+     "id": 368,
+     "code": 424876,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -111,6 +125,8 @@
     },
     {
      "name": "E.Le F\u00e9e",
+     "id": 542,
+     "code": 484420,
      "pos": "MID",
      "mult": 1,
      "min": 79,
@@ -125,6 +141,8 @@
     },
     {
      "name": "Isak",
+     "id": 379,
+     "code": 219168,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -139,6 +157,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -153,6 +173,8 @@
     },
     {
      "name": "Calvert-Lewin",
+     "id": 346,
+     "code": 177815,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -167,6 +189,8 @@
     },
     {
      "name": "Kelleher",
+     "id": 82,
+     "code": 200720,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -181,6 +205,8 @@
     },
     {
      "name": "Anderson",
+     "id": 481,
+     "code": 215379,
      "pos": "MID",
      "mult": 1,
      "min": 62,
@@ -195,6 +221,8 @@
     },
     {
      "name": "Lacroix",
+     "id": 200,
+     "code": 437499,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -209,6 +237,8 @@
     },
     {
      "name": "Ndiaye",
+     "id": 237,
+     "code": 440993,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -235,6 +265,8 @@
    "players": [
     {
      "name": "Raya",
+     "id": 1,
+     "code": 154561,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -249,6 +281,8 @@
     },
     {
      "name": "Maguire",
+     "id": 418,
+     "code": 95658,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -263,6 +297,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -277,6 +313,8 @@
     },
     {
      "name": "Shaw",
+     "id": 423,
+     "code": 106760,
      "pos": "DEF",
      "mult": 1,
      "min": 72,
@@ -291,6 +329,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -305,6 +345,8 @@
     },
     {
      "name": "B.Fernandes",
+     "id": 426,
+     "code": 141746,
      "pos": "MID",
      "mult": 2,
      "min": 90,
@@ -319,6 +361,8 @@
     },
     {
      "name": "Szoboszlai",
+     "id": 368,
+     "code": 424876,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -333,6 +377,8 @@
     },
     {
      "name": "Ndiaye",
+     "id": 237,
+     "code": 440993,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -347,6 +393,8 @@
     },
     {
      "name": "Isak",
+     "id": 379,
+     "code": 219168,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -361,6 +409,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -375,6 +425,8 @@
     },
     {
      "name": "Calvert-Lewin",
+     "id": 346,
+     "code": 177815,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -389,6 +441,8 @@
     },
     {
      "name": "Kelleher",
+     "id": 82,
+     "code": 200720,
      "pos": "GK",
      "mult": 0,
      "min": 90,
@@ -403,6 +457,8 @@
     },
     {
      "name": "E.Le F\u00e9e",
+     "id": 542,
+     "code": 484420,
      "pos": "MID",
      "mult": 0,
      "min": 89,
@@ -417,6 +473,8 @@
     },
     {
      "name": "Lacroix",
+     "id": 200,
+     "code": 437499,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -431,6 +489,8 @@
     },
     {
      "name": "Anderson",
+     "id": 481,
+     "code": 215379,
      "pos": "MID",
      "mult": 0,
      "min": 81,
@@ -457,6 +517,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -471,6 +533,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 66,
@@ -485,6 +549,8 @@
     },
     {
      "name": "Ajer",
+     "id": 87,
+     "code": 191866,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -499,6 +565,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 1,
      "min": 76,
@@ -513,6 +581,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -527,6 +597,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -541,6 +613,8 @@
     },
     {
      "name": "Cherki",
+     "id": 399,
+     "code": 466052,
      "pos": "MID",
      "mult": 1,
      "min": 65,
@@ -555,6 +629,8 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "id": 565,
+     "code": 513545,
      "pos": "MID",
      "mult": 1,
      "min": 45,
@@ -569,6 +645,8 @@
     },
     {
      "name": "Szoboszlai",
+     "id": 368,
+     "code": 424876,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -583,6 +661,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -597,6 +677,8 @@
     },
     {
      "name": "Wissa",
+     "id": 464,
+     "code": 216646,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -611,6 +693,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -625,6 +709,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -639,6 +725,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 0,
      "min": 90,
@@ -653,6 +741,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -679,6 +769,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -693,6 +785,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -707,6 +801,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -721,6 +817,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -735,6 +833,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -749,6 +849,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -763,6 +865,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 2,
      "min": 90,
@@ -777,6 +881,8 @@
     },
     {
      "name": "Szoboszlai",
+     "id": 368,
+     "code": 424876,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -791,6 +897,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 1,
      "min": 83,
@@ -805,6 +913,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -819,6 +929,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -833,6 +945,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -847,6 +961,8 @@
     },
     {
      "name": "Wissa",
+     "id": 464,
+     "code": 216646,
      "pos": "FWD",
      "mult": 0,
      "min": 90,
@@ -861,6 +977,8 @@
     },
     {
      "name": "Ajer",
+     "id": 87,
+     "code": 191866,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -875,6 +993,8 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "id": 565,
+     "code": 513545,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -901,6 +1021,8 @@
    "players": [
     {
      "name": "Donnarumma",
+     "id": 384,
+     "code": 204936,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -915,6 +1037,8 @@
     },
     {
      "name": "Hall",
+     "id": 449,
+     "code": 487838,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -929,6 +1053,8 @@
     },
     {
      "name": "Gvardiol",
+     "id": 391,
+     "code": 477424,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -943,6 +1069,8 @@
     },
     {
      "name": "Mu\u00f1oz",
+     "id": 201,
+     "code": 247348,
      "pos": "DEF",
      "mult": 1,
      "min": 82,
@@ -957,6 +1085,8 @@
     },
     {
      "name": "Saka",
+     "id": 12,
+     "code": 223340,
      "pos": "MID",
      "mult": 1,
      "min": 80,
@@ -971,6 +1101,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -985,6 +1117,8 @@
     },
     {
      "name": "Dewsbury-Hall",
+     "id": 236,
+     "code": 215413,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -999,6 +1133,8 @@
     },
     {
      "name": "Gibbs-White",
+     "id": 480,
+     "code": 222531,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1013,6 +1149,8 @@
     },
     {
      "name": "Calvert-Lewin",
+     "id": 346,
+     "code": 177815,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -1027,6 +1165,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -1041,6 +1181,8 @@
     },
     {
      "name": "Barry",
+     "id": 249,
+     "code": 586309,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -1055,6 +1197,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -1069,6 +1213,8 @@
     },
     {
      "name": "Muharemovi\u0107",
+     "id": 334,
+     "code": 522047,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -1083,6 +1229,8 @@
     },
     {
      "name": "O'Shea",
+     "id": 304,
+     "code": 216616,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -1097,6 +1245,8 @@
     },
     {
      "name": "Slater",
+     "id": 290,
+     "code": 243413,
      "pos": "MID",
      "mult": 0,
      "min": 77,
@@ -1123,6 +1273,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -1137,6 +1289,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 81,
@@ -1151,6 +1305,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1165,6 +1321,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 1,
      "min": 67,
@@ -1179,6 +1337,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1193,6 +1353,8 @@
     },
     {
      "name": "Ajer",
+     "id": 87,
+     "code": 191866,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1207,6 +1369,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 87,
@@ -1221,6 +1385,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 83,
@@ -1235,6 +1401,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 79,
@@ -1249,6 +1417,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 1,
      "min": 71,
@@ -1263,6 +1433,8 @@
     },
     {
      "name": "Wissa",
+     "id": 464,
+     "code": 216646,
      "pos": "FWD",
      "mult": 1,
      "min": 77,
@@ -1277,6 +1449,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -1291,6 +1465,8 @@
     },
     {
      "name": "Szoboszlai",
+     "id": 368,
+     "code": 424876,
      "pos": "MID",
      "mult": 0,
      "min": 0,
@@ -1305,6 +1481,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 0,
      "min": 87,
@@ -1319,6 +1497,8 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "id": 565,
+     "code": 513545,
      "pos": "MID",
      "mult": 0,
      "min": 38,
@@ -1345,6 +1525,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -1359,6 +1541,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1373,6 +1557,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1387,6 +1573,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1401,6 +1589,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1415,6 +1605,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1429,6 +1621,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1443,6 +1637,8 @@
     },
     {
      "name": "Szoboszlai",
+     "id": 368,
+     "code": 424876,
      "pos": "MID",
      "mult": 1,
      "min": 31,
@@ -1457,6 +1653,8 @@
     },
     {
      "name": "Wissa",
+     "id": 464,
+     "code": 216646,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -1471,6 +1669,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -1485,6 +1685,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -1499,6 +1701,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -1513,6 +1717,8 @@
     },
     {
      "name": "Ajer",
+     "id": 87,
+     "code": 191866,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -1527,6 +1733,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -1541,6 +1749,8 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "id": 565,
+     "code": 513545,
      "pos": "MID",
      "mult": 0,
      "min": 45,
@@ -1567,6 +1777,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -1581,6 +1793,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 22,
@@ -1595,6 +1809,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1609,6 +1825,8 @@
     },
     {
      "name": "Ajer",
+     "id": 87,
+     "code": 191866,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1623,6 +1841,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1637,6 +1857,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 79,
@@ -1651,6 +1873,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1665,6 +1889,8 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "id": 565,
+     "code": 513545,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1679,6 +1905,8 @@
     },
     {
      "name": "Manzambi",
+     "id": 53,
+     "code": 614071,
      "pos": "MID",
      "mult": 1,
      "min": 65,
@@ -1693,6 +1921,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -1707,6 +1937,8 @@
     },
     {
      "name": "Wissa",
+     "id": 464,
+     "code": 216646,
      "pos": "FWD",
      "mult": 1,
      "min": 13,
@@ -1721,6 +1953,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -1735,6 +1969,8 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "id": 165,
+     "code": 475168,
      "pos": "FWD",
      "mult": 0,
      "min": 0,
@@ -1749,6 +1985,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -1763,6 +2001,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -1789,6 +2029,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -1803,6 +2045,8 @@
     },
     {
      "name": "Ajer",
+     "id": 87,
+     "code": 191866,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1817,6 +2061,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1831,6 +2077,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -1845,6 +2093,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1859,6 +2109,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1873,6 +2125,8 @@
     },
     {
      "name": "Tavernier",
+     "id": 68,
+     "code": 201658,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -1887,6 +2141,8 @@
     },
     {
      "name": "Manzambi",
+     "id": 53,
+     "code": 614071,
      "pos": "MID",
      "mult": 1,
      "min": 65,
@@ -1901,6 +2157,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -1915,6 +2173,8 @@
     },
     {
      "name": "Barry",
+     "id": 249,
+     "code": 586309,
      "pos": "FWD",
      "mult": 1,
      "min": 79,
@@ -1929,6 +2189,8 @@
     },
     {
      "name": "N.Jackson",
+     "id": 166,
+     "code": 517052,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -1943,6 +2205,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -1957,6 +2221,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 0,
      "min": 83,
@@ -1971,6 +2237,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 0,
      "min": 71,
@@ -1985,6 +2253,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -2011,6 +2281,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -2025,6 +2297,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 68,
@@ -2039,6 +2313,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 2,
      "min": 90,
@@ -2053,6 +2329,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 1,
      "min": 81,
@@ -2067,6 +2345,8 @@
     },
     {
      "name": "Van Hecke",
+     "id": 112,
+     "code": 469142,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2081,6 +2361,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2095,6 +2377,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2109,6 +2393,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2123,6 +2409,8 @@
     },
     {
      "name": "Tavernier",
+     "id": 68,
+     "code": 201658,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2137,6 +2425,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -2151,6 +2441,8 @@
     },
     {
      "name": "Barry",
+     "id": 249,
+     "code": 586309,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -2165,6 +2457,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -2179,6 +2473,8 @@
     },
     {
      "name": "N.Jackson",
+     "id": 166,
+     "code": 517052,
      "pos": "FWD",
      "mult": 0,
      "min": 85,
@@ -2193,6 +2489,8 @@
     },
     {
      "name": "Manzambi",
+     "id": 53,
+     "code": 614071,
      "pos": "MID",
      "mult": 0,
      "min": 77,
@@ -2207,6 +2505,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -2233,6 +2533,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -2247,6 +2549,8 @@
     },
     {
      "name": "Calafiori",
+     "id": 8,
+     "code": 466075,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2261,6 +2565,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2275,6 +2581,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2289,6 +2597,8 @@
     },
     {
      "name": "Van Hecke",
+     "id": 112,
+     "code": 469142,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2303,6 +2613,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2317,6 +2629,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2331,6 +2645,8 @@
     },
     {
      "name": "Tavernier",
+     "id": 68,
+     "code": 201658,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2345,6 +2661,8 @@
     },
     {
      "name": "Gomez",
+     "id": 127,
+     "code": 514254,
      "pos": "MID",
      "mult": 1,
      "min": 79,
@@ -2359,6 +2677,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -2373,6 +2693,8 @@
     },
     {
      "name": "N.Jackson",
+     "id": 166,
+     "code": 517052,
      "pos": "FWD",
      "mult": 1,
      "min": 72,
@@ -2387,6 +2709,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -2401,6 +2725,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -2415,6 +2741,8 @@
     },
     {
      "name": "Barry",
+     "id": 249,
+     "code": 586309,
      "pos": "FWD",
      "mult": 0,
      "min": 68,
@@ -2429,6 +2757,8 @@
     },
     {
      "name": "Manzambi",
+     "id": 53,
+     "code": 614071,
      "pos": "MID",
      "mult": 0,
      "min": 59,
@@ -2455,6 +2785,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -2469,6 +2801,8 @@
     },
     {
      "name": "Muharemovi\u0107",
+     "id": 334,
+     "code": 522047,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2483,6 +2817,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2497,6 +2833,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 2,
      "min": 90,
@@ -2511,6 +2849,8 @@
     },
     {
      "name": "Van Hecke",
+     "id": 112,
+     "code": 469142,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2525,6 +2865,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2539,6 +2881,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2553,6 +2897,8 @@
     },
     {
      "name": "Tavernier",
+     "id": 68,
+     "code": 201658,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2567,6 +2913,8 @@
     },
     {
      "name": "Gro\u00df",
+     "id": 124,
+     "code": 60307,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2581,6 +2929,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 1,
      "min": 90,
@@ -2595,6 +2945,8 @@
     },
     {
      "name": "N.Jackson",
+     "id": 166,
+     "code": 517052,
      "pos": "FWD",
      "mult": 1,
      "min": 82,
@@ -2609,6 +2961,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -2623,6 +2977,8 @@
     },
     {
      "name": "Barry",
+     "id": 249,
+     "code": 586309,
      "pos": "FWD",
      "mult": 0,
      "min": 90,
@@ -2637,6 +2993,8 @@
     },
     {
      "name": "Konsa",
+     "id": 31,
+     "code": 199798,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
@@ -2651,6 +3009,8 @@
     },
     {
      "name": "Manzambi",
+     "id": 53,
+     "code": 614071,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -2677,6 +3037,8 @@
    "players": [
     {
      "name": "Verbruggen",
+     "id": 109,
+     "code": 489639,
      "pos": "GK",
      "mult": 1,
      "min": 90,
@@ -2691,6 +3053,8 @@
     },
     {
      "name": "Gabriel",
+     "id": 4,
+     "code": 226597,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2705,6 +3069,8 @@
     },
     {
      "name": "Van Hecke",
+     "id": 112,
+     "code": 469142,
      "pos": "DEF",
      "mult": 1,
      "min": 0,
@@ -2719,6 +3085,8 @@
     },
     {
      "name": "Jacquet",
+     "id": 362,
+     "code": 606702,
      "pos": "DEF",
      "mult": 1,
      "min": 90,
@@ -2733,6 +3101,8 @@
     },
     {
      "name": "Rogers",
+     "id": 40,
+     "code": 244850,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2747,6 +3117,8 @@
     },
     {
      "name": "Palmer",
+     "id": 154,
+     "code": 244851,
      "pos": "MID",
      "mult": 1,
      "min": 90,
@@ -2761,6 +3133,8 @@
     },
     {
      "name": "Tavernier",
+     "id": 68,
+     "code": 201658,
      "pos": "MID",
      "mult": 1,
      "min": 28,
@@ -2775,6 +3149,8 @@
     },
     {
      "name": "Manzambi",
+     "id": 53,
+     "code": 614071,
      "pos": "MID",
      "mult": 1,
      "min": 84,
@@ -2789,6 +3165,8 @@
     },
     {
      "name": "Haaland",
+     "id": 411,
+     "code": 223094,
      "pos": "FWD",
      "mult": 2,
      "min": 90,
@@ -2803,6 +3181,8 @@
     },
     {
      "name": "N.Jackson",
+     "id": 166,
+     "code": 517052,
      "pos": "FWD",
      "mult": 1,
      "min": 73,
@@ -2817,6 +3197,8 @@
     },
     {
      "name": "Barry",
+     "id": 249,
+     "code": 586309,
      "pos": "FWD",
      "mult": 1,
      "min": 81,
@@ -2831,6 +3213,8 @@
     },
     {
      "name": "Dubravka",
+     "id": 497,
+     "code": 67089,
      "pos": "GK",
      "mult": 0,
      "min": 0,
@@ -2845,6 +3229,8 @@
     },
     {
      "name": "De Cuyper",
+     "id": 115,
+     "code": 465730,
      "pos": "DEF",
      "mult": 0,
      "min": 69,
@@ -2859,6 +3245,8 @@
     },
     {
      "name": "Gro\u00df",
+     "id": 124,
+     "code": 60307,
      "pos": "MID",
      "mult": 0,
      "min": 90,
@@ -2873,6 +3261,8 @@
     },
     {
      "name": "Muharemovi\u0107",
+     "id": 334,
+     "code": 522047,
      "pos": "DEF",
      "mult": 0,
      "min": 90,
