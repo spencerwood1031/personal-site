@@ -1182,7 +1182,8 @@
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
   // Show only the categories that score something for someone this gameweek
-  const usedCats = ps => FPL_CATS.filter(([c]) => ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
+  // Core columns always show; pens, own goals and other only when someone has them
+  const usedCats = ps => FPL_CATS.filter(([c]) => !["pen", "og", "oth"].includes(c) || ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
   const ptsCell = v => v === 0 ? '<span class="z">0</span>' : Number.isInteger(v) ? v : v.toFixed(1);
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
