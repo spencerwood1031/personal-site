@@ -357,6 +357,24 @@
     .q-find { grid-template-columns: minmax(0, 1fr); }
     .q-head { font-size: 24px; }
   }
+
+  /* FPL xPts */
+  .fpl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .fpl-head select { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
+  .fpl-total { display: flex; gap: 36px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 2px solid var(--red); }
+  .fpl-total b { display: block; font-size: 38px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
+  .fpl-total span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fpl-wrap { overflow-x: auto; }
+  .fpl-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .fpl-table th { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: right; padding: 0 0 8px 12px; }
+  .fpl-table td { text-align: right; padding: 7px 0 7px 12px; border-top: 1px solid var(--soft); white-space: nowrap; }
+  .fpl-table th:first-child, .fpl-table td:first-child { text-align: left; padding-left: 0; }
+  .fpl-table tr.bench td { opacity: 0.45; }
+  .fpl-table tr.bench-first td { border-top: 2px solid var(--red); }
+  .fpl-table .pos { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .fpl-table .cap { color: var(--red); font-weight: 700; font-size: 11px; margin-left: 6px; }
+  .fpl-table .up { color: #1a7f37; } .fpl-table .down { color: var(--red); }
+  .fpl-note { margin-top: 22px; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -398,6 +416,7 @@
       <a href="#books" data-tab="books">Bookshelf</a>
       <a href="#photography" data-tab="photography">Photography</a>
       <a href="#quotes" data-tab="quotes">Commonplace Book</a>
+      <a href="#fpl" data-tab="fpl">FPL xPts</a>
     </nav>
   </aside>
 
@@ -540,6 +559,16 @@
         <a href="#quotes/archive" data-q="archive">Full Archive</a>
       </div>
       <div id="q-view"></div>
+    </section>
+
+    <!-- FPL xPts: numbers come from data/fpl.json, rebuilt every few hours by .github/workflows/fpl.yml -->
+    <section id="fpl">
+      <div class="fpl-head">
+        <h2 style="margin:0">Expected points from xG and xA</h2>
+        <select id="fpl-gw" aria-label="Gameweek"></select>
+      </div>
+      <div id="fpl-view"><p>Loading…</p></div>
+      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the opposition's xG. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain counted double; bench not counted. <span id="fpl-updated"></span></p>
     </section>
   </main>
 
@@ -1072,12 +1101,51 @@
     else renderHome();
   }
 
+  // ---- FPL xPts ----
+  let FPL = null, fplLoading = null;
+  const fplSel = document.getElementById("fpl-gw"), fplView = document.getElementById("fpl-view");
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(1);
+  function renderFpl() {
+    const g = FPL.gameweeks.find(x => x.gw === +fplSel.value);
+    if (!g) return;
+    const diff = g.pts - g.xpts;
+    const tag = m => m === 2 ? '<span class="cap">C</span>' : m === 3 ? '<span class="cap">TC</span>' : "";
+    let firstBench = true;
+    const rows = g.players.map(p => {
+      const d = p.pts - p.xpts, bench = p.mult === 0;
+      const cls = bench ? "bench" + (firstBench ? " bench-first" : "") : "";
+      if (bench) firstBench = false;
+      return `<tr class="${cls}"><td>${esc(p.name)}${tag(p.mult)}</td><td class="pos">${esc(p.pos)}</td><td>${p.min}</td>` +
+        `<td>${p.xg.toFixed(2)}</td><td>${p.xa.toFixed(2)}</td><td><b>${p.xpts.toFixed(1)}</b></td><td>${p.pts}</td>` +
+        `<td class="${d > 0.05 ? "up" : d < -0.05 ? "down" : ""}">${signed(d)}</td></tr>`;
+    }).join("");
+    fplView.innerHTML =
+      `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>xPts</span></div><div><b>${g.pts}</b><span>Actual</span></div>` +
+      `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div></div>` +
+      `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th>xG</th><th>xA</th><th>xPts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
+      (g.hits ? `<p class="fpl-note">Transfer hits: −${g.hits} (not in the totals above)</p>` : "");
+  }
+  async function showFpl() {
+    fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).then(d => (FPL = d)).catch(() => null);
+    await fplLoading;
+    if (!FPL || !FPL.gameweeks.length) { fplView.innerHTML = "<p>The FPL numbers couldn't be loaded.</p>"; return; }
+    if (!fplSel.options.length) {
+      fplSel.innerHTML = FPL.gameweeks.slice().reverse().map(g => `<option value="${g.gw}">Gameweek ${g.gw}</option>`).join("");
+      fplSel.addEventListener("change", renderFpl);
+      document.getElementById("fpl-updated").textContent = "Updated " + new Date(FPL.updated.replace("Z", ":00Z")).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
+    }
+    renderFpl();
+  }
+
   // ---- TABS ----
-  const tabs = ["about", "books", "photography", "articles", "quotes"];
+  const tabs = ["about", "books", "photography", "articles", "quotes", "fpl"];
   function show() {
     // Quotes pages have their own addresses: #quotes, #quotes/browse, #quotes/<label>
     const route = location.hash.slice(1), base = route.split("/")[0];
     const t = tabs.includes(base) ? base : "about";
+    if (t === "fpl") showFpl();
     if (t === "quotes") { showQuotes(route); if (route.includes("/")) scrollTo(0, 0); }
     if (t === "articles") {
       // #articles shows the list; #articles/<name> shows that article in place of the list

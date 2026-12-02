@@ -1,0 +1,29 @@
+name: Update FPL xPts
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours
+  workflow_dispatch:          # "Run workflow" button on GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/build_fpl.py
+      - name: Commit if the numbers changed
+        run: |
+          git add data/fpl.json
+          # Ignore the timestamp line so an unchanged gameweek doesn't make a new commit
+          if git diff --cached -I '"updated"' --quiet; then
+            echo "No change"; exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update FPL xPts data"
+          git push
