@@ -59,7 +59,7 @@ def parts(s, pos):
     }
 
 
-def gameweek(gw, players):
+def gameweek(gw, players, teams):
     live = {e["id"]: e["stats"] for e in get(f"event/{gw}/live/")["elements"]}
     picks = get(f"entry/{TEAM_ID}/event/{gw}/picks/")
     mult = {p["element"]: p["multiplier"] for p in picks["picks"]}
@@ -79,7 +79,7 @@ def gameweek(gw, players):
             tx += x * m
             ta += a * m
         rows.append({
-            "name": pl["web_name"], "id": el, "code": pl["code"], "pos": POS[pl["element_type"]], "mult": m,
+            "name": pl["web_name"], "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
             "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 1), "pts": a,
@@ -141,11 +141,12 @@ def add_usa_rank(gws):
 def main():
     boot = get("bootstrap-static/")
     players = {p["id"]: p for p in boot["elements"]}
+    teams = {t["id"]: t["name"] for t in boot["teams"]}
     started = [e["id"] for e in boot["events"] if e["finished"] or e["is_current"]]
     gws = []
     for gw in started:
         try:
-            gws.append(gameweek(gw, players))
+            gws.append(gameweek(gw, players, teams))
         except urllib.error.HTTPError as e:
             if e.code != 404:  # 404 = team didn't exist yet that gameweek
                 raise
