@@ -26,37 +26,33 @@ def get(path):
         return json.load(r)
 
 
-def xpts(s, pos):
-    """Expected parts: goals (xG), assists (xA), clean sheet (e^-xGC), goals conceded (xGC).
-    Actual parts: minutes, saves, defensive contributions, bonus, cards, pens, own goals."""
+def parts(s, pos):
+    """xPts split into pieces. Expected: xG x goal pts, xA x assist pts, chance of a clean sheet
+    (e^-xGC) x CS pts, and -0.5 x xGC for GK/DEF. "other" is what actually happened and is always
+    a whole number: minutes, saves, pen saves, defensive contributions, bonus, cards, pen misses, OGs."""
     mins = s["minutes"]
     if mins == 0:
-        return 0.0
+        return {"xg_pts": 0.0, "xa_pts": 0.0, "xcs_pts": 0.0, "xgc_pts": 0.0, "other": 0}
     xg, xa, xgc = (float(s[k]) for k in ("expected_goals", "expected_assists", "expected_goals_conceded"))
-    p = 1 + (1 if mins >= 60 else 0)
-    p += xg * GOAL[pos] + xa * ASSIST
-    if mins >= 60:
-        p += math.exp(-xgc) * CLEAN_SHEET[pos]
-    if pos in (1, 2):
-        p -= 0.5 * xgc
+    other = 1 + (1 if mins >= 60 else 0)
     if pos == 1:
-        p += s["saves"] // 3 + 5 * s["penalties_saved"]
+        other += s["saves"] // 3 + 5 * s["penalties_saved"]
     t = DEFCON_THRESHOLD[pos]
     if t and s.get("defensive_contribution", 0) >= t:
-        p += 2
-    p += s["bonus"] - s["yellow_cards"] - 3 * s["red_cards"] - 2 * s["own_goals"] - 2 * s["penalties_missed"]
-    return p
-
-
-def parts(s, pos):
-    """Points from each expected piece: xG x goal pts, xA x assist pts, chance of a clean sheet x CS pts."""
-    mins = s["minutes"]
-    xg, xa, xgc = (float(s[k]) for k in ("expected_goals", "expected_assists", "expected_goals_conceded"))
+        other += 2
+    other += s["bonus"] - s["yellow_cards"] - 3 * s["red_cards"] - 2 * s["own_goals"] - 2 * s["penalties_missed"]
     return {
-        "xg_pts": round(xg * GOAL[pos], 1) if mins else 0.0,
-        "xa_pts": round(xa * ASSIST, 1) if mins else 0.0,
-        "xcs_pts": round(math.exp(-xgc) * CLEAN_SHEET[pos], 1) if mins >= 60 else 0.0,
+        "xg_pts": round(xg * GOAL[pos], 2),
+        "xa_pts": round(xa * ASSIST, 2),
+        "xcs_pts": round(math.exp(-xgc) * CLEAN_SHEET[pos], 2) if mins >= 60 else 0.0,
+        "xgc_pts": round(-0.5 * xgc, 2) if pos in (1, 2) else 0.0,
+        "other": other,
     }
+
+
+def xpts(s, pos):
+    q = parts(s, pos)
+    return q["xg_pts"] + q["xa_pts"] + q["xcs_pts"] + q["xgc_pts"] + q["other"]
 
 
 def gameweek(gw, players, teams):
@@ -82,7 +78,7 @@ def gameweek(gw, players, teams):
             "name": pl["web_name"], "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
-            "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 1), "pts": a,
+            "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 2), "pts": a,
         })
     eh = picks["entry_history"]
     return {"gw": gw, "chip": picks.get("active_chip"), "players": rows,

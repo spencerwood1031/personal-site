@@ -607,7 +607,7 @@
         <select id="fpl-gw" aria-label="Gameweek"></select>
       </div>
       <div id="fpl-view"><p>Loading…</p></div>
-      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. xG Pts, xA Pts and xCS Pts show what each piece adds: xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), xA × 3, and the clean sheet chance × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes. Keepers and defenders also lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
+      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. xG Pts, xA Pts and xCS Pts show what each piece adds: xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), xA × 3, and the clean sheet chance × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes. Keepers and defenders also lose 0.5 × xGC (xGC Pts). Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
     </section>
   </main>
 
@@ -1173,10 +1173,10 @@
       const cls = bench ? "bench" + (firstBench ? " bench-first" : "") : "";
       if (bench) firstBench = false;
       return `<tr class="${cls}"><td>${esc(p.name)}${tagOf(p.mult)}</td><td class="pos">${esc(p.pos)}</td><td>${p.min}</td>` +
-        `<td>${fix(p.xg, 2)}</td><td>${fix(p.xa, 2)}</td><td>${fix(p.xgc, 2)}</td><td class="pp">${fix(p.xg_pts == null ? null : p.xg_pts * k, 1)}</td><td class="pp">${fix(p.xa_pts == null ? null : p.xa_pts * k, 1)}</td><td class="pp">${fix(p.xcs_pts == null ? null : p.xcs_pts * k, 1)}</td><td><b>${(p.xpts * k).toFixed(1)}</b></td><td>${p.pts * k}</td>` +
+        `<td>${fix(p.xg, 2)}</td><td>${fix(p.xa, 2)}</td><td>${fix(p.xgc, 2)}</td><td class="pp">${fix(p.xg_pts == null ? null : p.xg_pts * k, 1)}</td><td class="pp">${fix(p.xa_pts == null ? null : p.xa_pts * k, 1)}</td><td class="pp">${fix(p.xcs_pts == null ? null : p.xcs_pts * k, 1)}</td><td class="pp">${fix(p.xgc_pts == null ? null : p.xgc_pts * k, 1)}</td><td class="pp">${p.other == null ? "–" : p.other * k}</td><td><b>${(p.xpts * k).toFixed(1)}</b></td><td>${p.pts * k}</td>` +
         `<td class="${diffCls(d)}">${signed(d)}</td></tr>`;
     }).join("");
-    return `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th>${X}G</th><th>${X}A</th><th>${X}GC</th><th class="pp">${X}G Pts</th><th class="pp">${X}A Pts</th><th class="pp">${X}CS Pts</th><th>${X}Pts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th>${X}G</th><th>${X}A</th><th>${X}GC</th><th class="pp">${X}G Pts</th><th class="pp">${X}A Pts</th><th class="pp">${X}CS Pts</th><th class="pp">${X}GC Pts</th><th class="pp">Other</th><th>${X}Pts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   function fplPitch(g) {
     const idx = g.players.map((p, i) => i);
@@ -1195,14 +1195,14 @@
       .filter(l => l.length).map(l => `<div class="fpl-line">${l.map(card).join("")}</div>`).join("");
     const p = g.players[fplPick], k = mul(p);
     const sc = v => v == null ? null : v * k;
-    const known = ((p.xg_pts || 0) + (p.xa_pts || 0) + (p.xcs_pts || 0)) * k;
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const detail = `<div class="fpl-detail"><h3>${esc(p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3><dl>` +
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) +
       stat(`${X}G Pts`, fix(sc(p.xg_pts), 1)) + stat(`${X}A Pts`, fix(sc(p.xa_pts), 1)) + stat(`${X}CS Pts`, fix(sc(p.xcs_pts), 1)) +
-      (p.xg_pts == null ? "" : stat("Other", signed(p.xpts * k - known))) +
+      (p.pos === "GK" || p.pos === "DEF" ? stat(`${X}GC Pts`, fix(sc(p.xgc_pts), 1)) : "") +
+      (p.other == null ? "" : stat("Other", (p.other > 0 ? "+" : p.other < 0 ? "−" : "") + Math.abs(p.other * k))) +
       stat(`${X}Pts`, (p.xpts * k).toFixed(1)) + stat("Pts", p.pts * k) + stat("+/−", signed((p.pts - p.xpts) * k)) +
-      `</dl><p class="fpl-note" style="margin-top:12px">Other = minutes, saves, defensive contributions, bonus, cards${p.pos === "GK" || p.pos === "DEF" ? ", and −0.5 × " + X + "GC" : ""}, as they happened.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
+      `</dl><p class="fpl-note" style="margin-top:12px">Other = points that actually happened: minutes, saves, defensive contributions, bonus, cards.${p.pos === "GK" || p.pos === "DEF" ? ` ${X}GC Pts = −0.5 × ${X}GC.` : ""}${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
     return `<div class="fpl-pitch">${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
