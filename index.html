@@ -359,6 +359,7 @@
   }
 
   /* FPL xPts */
+  .page > main { min-width: 0; } /* lets wide tables scroll inside their box on phones */
   .fpl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
   .fpl-head select { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
   .fpl-total { display: flex; gap: 36px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 2px solid var(--red); }
@@ -376,6 +377,14 @@
   .fpl-table .up { color: #1a7f37; } .fpl-table .down { color: var(--red); }
   .fpl-note { margin-top: 22px; font-size: 13px; }
   .fpl-table td.pp { opacity: 0.75; }
+  .fpl-two td, .fpl-two th { padding-left: 10px; }
+  .fpl-two td.who { vertical-align: top; font-weight: 700; }
+  .fpl-two td.who .pos { display: block; font-weight: 400; margin-top: 2px; }
+  .fpl-two td.kind { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fpl-two tr.exp td { border-top: 0; padding-top: 0; opacity: 0.8; }
+  .fpl-two tbody.bench td { opacity: 0.45; }
+  .fpl-two tbody.bench-first tr.act td { border-top: 2px solid var(--red); }
+  .fpl-two .z { opacity: 0.35; }
   .fpl-ranks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -8px 0 22px; font-size: 13px; }
   .fpl-ranks b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 4px; }
   .fpl-ranks em { font-style: normal; opacity: 0.7; }
@@ -607,7 +616,7 @@
         <select id="fpl-gw" aria-label="Gameweek"></select>
       </div>
       <div id="fpl-view"><p>Loading…</p></div>
-      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. xG Pts, xA Pts and xCS Pts show what each piece adds: xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), xA × 3, and the clean sheet chance × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes. Keepers and defenders also lose 0.5 × xGC (xGC Pts). Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
+      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
     </section>
   </main>
 
@@ -1166,17 +1175,33 @@
     if (latest && er && er.rank) bits.push(`<span><b>~${n(er.rank)}</b>${X}Rank <em>(estimate: where ${er.xtotal.toFixed(0)} season ${X}Pts would sit today)</em></span>`);
     return bits.length ? `<div class="fpl-ranks">${bits.join("")}</div>` : "";
   }
+  // Scoring categories (same keys as scripts/build_fpl.py CATS), shown as table columns
+  const FPL_CATS = [["min", "Mins", "Minutes played"], ["g", "Goals", "Goals / xG"], ["a", "Assists", "Assists / xA"],
+    ["cs", "CS", "Clean sheet / chance of one"], ["gc", "GC", "Goals conceded / xGC"], ["sv", "Saves", "Saves"],
+    ["dc", "DefCon", "Defensive contributions"], ["bon", "Bonus", "Bonus"], ["cards", "Cards", "Yellow and red cards"],
+    ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
+  const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
+  // Show only the categories that score something for someone this gameweek
+  const usedCats = ps => FPL_CATS.filter(([c]) => ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
+  const ptsCell = v => v === 0 ? '<span class="z">0</span>' : Number.isInteger(v) ? v : v.toFixed(1);
+  function breakdownRows(p, cats, lead) {
+    const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
+    return `<tr class="act">${lead}<td class="kind">Actual</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td><b>${at}</b></td><td rowspan="2" class="${diffCls(d)}">${signed(d)}</td></tr>` +
+      `<tr class="exp"><td class="kind">Expected</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}<td><b>${xt.toFixed(1)}</b></td></tr>`;
+  }
+  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th>${cats.map(([, l, tip]) => `<th title="${tip}">${l}</th>`).join("")}<th>Total</th><th>+/−</th></tr></thead>`;
   function fplTable(g) {
+    if (!g.players.some(p => p.act)) return "<p>Refreshing the numbers, check back in a minute.</p>";
+    const cats = usedCats(g.players);
     let firstBench = true;
     const rows = g.players.map(p => {
-      const k = mul(p), d = (p.pts - p.xpts) * k, bench = p.mult === 0;
-      const cls = bench ? "bench" + (firstBench ? " bench-first" : "") : "";
+      const bench = p.mult === 0, cls = bench ? "bench" + (firstBench ? " bench-first" : "") : "";
       if (bench) firstBench = false;
-      return `<tr class="${cls}"><td>${esc(p.name)}${tagOf(p.mult)}</td><td class="pos">${esc(p.pos)}</td><td>${p.min}</td>` +
-        `<td>${fix(p.xg, 2)}</td><td>${fix(p.xa, 2)}</td><td>${fix(p.xgc, 2)}</td><td class="pp">${fix(p.xg_pts == null ? null : p.xg_pts * k, 1)}</td><td class="pp">${fix(p.xa_pts == null ? null : p.xa_pts * k, 1)}</td><td class="pp">${fix(p.xcs_pts == null ? null : p.xcs_pts * k, 1)}</td><td class="pp">${fix(p.xgc_pts == null ? null : p.xgc_pts * k, 1)}</td><td class="pp">${p.other == null ? "–" : p.other * k}</td><td><b>${(p.xpts * k).toFixed(1)}</b></td><td>${p.pts * k}</td>` +
-        `<td class="${diffCls(d)}">${signed(d)}</td></tr>`;
+      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)} · ${p.min}′</span></td>`;
+      return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
     }).join("");
-    return `<div class="fpl-wrap"><table class="fpl-table"><thead><tr><th>Player</th><th>Pos</th><th>Min</th><th>${X}G</th><th>${X}A</th><th>${X}GC</th><th class="pp">${X}G Pts</th><th class="pp">${X}A Pts</th><th class="pp">${X}CS Pts</th><th class="pp">${X}GC Pts</th><th class="pp">Other</th><th>${X}Pts</th><th>Pts</th><th>+/−</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows}</table></div>` +
+      `<p class="fpl-note">Each player has two rows: points as they actually happened, then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
   }
   function fplPitch(g) {
     const idx = g.players.map((p, i) => i);
@@ -1185,7 +1210,7 @@
     const bench = idx.filter(i => !on.includes(i));
     if (fplPick == null || !g.players[fplPick]) fplPick = idx.find(i => g.players[i].mult >= 2) ?? 0;
     const card = i => {
-      const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k;
+      const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k;  // xpts = sum of expected categories
       return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
         `<span class="ph">${photo(p)}</span>` +
         `<span class="nm">${esc(p.name)}${tagOf(p.mult)}</span><b>${(p.xpts * k).toFixed(1)}</b>` +
@@ -1193,16 +1218,13 @@
     };
     const lines = ["GK", "DEF", "MID", "FWD"].map(pos => on.filter(i => g.players[i].pos === pos))
       .filter(l => l.length).map(l => `<div class="fpl-line">${l.map(card).join("")}</div>`).join("");
-    const p = g.players[fplPick], k = mul(p);
-    const sc = v => v == null ? null : v * k;
+    const p = g.players[fplPick];
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    const cats = p.act ? usedCats([p]) : [];
     const detail = `<div class="fpl-detail"><h3>${esc(p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3><dl>` +
-      stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) +
-      stat(`${X}G Pts`, fix(sc(p.xg_pts), 1)) + stat(`${X}A Pts`, fix(sc(p.xa_pts), 1)) + stat(`${X}CS Pts`, fix(sc(p.xcs_pts), 1)) +
-      (p.pos === "GK" || p.pos === "DEF" ? stat(`${X}GC Pts`, fix(sc(p.xgc_pts), 1)) : "") +
-      (p.other == null ? "" : stat("Other", (p.other > 0 ? "+" : p.other < 0 ? "−" : "") + Math.abs(p.other * k))) +
-      stat(`${X}Pts`, (p.xpts * k).toFixed(1)) + stat("Pts", p.pts * k) + stat("+/−", signed((p.pts - p.xpts) * k)) +
-      `</dl><p class="fpl-note" style="margin-top:12px">Other = points that actually happened: minutes, saves, defensive contributions, bonus, cards.${p.pos === "GK" || p.pos === "DEF" ? ` ${X}GC Pts = −0.5 × ${X}GC.` : ""}${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
+      stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) + `</dl>` +
+      (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
+      `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
     return `<div class="fpl-pitch">${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
@@ -1225,7 +1247,7 @@
     else if (m) { fplMode = m.dataset.mode; renderFpl(); }
   });
   async function showFpl() {
-    fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).then(d => (FPL = d)).catch(() => null);
+    fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).catch(() => fetch("data/fpl.json?t=" + Date.now()).then(r => r.json())).then(d => (FPL = d)).catch(() => null);
     await fplLoading;
     if (!FPL || !FPL.gameweeks.length) { fplView.innerHTML = "<p>The FPL numbers couldn't be loaded.</p>"; return; }
     if (!fplSel.options.length) {
