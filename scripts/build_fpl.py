@@ -79,7 +79,7 @@ def gameweek(gw, players):
             tx += x * m
             ta += a * m
         rows.append({
-            "name": pl["web_name"], "pos": POS[pl["element_type"]], "mult": m,
+            "name": pl["web_name"], "id": el, "code": pl["code"], "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
             "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 1), "pts": a,
