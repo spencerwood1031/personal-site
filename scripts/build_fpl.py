@@ -48,6 +48,17 @@ def xpts(s, pos):
     return p
 
 
+def parts(s, pos):
+    """Points from each expected piece: xG x goal pts, xA x assist pts, chance of a clean sheet x CS pts."""
+    mins = s["minutes"]
+    xg, xa, xgc = (float(s[k]) for k in ("expected_goals", "expected_assists", "expected_goals_conceded"))
+    return {
+        "xg_pts": round(xg * GOAL[pos], 1) if mins else 0.0,
+        "xa_pts": round(xa * ASSIST, 1) if mins else 0.0,
+        "xcs_pts": round(math.exp(-xgc) * CLEAN_SHEET[pos], 1) if mins >= 60 else 0.0,
+    }
+
+
 def gameweek(gw, players):
     live = {e["id"]: e["stats"] for e in get(f"event/{gw}/live/")["elements"]}
     picks = get(f"entry/{TEAM_ID}/event/{gw}/picks/")
@@ -71,7 +82,7 @@ def gameweek(gw, players):
             "name": pl["web_name"], "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
-            "xgc": round(float(s["expected_goals_conceded"]), 2), "xpts": round(x, 1), "pts": a,
+            "xgc": round(float(s["expected_goals_conceded"]), 2), **parts(s, pl["element_type"]), "xpts": round(x, 1), "pts": a,
         })
     return {"gw": gw, "chip": picks.get("active_chip"), "players": rows,
             "xpts": round(tx, 1), "pts": ta, "hits": picks["entry_history"]["event_transfers_cost"]}
