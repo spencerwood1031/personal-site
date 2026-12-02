@@ -363,9 +363,7 @@
   .fpl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
   .fpl-head select { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
   .fpl-total { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 36px; margin-bottom: 30px; padding-bottom: 22px; border-bottom: 2px solid var(--red); }
-  .fpl-total .fpl-rank { margin-left: auto; text-align: right; }
-  .fpl-total .fpl-rank b { font-size: 22px; margin-bottom: 4px; }
-  @media (max-width: 560px) { .fpl-total .fpl-rank { margin-left: 0; text-align: left; flex-basis: 100%; } .fpl-team input { width: 105px; } .fpl-team { padding: 14px; } }
+  @media (max-width: 560px) { .fpl-team input { width: 105px; } .fpl-team { padding: 14px; } }
   .fpl-total b { display: block; font-size: 38px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
   .fpl-total span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-wrap { overflow-x: auto; }
@@ -396,6 +394,12 @@
   .fpl-two tbody.bench td { opacity: 0.45; }
   .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
   .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 4px 0 34px; padding: 16px 18px; background: rgba(225, 6, 0, 0.05); font-size: 13px; }
+  .fpl-mgr { position: absolute; z-index: 2; top: 10px; left: 12px; max-width: 30%; line-height: 1.25; }
+  .fpl-mgr b { display: block; font-size: 15px; font-weight: 800; }
+  .fpl-mgr span { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fpl-mgr em { font-style: normal; font-weight: 400; }
+  .fpl-mgr-row .fpl-mgr { position: static; max-width: none; margin-bottom: 12px; }
+  @media (max-width: 480px) { .fpl-mgr { top: 6px; left: 8px; max-width: 28%; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
   .fpl-team #fpl-who { flex-basis: 100%; margin-bottom: 4px; font-size: 14px; }
   .fpl-team label > span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
   .fpl-team input { font: inherit; width: 130px; padding: 5px 8px; color: var(--red); background: none; border: 1px solid var(--red); }
@@ -403,9 +407,6 @@
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
   .fpl-help { flex-basis: 100%; font-size: 12px; }
   .fpl-help[open] summary { margin-bottom: 6px; }
-  .fpl-ranks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -8px 0 22px; font-size: 13px; }
-  .fpl-ranks b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 4px; }
-  .fpl-ranks em { font-style: normal; opacity: 0.7; }
   .fpl-modes { display: flex; gap: 18px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-modes button { font: inherit; color: var(--red); background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 3px; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
   .fpl-modes button.on { border-bottom-color: var(--red); }
@@ -1190,11 +1191,11 @@
     p.code && `https://resources.premierleague.com/premierleague/photos/players/110x140/p${p.code}.png`].filter(Boolean);
   const photo = p => { const s = photoSrcs(p); return s.length ? `<img alt="" loading="lazy" src="${s[0]}" data-next="${s.slice(1).join(" ")}" onerror="fplImgErr(this)">` : ""; };
   window.fplImgErr = img => { const r = (img.dataset.next || "").split(" ").filter(Boolean); if (r.length) { img.dataset.next = r.slice(1).join(" "); img.src = r[0]; } else img.remove(); };
-  function fplRanks(g) {
-    const n = v => v == null ? null : Number(v).toLocaleString("en-US");
-    const bits = [];
-    if (g.overall_rank != null) bits.push(`<b>${n(g.overall_rank)}</b><span>Overall rank</span>`);
-    return bits.length ? `<div class="fpl-rank">${bits.join("")}</div>` : "";
+  // Manager name with their overall rank underneath (top-left of the pitch, or above the table)
+  function fplManager(g) {
+    const name = FPL === MINE ? "Spencer Wood" : (FPL.manager || FPL.team_name || "");
+    const rank = g.overall_rank != null ? `<span>${Number(g.overall_rank).toLocaleString("en-US")} <em>overall</em></span>` : "";
+    return name || rank ? `<div class="fpl-mgr"><b>${esc(name)}</b>${rank}</div>` : "";
   }
   // Scoring categories (same keys as scripts/build_fpl.py CATS), shown as table columns
   const FPL_CATS = [["min", "Mins", "Minutes played"], ["g", "Goals", "Goals / xG"], ["a", "Assists", "Assists / xA"],
@@ -1247,7 +1248,7 @@
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
-    return `<div class="fpl-pitch">${lines}</div>` +
+    return `<div class="fpl-pitch">${fplManager(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
   }
@@ -1257,9 +1258,9 @@
     const diff = g.pts - g.xpts;
     fplView.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
-      `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>${fplRanks(g)}</div>` +
+      `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div></div>` +
       `<div class="fpl-modes"><button type="button" data-mode="pitch" class="${fplMode === "pitch" ? "on" : ""}">Pitch</button><button type="button" data-mode="table" class="${fplMode === "table" ? "on" : ""}">Table</button></div>` +
-      (fplMode === "pitch" ? fplPitch(g) : fplTable(g)) +
+      (fplMode === "pitch" ? fplPitch(g) : `<div class="fpl-mgr-row">${fplManager(g)}</div>` + fplTable(g)) +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
       (g.hits ? `<p class="fpl-note">Transfer hits: −${g.hits} (not in the totals above)</p>` : "");
   }
@@ -1327,8 +1328,8 @@
       if ((location.hash.match(/^#fpl\/(\d{1,10})/) || [])[1] !== String(id)) return;  // moved on meanwhile
     }
     if (!d || d.error || !d.gameweeks.length) { fplView.innerHTML = `<p>${esc(d?.error || "The FPL numbers couldn't be loaded.")}</p>`; return; }
-    fplWho.innerHTML = d === MINE ? "Showing Spencer's team." :
-      `Showing <b>${esc(d.team_name)}</b>${d.manager ? " (" + esc(d.manager) + ")" : ""}. <a href="#fpl">Back to Spencer's team</a>`;
+    fplWho.innerHTML = d === MINE ? "" : `<a href="#fpl">← Back to Spencer's team</a>`;
+    fplWho.hidden = d === MINE;
     if (FPL !== d) {
       FPL = d; fplPick = null;
       fplSel.innerHTML = d.gameweeks.slice().reverse().map(g => `<option value="${g.gw}">Gameweek ${g.gw}</option>`).join("");
