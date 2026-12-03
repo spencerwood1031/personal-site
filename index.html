@@ -392,14 +392,14 @@
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two thead th { position: sticky; top: 0; z-index: 2; background: #f3dcd3; border-bottom: 0; box-shadow: inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red); padding-top: 10px; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap > .fpl-two { border-top: 0; }
   .fpl-two th:first-child, .fpl-two td:first-child { padding-left: 8px; border-left: 0; }
-  .fpl-two tbody tr.act td, .fpl-two tbody td.who { border-top: 1.5px solid var(--red); }
-  .fpl-two tbody:first-of-type tr.act td, .fpl-two tbody:first-of-type td.who { border-top: 0; }
+  .fpl-two tbody tr.r1 td, .fpl-two tbody td.who { border-top: 1.5px solid var(--red); }
+  .fpl-two tbody:first-of-type tr.r1 td, .fpl-two tbody:first-of-type td.who { border-top: 0; }
   .fpl-two td.pm { border-top: 1.5px solid var(--red); vertical-align: middle; }
   .fpl-two td.who { vertical-align: top; font-weight: 700; }
   .fpl-two td.who .pos { display: block; font-weight: 400; margin-top: 2px; }
   .fpl-two td.kind { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .fpl-two tr.exp td { border-top: 1px dotted var(--soft); }
-  .fpl-two tr.exp td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
+  .fpl-two tr.r2 td { border-top: 1px dotted var(--soft); }
+  .fpl-two tr.r2 td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
   .fpl-two .c { width: 76px; min-width: 76px; }
   .fpl-two td.c, .fpl-two th.c { text-align: center; }
   /* Position tag before each name in the table */
@@ -421,10 +421,10 @@
   .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
   .fpl-two tbody.total td { background: rgba(225, 6, 0, 0.07); font-weight: 800; border-top: 2px solid var(--red) !important; }
-  .fpl-two tbody.total tr.exp td { border-top: 1px dotted var(--soft) !important; }
+  .fpl-two tbody.total tr.r2 td { border-top: 1px dotted var(--soft) !important; }
   .fpl-two tbody.total td.who .pos { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; } .fpl-two tbody.total .pos.up { color: #1a7f37; } .fpl-two tbody.total .pos.down { color: var(--red); }
-  .fpl-two tbody.total + tbody tr.act td, .fpl-two tbody.total + tbody td.who { border-top: 2px solid var(--red); }
-  .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
+  .fpl-two tbody.total + tbody tr.r1 td, .fpl-two tbody.total + tbody td.who { border-top: 2px solid var(--red); }
+  .fpl-two tbody.bench-first tr.r1 td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
   .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: 0 0 16px; font-size: 13px; }
   /* One joined search box (ID + Show) and the GW picker, all 2px outlines, same height */
   .fpl-team input, .fpl-team button, .fpl-team .fpl-gw { box-sizing: border-box; height: 34px; }
@@ -1452,8 +1452,9 @@
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + (RAW[c] ? 0 : catVal(p, "exp", c)), 0), at = p.pts * k, d = at - xt;
     // Total and +/- come first (left), then one column per scoring category
-    return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "act", c, 0)}</td>`).join("")}</tr>` +
-      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "exp", c, 1)}</td>`).join("")}</tr>`;
+    // Expected on top, Realized under it (same order as the pitch cards); Total and +/- first, then one column per scoring category
+    return `<tr class="exp r1">${lead}<td class="kind">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "exp", c, 1)}</td>`).join("")}</tr>` +
+      `<tr class="act r2"><td class="kind${lead ? " beside" : ""}">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "act", c, 0)}</td>`).join("")}</tr>`;
   }
   const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Total</th><th class="c">Luck</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
   function fplTable(g) {
@@ -1464,8 +1465,8 @@
       const bench = p.mult === 0, f = toPlay(g, p), dn = dnp(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "") + (dn ? " dnp" : "");
       if (bench) firstBench = false;
       const lead = `<td rowspan="2" class="who"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${esc(p.name)}${tagOf(p.mult)}<span class="pos">${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
-      if (dn) return `<tbody class="${cls}"><tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
-        `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="exp"><td class="kind beside">Expected</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
+      if (dn) return `<tbody class="${cls}"><tr class="exp r1">${lead}<td class="kind">Expected</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
+        `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="act r2"><td class="kind beside">Realized</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
     });
     // Team total: starters (and captain multiplier) summed per column, as two rows like a player
@@ -1475,7 +1476,7 @@
       `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${g.upcoming ? "" : `GW${g.gw}: `}${luckWord(diff)}</span></td>`)}</tbody>`;
     if (!g.upcoming) rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
-      `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals and Assists show the counts (goals and ${X}G, assists and ${X}A); the Points columns next to them, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
+      `<p class="fpl-note">Each player has two rows: expected points, then realized points (as they actually happened). Goals and Assists show the counts (goals and ${X}G, assists and ${X}A); the Points columns next to them, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
   }
   function fplPitch(g) {
     const idx = g.players.map((p, i) => i);
