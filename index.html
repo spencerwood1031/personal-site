@@ -1279,7 +1279,7 @@
     const rows = g.players.map(p => {
       const bench = p.mult === 0, f = toPlay(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "");
       if (bench) firstBench = false;
-      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)} · ${f ? esc(fixText(f)) : p.min + "′"}</span></td>`;
+      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)} · ${f ? (f.length ? f.map(x => `${esc(x.opp)} (${x.home ? "H" : "A"})`).join(", ") : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
     }).join("");
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows}</table></div>` +
