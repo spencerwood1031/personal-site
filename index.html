@@ -469,6 +469,10 @@
   .fpl-who a { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
   /* Players tab */
   .fpl-pbox { border-top: 2px solid var(--red); }
+  .fpl-more { display: block; margin: 14px auto 0; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 8px 18px; cursor: pointer; }
+  .fpl-more span { color: var(--ink); font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
+  .fpl-pranks { display: block; margin-top: 3px; }
+  .fpl-pranks b { color: var(--red); }
   .fpl-psearch { position: relative; padding: 14px 0 12px; flex: 1 1 260px; }
   .fpl-sugg { position: absolute; z-index: 20; top: calc(100% - 14px); left: 0; width: 100%; max-width: 360px; box-sizing: border-box; margin: 0; padding: 0; list-style: none;
     background: var(--paper); border: 2px solid var(--red); border-top: 0; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08); }
@@ -1471,7 +1475,7 @@
   }
   // ---- Players tab: any player's expected vs realized points, season and by gameweek ----
   // Built in the browser from data/fpl-players.json + every data/fpl-live/<gw>.json
-  let fplSeason = null, fplSeasonLoading = null, fplPlayer = null, fplSort = "xpts", fplScope = "season", fplOwned = "all";
+  let fplSeason = null, fplSeasonLoading = null, fplPlayer = null, fplSort = "xpts", fplScope = "season", fplOwned = "all", fplLimit = 50;
   function loadSeason() {
     fplSeasonLoading = fplSeasonLoading || (async () => {
       fplMeta = fplMeta || getJSON("data/fpl-players.json");
@@ -1512,7 +1516,13 @@
       FPL_CATS.forEach(([c]) => { season.act[c] = p.gws.reduce((t, g) => t + g.act[c], 0); season.exp[c] = p.gws.reduce((t, g) => t + g.exp[c], 0); });
       const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${luckWord(d, "player")}</span></td>`)}</tbody>`]
         .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
-      return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.show)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span></div>` +
+      // Where he ranks this season among everyone with 270+ minutes
+      const pool = all.filter(q => q.min >= 270), ord = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
+      const rankBy = f => 1 + pool.filter(q => f(q) > f(p)).length;
+      const ranks = p.min >= 270
+        ? `<span class="pos fpl-pranks">Luck: <b>${ord(rankBy(q => q.pts - q.xpts))}</b> of ${pool.length} · ${X}Pts: <b>${ord(rankBy(q => q.xpts))}</b> · Pts: <b>${ord(rankBy(q => q.pts))}</b></span>`
+        : `<span class="pos fpl-pranks">Not ranked yet (under 270 minutes)</span>`;
+      return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.show)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span>${ranks}</div>` +
         `<button type="button" class="fpl-pback">← All players</button></div>` +
         `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Gameweek</th>")}${rows.join("")}</table></div>` +
         `<p class="fpl-note">Every gameweek he played or scored, newest first. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G, ${X}A and ${X}GC; everything else counts as it happened.</p>`;
@@ -1526,7 +1536,7 @@
     ranked.forEach((p, i) => { p.rank = i + 1; });  // rank among all players, kept when the 1% filter hides some
     const list = fplOwned === "1" ? ranked.filter(p => (p.own || 0) >= 1) : ranked;
     const th = (k, l) => `<th class="c"><button type="button" class="fpl-sort${fplSort === k ? " on" : ""}" data-sort="${k}">${l}</button></th>`;
-    const body = list.slice(0, 50).map((p, i) => { const d = p.pts - p.xpts;
+    const body = list.slice(0, fplLimit).map((p, i) => { const d = p.pts - p.xpts;
       return `<tr><td class="c rank">${p.rank}</td><td><div class="fpl-lbname"><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.show || p.name)}</button><span class="dots"></span><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}${p.own != null ? ` · ${p.own.toFixed(1)}%` : ""}</span></div></td>` +
         `<td class="c"><b>${p.xpts.toFixed(1)}</b></td><td class="c"><b>${p.pts.toFixed(1)}</b></td><td class="c pm ${diffCls(d)}">${signed(d)}</td></tr>`; }).join("");
     const gwsAll = [...new Set(all.flatMap(p => p.gws.map(g => g.gw)))].sort((a, b) => b - a);
@@ -1534,11 +1544,12 @@
       gwsAll.map(n => `<option value="${n}"${String(n) === String(fplScope) ? " selected" : ""}>GW ${n} points</option>`).join("") + `</select>` +
       (all.some(p => p.own != null) ? `<select class="fpl-gw fpl-owned" aria-label="Ownership"><option value="all"${fplOwned === "all" ? " selected" : ""}>All players</option><option value="1"${fplOwned === "1" ? " selected" : ""}>1%+ owned</option></select>` : "");
     return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
-      `<p class="fpl-note">${fplScope === "season" ? "Season so far, players with 270+ minutes" : `Gameweek ${gw}, everyone who played`}${fplOwned === "1" ? ", owned by 1%+ of managers (the # is still the rank among all players)" : ""}, top 50. The % is how many managers own him now. Tap a column to sort (tap +/− again to flip it), or a name for their gameweek-by-gameweek breakdown.</p>`;
+      (list.length > fplLimit ? `<button type="button" class="fpl-more">Show 50 more <span>(${Math.min(fplLimit, list.length)} of ${list.length})</span></button>` : "") +
+      `<p class="fpl-note">${fplScope === "season" ? "Season so far, players with 270+ minutes" : `Gameweek ${gw}, everyone who played`}${fplOwned === "1" ? ", owned by 1%+ of managers (the # is still the rank among all players)" : ""}. The % is how many managers own him now. Tap a column to sort (tap +/− again to flip it), or a name for their gameweek-by-gameweek breakdown.</p>`;
   }
   fplView.addEventListener("change", e => {
-    if (e.target.classList.contains("fpl-scope")) { fplScope = e.target.value; setTimeout(renderFpl); return; }
-    if (e.target.classList.contains("fpl-owned")) { fplOwned = e.target.value; setTimeout(renderFpl); return; }
+    if (e.target.classList.contains("fpl-scope")) { fplScope = e.target.value; fplLimit = 50; setTimeout(renderFpl); return; }
+    if (e.target.classList.contains("fpl-owned")) { fplOwned = e.target.value; fplLimit = 50; setTimeout(renderFpl); return; }
   });
   // Player search: our own suggestion list (the browser's datalist dropdown can't be styled)
   const fold = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1574,7 +1585,8 @@
   fplView.addEventListener("click", e => {
     const l = e.target.closest(".fpl-plink"), so = e.target.closest(".fpl-sort");
     if (l) { fplPlayer = +l.dataset.el; renderFpl(); scrollTo(0, 0); }
-    else if (so) { fplSort = so.dataset.sort; renderFpl(); }
+    else if (so) { fplSort = so.dataset.sort; fplLimit = 50; renderFpl(); }
+    else if (e.target.closest(".fpl-more")) { fplLimit += 50; renderFpl(); }
 
     else if (e.target.closest(".fpl-pback")) { fplPlayer = null; renderFpl(); }
   });
