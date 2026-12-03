@@ -1557,7 +1557,11 @@
       const pad = 12, bg = getComputedStyle(document.body).backgroundColor;
       area.style.padding = pad + "px"; area.style.margin = -pad + "px"; area.style.background = bg;
       const sel = [...area.querySelectorAll(".fpl-card.on")]; sel.forEach(c => c.classList.remove("on"));  // no tapped-card highlight in the image
-      const cv = await html2canvas(area, { scale: 3, backgroundColor: bg, useCORS: true, logging: false });
+      // Phones lazy-load off-screen photos, which made the capture wait forever: load them all first
+      const imgs = [...area.querySelectorAll("img")]; imgs.forEach(i => { i.loading = "eager"; });
+      await Promise.race([Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 4000))]);
+      const cv = await html2canvas(area, { scale: 3, backgroundColor: bg, useCORS: true, logging: false, imageTimeout: 4000,
+        onclone: d => d.querySelectorAll("img").forEach(i => { i.loading = "eager"; }) });
       area.style.padding = area.style.margin = area.style.background = ""; sel.forEach(c => c.classList.add("on"));
       const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
       await saveImage(blob, `${(FPL.team_name || "FPL-team").replace(/[^\p{L}\p{N}]+/gu, "-")}-GW${area.dataset.gw}.png`);
