@@ -53,7 +53,9 @@ def expected_points(s, pos, act):
     exp["g"] = round(xg * GOAL[pos], 2)
     exp["a"] = round(xa * ASSIST, 2)
     exp["cs"] = round(math.exp(-xgc) * CLEAN_SHEET[pos], 2) if s["minutes"] >= 60 else 0
-    exp["gc"] = round(-0.5 * xgc, 2) if pos in (1, 2) else 0
+    # -1 per 2 goals conceded, with goals conceded ~ Poisson(xGC) (same model as the clean sheet):
+    # E[floor(N/2)] = (xGC - P(N odd)) / 2, and P(N odd) = (1 - e^(-2 xGC)) / 2
+    exp["gc"] = round(-(xgc - (1 - math.exp(-2 * xgc)) / 2) / 2, 2) if pos in (1, 2) else 0
     return exp
 
 

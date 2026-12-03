@@ -875,7 +875,7 @@
       </div>
       </div>
       <div id="fpl-view"></div>
-      <details class="fpl-help fpl-how"><summary>How <span class="lc">x</span>PTS works</summary>xPTS swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted.</details>
+      <details class="fpl-help fpl-how"><summary>How <span class="lc">x</span>PTS works</summary>xPTS swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose the expected 1 point per 2 goals conceded, treating goals conceded as a random draw around their xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted.</details>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
       <p class="fpl-note fpl-upd"><span id="fpl-updated"></span></p>
     </section>
@@ -1468,7 +1468,7 @@
   const FPL_CATS = [["gn", `${X}G/<wbr>Goals`, "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
     ["an", `${X}A/<wbr>Assists`, "Assists / xA"], ["a", "Assist Points", "Points from assists / xA × 3"],
     ["csn", `${X}CS/<wbr>CS`, "Chance of a clean sheet / clean sheets kept"], ["cs", "CS Points", "Clean sheet points / chance × clean sheet points"],
-    ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded / goals conceded"], ["gc", "GC Points", "Goals conceded points / −0.5 × xGC"], ["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["sv", "Save Points", "Saves"],
+    ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded / goals conceded"], ["gc", "GC Points", "Goals conceded points / expected −1 per 2 goals, from xGC"], ["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["sv", "Save Points", "Saves"],
     ["dc", "DEFCON Points", "Defensive contributions"], ["bon", "Bonus Points", "Bonus"], ["cards", "YC&nbsp;+&nbsp;RC Points", "Yellow and red cards"],
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
@@ -1546,7 +1546,7 @@
       (dnp(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Didn’t play${dnp(g, p).length ? " vs " + oppText(dnp(g, p)) : ""}.</p>` : "") + `<dl>` +
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
-      `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
+      `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and the expected −1 per 2 goals conceded from " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
     return `<div class="fpl-pitch">${fplSum(g)}${fplManager(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
