@@ -483,6 +483,12 @@
   .fpl-lb td.rank { width: 30px; color: var(--ink); opacity: 0.6; }
   .fpl-lb td .pos { margin-left: 8px; font-size: 11px; letter-spacing: 0.06em; }
   .fpl-lb td.pm { font-weight: 800; }
+  /* Name on the left, details right-aligned with a dotted leader, like the Bookshelf */
+  .fpl-lbname { display: flex; align-items: baseline; gap: 10px; }
+  .fpl-lbname .dots { flex: 1; min-width: 16px; height: 4px; align-self: center; margin-top: 4px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.45) 1.15px, transparent 1.6px) left center / 8px 4px; background-repeat: space no-repeat; }
+  .fpl-lbname .pos { margin-left: 0 !important; white-space: nowrap; text-align: right; }
+  @media (max-width: 560px) { .fpl-lbname { display: block; } .fpl-lbname .dots { display: none; } .fpl-lbname .pos { text-align: left; } }
   .fpl-sort.on { text-decoration: underline; text-underline-offset: 3px; }
   .fpl-bar { position: relative; z-index: 3; display: flex; align-items: flex-end; margin-bottom: -2px; }
   .fpl-bar { max-width: 600px; }  /* same spot in pitch and table view */
@@ -1454,7 +1460,7 @@
     list.sort((a, b) => key(b) - key(a));
     const th = (k, l) => `<th class="c"><button type="button" class="fpl-sort${fplSort === k ? " on" : ""}" data-sort="${k}">${l}</button></th>`;
     const body = list.slice(0, 50).map((p, i) => { const d = p.pts - p.xpts;
-      return `<tr><td class="c rank">${i + 1}</td><td><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.show || p.name)}</button><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}${p.own != null ? ` · ${p.own.toFixed(1)}%` : ""}</span></td>` +
+      return `<tr><td class="c rank">${i + 1}</td><td><div class="fpl-lbname"><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.show || p.name)}</button><span class="dots"></span><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}${p.own != null ? ` · ${p.own.toFixed(1)}%` : ""}</span></div></td>` +
         `<td class="c"><b>${p.xpts.toFixed(1)}</b></td><td class="c"><b>${p.pts.toFixed(1)}</b></td><td class="c pm ${diffCls(d)}">${signed(d)}</td></tr>`; }).join("");
     const gwsAll = [...new Set(all.flatMap(p => p.gws.map(g => g.gw)))].sort((a, b) => b - a);
     const scope = `<select class="fpl-gw fpl-scope" aria-label="Total or gameweek points"><option value="season"${fplScope === "season" ? " selected" : ""}>Total points</option>` +
