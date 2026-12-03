@@ -659,6 +659,9 @@
   .fpl-detail dl { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 10px 16px; margin: 0; font-variant-numeric: tabular-nums; }
   .fpl-detail dt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-detail dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+  .fpl-status { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 12px; border: 2px dashed #b9b4a8; color: #8a8a8a; text-align: center; }
+  .fpl-status b { font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .fpl-status span { font-size: 15px; color: var(--ink); }
   @media (max-width: 480px) {
     .fpl-card { padding: 5px 2px 4px; }
     .fpl-card .nm { font-size: 10px; }
@@ -1542,11 +1545,12 @@
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const cats = p && p.act ? usedCats([p]) : [];
     const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3>` +
-      (toPlay(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Yet to play: ${esc(fixText(toPlay(g, p)))}.</p>` : "") +
-      (dnp(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Didn’t play${dnp(g, p).length ? " vs " + oppText(dnp(g, p)) : ""}.</p>` : "") + `<dl>` +
-      stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
-      (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
-      `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and the expected −1 per 2 goals conceded from " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
+      // Yet to play / didn't play: one clear status box instead of a breakdown full of zeros
+      (toPlay(g, p) ? `<div class="fpl-status wait"><b>Yet to play</b><span>${toPlay(g, p).length ? "vs " : ""}${esc(fixText(toPlay(g, p)))}</span></div>` :
+       dnp(g, p) ? `<div class="fpl-status dnp"><b>Didn’t play</b>${dnp(g, p).length ? `<span>vs ${esc(oppText(dnp(g, p)))}</span>` : ""}</div>` :
+      `<dl>` + stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
+      (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "")) +
+      (toPlay(g, p) || dnp(g, p) ? "" : `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and the expected −1 per 2 goals conceded from " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p>`) + `</div>`;
     return `<div class="fpl-pitch">${fplSum(g)}${fplManager(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
