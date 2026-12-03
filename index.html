@@ -462,20 +462,28 @@
   .fpl-thead .fpl-mgr { position: static; max-width: none; border-width: 2px; display: flex; flex-direction: column; justify-content: center; }
   /* Phones: no room in the corner, so the totals stay in the row above the pitch */
   @media (max-width: 560px) { .fpl-thead { display: none; } }
-  /* Phones: the score sits inside the pitch as a 3-cell strip, with the manager and overall rank on one line under it */
+  /* Phones: the score is a band at the top of the pitch, closed off under the tabs; its dividers line up with the tab edges */
   @media (max-width: 560px) {
     #fpl-top { display: none; }
-    .fpl-pitch .fpl-sum { display: flex; position: static; width: auto; margin: -1px 0 8px; border: 0; border-bottom: 2px solid var(--red); }
-    .fpl-pitch .fpl-sum .row { flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; text-align: center; }
-    .fpl-pitch .fpl-sum .row + .row { border-top: 0; border-left: 1px solid var(--red); }
+    .fpl-head .fpl-modes, .fpl-modes { margin-bottom: 0 !important; }
+    .fpl-pitch .fpl-sum { display: flex; position: static; width: auto; margin: -10px -6px 0; border: 0; border-bottom: 2px solid var(--red); background: var(--paper); }
+    .fpl-pitch .fpl-sum .row, .fpl-pitch .fpl-sum .luck, .fpl-pitch .fpl-sum .luck.up { flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; text-align: center; background: none; border-top: 0 !important; }
+    .fpl-pitch .fpl-sum .row:nth-child(1) { flex: none; width: calc(33.333% - 2.667px); }
+    .fpl-pitch .fpl-sum .row:nth-child(2) { flex: none; width: calc(33.333% + 1.333px); }
+    .fpl-pitch .fpl-sum .row:nth-child(3) { flex: 1 1 0; }
+    .fpl-pitch .fpl-sum .row + .row { border-left: 2px solid var(--red); }
     .fpl-pitch .fpl-sum b { font-size: 22px; }
     .fpl-pitch .fpl-sum span { font-size: 9px; }
-    .fpl-pitch .fpl-mgr { position: static; width: auto; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 6px; margin: 0 0 4px; border: 0; background: none; }
+    .fpl-pitch .fpl-mgr { position: static; width: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px 0 10px; border: 0; background: none; }
     .fpl-pitch .fpl-mgr b { padding: 0; font-size: 14px; }
     .fpl-pitch .fpl-mgr .rk { display: flex; align-items: baseline; gap: 5px; padding: 0; border: 0; }
-    .fpl-pitch .fpl-mgr .rk::before { content: "·"; font-weight: 700; }
+    .fpl-pitch .fpl-mgr .rk span { font-size: 9px; }
     .fpl-pitch .fpl-mgr .rk strong { margin: 0; font-size: 15px; }
   }
+  /* Expected points (and overall rank) in royal blue, so red only means negative */
+  .fpl-sum .row:first-child b, .fpl-card:not(.on) .pts > span:first-child b, .fpl-mgr .rk strong, .fpl-total > div:first-child b { color: #1d4ed8; }
+  .fpl-two tr.exp td.c:not(.na):not(.pm), .fpl-two tr.exp td.c b { color: #1d4ed8; }  /* table: Expected rows */
+  .fpl-lb td:nth-child(3) b { color: #1d4ed8; }  /* Players leaderboard: xPTS column */
   .fpl-total .fpl-mgr-row { margin-left: auto; align-self: center; }
   .fpl-mgr-row .fpl-mgr { position: static; display: inline-block; max-width: none; }
   .fpl-total .fpl-mgr span { font-size: 13px; letter-spacing: 0; text-transform: none; }
