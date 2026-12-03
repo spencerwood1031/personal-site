@@ -440,10 +440,10 @@
   .fpl-card .pts .d.up { color: #1a7f37; background: rgba(26, 127, 55, 0.1); }
   .fpl-card .pts .d.even { color: var(--ink); background: none; }
   /* Totals box in the pitch's top-left corner (name and rank top-right); the big totals row above is only for the table view */
-  .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; width: 160px; background: var(--paper); border: 1px solid var(--red); font-variant-numeric: tabular-nums; }
+  .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; width: 176px; background: var(--paper); border: 1px solid var(--red); font-variant-numeric: tabular-nums; }
   .fpl-sum .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; }
   .fpl-sum .row + .row { border-top: 1px dotted var(--soft); }
-  .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
   .fpl-sum b { font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--red); }
   .fpl-sum .real b { color: var(--ink); }
   .fpl-sum .luck { border-top: 2px solid var(--red) !important; background: rgba(225, 6, 0, 0.06); }
@@ -1343,6 +1343,13 @@
   const X = '<span class="lc">x</span>';
   const fix = (v, n) => v == null ? "–" : v.toFixed(n);
   const tagOf = m => m === 2 ? '<span class="cap">(C)</span>' : m === 3 ? '<span class="cap">(TC)</span>' : "";
+  // Luck words. Cutoffs from how luck is spread across all players and ~39,000 simulated teams (GW1-13):
+  // bottom third of luck sizes = "a tad", top fifth = "very", the smallest few percent = "about right".
+  const LUCK_CUTS = { team: [1, 5, 15], player: [1, 3, 7.5] };  // team gameweek; one player's season
+  const luckWord = (d, kind = "team") => {
+    const [even, tad, very] = LUCK_CUTS[kind], a = Math.abs(d), w = d >= 0 ? "lucky" : "unlucky";
+    return a < even ? "About right" : a < tad ? "A tad " + w : a <= very ? w[0].toUpperCase() + w.slice(1) : "Very " + w;
+  };
   const diffCls = d => d > 0.05 ? "up" : d < -0.05 ? "down" : "";
   let fplMode = "pitch", fplPick = null, fplFix = null;
   // Yet to play: the club's match this gameweek hasn't kicked off (data/fpl-fixtures.json from the Action).
@@ -1416,7 +1423,7 @@
     const sumOf = row => Object.fromEntries(FPL_CATS.map(([c]) => [c, g.players.reduce((t, p) => t + (p.mult ? catVal(p, row, c) : 0), 0)]));
     const diff = g.pts - g.xpts;
     const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), pts: g.pts, mult: 1 }, cats,
-      `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${g.upcoming ? "" : `GW${g.gw}: `}${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
+      `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${g.upcoming ? "" : `GW${g.gw}: `}${luckWord(diff)}</span></td>`)}</tbody>`;
     if (!g.upcoming) rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
       `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
@@ -1458,7 +1465,7 @@
     const diff = g.pts - g.xpts;
     return `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
       `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
-      `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span><b>${signed(diff)}</b></div></div>`;
+      `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${luckWord(diff)}</span><b>${signed(diff)}</b></div></div>`;
   }
   // ---- Players tab: any player's expected vs realized points, season and by gameweek ----
   // Built in the browser from data/fpl-players.json + every data/fpl-live/<gw>.json
@@ -1501,7 +1508,7 @@
       const cats = usedCats(p.gws), d = p.pts - p.xpts;
       const season = { act: {}, exp: {}, pts: p.pts, mult: 1 };
       FPL_CATS.forEach(([c]) => { season.act[c] = p.gws.reduce((t, g) => t + g.act[c], 0); season.exp[c] = p.gws.reduce((t, g) => t + g.exp[c], 0); });
-      const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${d >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`]
+      const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${luckWord(d, "player")}</span></td>`)}</tbody>`]
         .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
       return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.show)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span></div>` +
         `<button type="button" class="fpl-pback">← All players</button></div>` +
@@ -1521,7 +1528,7 @@
       return `<tr><td class="c rank">${p.rank}</td><td><div class="fpl-lbname"><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.show || p.name)}</button><span class="dots"></span><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}${p.own != null ? ` · ${p.own.toFixed(1)}%` : ""}</span></div></td>` +
         `<td class="c"><b>${p.xpts.toFixed(1)}</b></td><td class="c"><b>${p.pts.toFixed(1)}</b></td><td class="c pm ${diffCls(d)}">${signed(d)}</td></tr>`; }).join("");
     const gwsAll = [...new Set(all.flatMap(p => p.gws.map(g => g.gw)))].sort((a, b) => b - a);
-    const scope = `<select class="fpl-gw fpl-scope" aria-label="Total or gameweek points"><option value="season"${fplScope === "season" ? " selected" : ""}>Total points</option>` +
+    const scope = `<select class="fpl-gw fpl-scope" aria-label="Total or gameweek points"><option value="season"${fplScope === "season" ? " selected" : ""}>Season points</option>` +
       gwsAll.map(n => `<option value="${n}"${String(n) === String(fplScope) ? " selected" : ""}>GW ${n} points</option>`).join("") + `</select>` +
       (all.some(p => p.own != null) ? `<select class="fpl-gw fpl-owned" aria-label="Ownership"><option value="all"${fplOwned === "all" ? " selected" : ""}>All players</option><option value="1"${fplOwned === "1" ? " selected" : ""}>1%+ owned</option></select>` : "");
     return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
@@ -1582,7 +1589,7 @@
     if (fplMode === "players") { fplTop.innerHTML = ""; fplView.innerHTML = `<div class="fpl-pbox">${fplPlayers()}</div>`; return; }
     fplTop.innerHTML = g.upcoming ? `<div class="fpl-total"><div><b style="font-size:22px">${deadlineText(g)}</b><span>GW ${g.gw} deadline</span></div></div>` :
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
-      `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
+      `<div><b>${signed(diff)}</b><span>${luckWord(diff)}</span></div>` +
       `</div>`;
     fplView.innerHTML =
       (fplMode === "pitch" ? fplPitch(g) : fplTable(g)) +
