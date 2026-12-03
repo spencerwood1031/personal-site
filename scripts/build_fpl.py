@@ -86,7 +86,8 @@ def gameweek(gw, players, teams, elements):
             "name": pl["web_name"], "full": f'{pl["first_name"]} {pl["second_name"]}', "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
-            "xgc": round(float(s["expected_goals_conceded"]), 2), "act": act, "exp": exp, "xpts": round(x, 2), "pts": a,
+            "xgc": round(float(s["expected_goals_conceded"]), 2), "gcn": s["goals_conceded"], "csn": s["clean_sheets"],
+            "act": act, "exp": exp, "xpts": round(x, 2), "pts": a,
         })
     eh = picks["entry_history"]
     return {"gw": gw, "chip": picks.get("active_chip"), "players": rows,
@@ -120,6 +121,7 @@ def write_shared(boot, players, teams, live):
             out[el] = {"min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
                        "xa": round(float(s["expected_assists"]), 2),
                        "xgc": round(float(s["expected_goals_conceded"]), 2), "pts": s["total_points"],
+                       "gcn": s["goals_conceded"], "csn": s["clean_sheets"],
                        "act": {k: v for k, v in act.items() if v}, "exp": {k: v for k, v in exp.items() if v}}
         (OUT.parent / "fpl-live" / f"{gw}.json").write_text(
             json.dumps({"gw": gw, "p": out}, separators=(",", ":")) + "\n")
