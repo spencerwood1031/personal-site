@@ -601,6 +601,10 @@
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
   .fpl-help { margin-top: 14px; font-size: 13px; max-width: 640px; }
   .fpl-how { margin-top: 22px; }
+  /* Hover (or tap) a term in the explainer for what it means */
+  .tip { position: relative; text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; outline: none; }
+  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; z-index: 30; left: 0; bottom: calc(100% + 6px); width: max-content; max-width: min(280px, 80vw);
+    padding: 7px 9px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; white-space: normal; pointer-events: none; }
   .fpl-how p { margin: 0 0 8px; } .fpl-how ul { margin: 0 0 8px; padding-left: 18px; } .fpl-how li { margin: 2px 0; }
   .fpl-note { max-width: 640px; }
   .fpl-upd { margin-top: 14px; opacity: 0.7; }
@@ -884,23 +888,23 @@
         <p>Each player has an Expected row and a Realized row. The columns, left to right:</p>
         <ul class="fpl-eq">
           <li><b>Points</b>: Expected = <span class="lc">x</span>PTS, the sum of the Expected row; Realized = the FPL points actually scored</li>
-          <li><b>Luck</b> = Realized − Expected (positive is lucky)</li>
-          <li><b><span class="lc">x</span>G/Goals</b>: expected goals / goals scored</li>
-          <li><b>Goal Points</b> = <span class="lc">x</span>G (or goals) × goal points (GK 10, DEF 6, MID 5, FWD 4)</li>
-          <li><b><span class="lc">x</span>A/Assists</b>: expected assists / assists</li>
-          <li><b>Assist Points</b> = <span class="lc">x</span>A (or assists) × 3</li>
-          <li><b><span class="lc">x</span>CS/CS</b>: chance of a clean sheet, e<sup>−<span class="lc">x</span>GC</sup> with 60+ minutes / clean sheet kept (1 or 0)</li>
-          <li><b>CS Points</b> = <span class="lc">x</span>CS (or CS) × clean sheet points (GK/DEF 4, MID 1)</li>
-          <li><b><span class="lc">x</span>GC/GC</b>: expected goals conceded / goals conceded, while on the pitch</li>
-          <li><b>GC Points</b>: Expected = −(<span class="lc">x</span>GC − (1 − e<sup>−2 × <span class="lc">x</span>GC</sup>) ÷ 2) ÷ 2; Realized = −1 per 2 goals conceded (keepers and defenders only)</li>
-          <li><b>Minutes Points</b>: 1 for under 60 minutes, 2 for 60+</li>
-          <li><b>Save Points</b>: 1 per 3 saves</li>
-          <li><b>DEFCON Points</b>: points for defensive contributions</li>
-          <li><b>Bonus Points</b>: FPL's 1–3 bonus points</li>
-          <li><b>YC + RC Points</b>: −1 for a yellow card, −3 for a red</li>
+          <li><b><span class="tip" tabindex="0" data-tip="Realized minus Expected points. Positive means the player (or team) scored more than their chances deserved.">Luck</span></b> = Realized − Expected (positive is lucky)</li>
+          <li><b><span class="tip" tabindex="0" data-tip="Expected goals: the chance each of the player’s shots becomes a goal (based on where and how it was taken), added up over the match."><span class="lc">x</span>G</span>/Goals</b>: expected goals / goals scored</li>
+          <li><b>Goal Points</b> = <span class="tip" tabindex="0" data-tip="Expected goals: the chance each of the player’s shots becomes a goal (based on where and how it was taken), added up over the match."><span class="lc">x</span>G</span> (or goals) × <span class="tip" tabindex="0" data-tip="Points per goal by position: GK 10, DEF 6, MID 5, FWD 4.">goal points</span></li>
+          <li><b><span class="tip" tabindex="0" data-tip="Expected assists: the chance each of the player’s passes becomes an assisted goal, added up over the match."><span class="lc">x</span>A</span>/Assists</b>: expected assists / assists</li>
+          <li><b>Assist Points</b> = <span class="tip" tabindex="0" data-tip="Expected assists: the chance each of the player’s passes becomes an assisted goal, added up over the match."><span class="lc">x</span>A</span> (or assists) × 3</li>
+          <li><b><span class="tip" tabindex="0" data-tip="Expected clean sheet: the chance the team conceded no goals while he was on the pitch."><span class="lc">x</span>CS</span>/CS</b>: chance of a clean sheet, <span class="tip" tabindex="0" data-tip="e ≈ 2.718. e to the power of −xGC is the chance of conceding zero goals when goals arrive at random around xGC (a Poisson model).">e</span><sup>−<span class="lc">x</span>GC</sup> with 60+ minutes / clean sheet kept (1 or 0)</li>
+          <li><b>CS Points</b> = <span class="tip" tabindex="0" data-tip="Expected clean sheet: the chance the team conceded no goals while he was on the pitch."><span class="lc">x</span>CS</span> (or CS) × <span class="tip" tabindex="0" data-tip="Points for a clean sheet with 60+ minutes played: GK 4, DEF 4, MID 1, FWD 0.">clean sheet points</span></li>
+          <li><b><span class="tip" tabindex="0" data-tip="Expected goals conceded: the xG of every shot the player’s team faced while he was on the pitch."><span class="lc">x</span>GC</span>/GC</b>: expected goals conceded / goals conceded, while on the pitch</li>
+          <li><b>GC Points</b>: Expected = −(<span class="tip" tabindex="0" data-tip="Expected goals conceded: the xG of every shot the player’s team faced while he was on the pitch."><span class="lc">x</span>GC</span> − (1 − <span class="tip" tabindex="0" data-tip="e ≈ 2.718. e to the power of −xGC is the chance of conceding zero goals when goals arrive at random around xGC (a Poisson model).">e</span><sup>−2 × <span class="lc">x</span>GC</sup>) ÷ 2) ÷ 2; Realized = −1 per 2 goals conceded (keepers and defenders only)</li>
+          <li><b><span class="tip" tabindex="0" data-tip="1 point for playing up to 59 minutes, 2 points for 60 or more.">Minutes Points</span></b>: 1 for under 60 minutes, 2 for 60+</li>
+          <li><b><span class="tip" tabindex="0" data-tip="Goalkeepers get 1 point for every 3 saves.">Save Points</span></b>: 1 per 3 saves</li>
+          <li><b><span class="tip" tabindex="0" data-tip="Defensive contributions: 2 points when a defender makes 10+ clearances, blocks, interceptions and tackles, or a midfielder or forward makes 12+ (ball recoveries also count).">DEFCON Points</span></b>: points for defensive contributions</li>
+          <li><b><span class="tip" tabindex="0" data-tip="The three best players in each match by FPL’s Bonus Points System get 3, 2 and 1.">Bonus Points</span></b>: FPL’s 1–3 bonus points</li>
+          <li><b><span class="tip" tabindex="0" data-tip="−1 for a yellow card, −3 for a red card.">YC + RC Points</span></b>: −1 for a yellow card, −3 for a red</li>
         </ul>
         <p>The last five columns are the same in both rows, because they count as they happened.</p>
-        <p>e<sup>−<span class="lc">x</span>GC</sup> is the chance of conceding no goals, and the GC formula is the expected number of 2-goal steps, both from treating goals conceded as a random (Poisson) draw around <span class="lc">x</span>GC.</p>
+        <p>e<sup>−<span class="lc">x</span>GC</sup> is the chance of conceding no goals, and the GC formula is the expected number of 2-goal steps, both from treating goals conceded as a random (<span class="tip" tabindex="0" data-tip="A Poisson model treats goals as rare, independent events around an average (here xGC), giving the chance of 0, 1, 2… goals.">Poisson</span>) draw around <span class="lc">x</span>GC.</p>
         <p>Captain counts double; bench doesn’t count. FPL sometimes revises <span class="lc">x</span>G, <span class="lc">x</span>A and <span class="lc">x</span>GC for a day or two after a gameweek, so the latest gameweek’s <span class="lc">x</span>PTS can shift a little.</p></details>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
       <p class="fpl-note fpl-upd"><span id="fpl-updated"></span></p>
@@ -1491,11 +1495,11 @@
     return name || rank ? `<div class="fpl-mgr"><b>${esc(name)}</b>${rank}</div>` : "";
   }
   // Scoring categories (same keys as scripts/build_fpl.py CATS), shown as table columns
-  const FPL_CATS = [["gn", `${X}G/<wbr>Goals`, "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
-    ["an", `${X}A/<wbr>Assists`, "Assists / xA"], ["a", "Assist Points", "Points from assists / xA × 3"],
-    ["csn", `${X}CS/<wbr>CS`, "Chance of a clean sheet / clean sheets kept"], ["cs", "CS Points", "Clean sheet points / chance × clean sheet points"],
-    ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded / goals conceded"], ["gc", "GC Points", "Goals conceded points / expected −1 per 2 goals, from xGC"], ["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["sv", "Save Points", "Saves"],
-    ["dc", "DEFCON Points", "Defensive contributions"], ["bon", "Bonus Points", "Bonus"], ["cards", "YC&nbsp;+&nbsp;RC Points", "Yellow and red cards"],
+  const FPL_CATS = [["gn", `${X}G/<wbr>Goals`, "Expected goals (the chance each shot becomes a goal, added up) / goals scored"], ["g", "Goal Points", "Points per goal: GK 10, DEF 6, MID 5, FWD 4. Expected = xG × that"],
+    ["an", `${X}A/<wbr>Assists`, "Expected assists (the chance each pass becomes an assisted goal, added up) / assists"], ["a", "Assist Points", "3 points per assist. Expected = xA × 3"],
+    ["csn", `${X}CS/<wbr>CS`, "Chance of a clean sheet (60+ minutes) / clean sheet kept"], ["cs", "CS Points", "Clean sheet points: GK/DEF 4, MID 1. Expected = chance × that"],
+    ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded (xG of shots faced while on the pitch) / goals conceded"], ["gc", "GC Points", "GK/DEF lose 1 point per 2 goals conceded. Expected uses xGC"], ["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["sv", "Save Points", "1 point per 3 saves"],
+    ["dc", "DEFCON Points", "2 points for 10+ defensive actions (DEF) or 12+ (MID/FWD)"], ["bon", "Bonus Points", "Top 3 players per match by FPL's bonus system get 3, 2, 1"], ["cards", "YC&nbsp;+&nbsp;RC Points", "−1 yellow, −3 red"],
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
   // Goals and Assists columns are plain counts (goals / xG, assists / xA), not points: not multiplied by the captaincy and not part of the totals
