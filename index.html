@@ -1493,29 +1493,30 @@
   const fplLoadImg = src => new Promise(ok => { const im = new Image(); if (/^https?:/.test(src)) im.crossOrigin = "anonymous"; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
   async function fplCardImage(o) {
     await document.fonts.ready;
-    const S = 6, W = 124, H = 160, cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
+    const S = 6, W = 124, PH = 74, Y = PH - 64, H = 160 + Y, cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
     const c = cv.getContext("2d"); c.scale(S, S);
     const RED = "#e10600", INK = "#000", GREY = "#82878f", PAPER = "#f1e8d7", F = '"Libre Franklin", Arial, sans-serif';
     c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
     // Photo, clipped to its band
     // Sharpest photo we can get: the big Premier League headshot (through our /api/photo), else the small stored one
-    let im = o.code ? await fplLoadImg(`/api/photo/${o.code}`) : null;
-    if (!im || im.naturalHeight < 200) { let small = null; for (const src of photoSrcs(o)) { if ((small = await fplLoadImg(src))) break; } im = small || im; }
+    let im = o.code ? await fplLoadImg(`/api/photo/${o.code}`) : null, big = !!im && im.naturalHeight >= 200;
+    if (!big) { let small = null; for (const src of photoSrcs(o)) { if ((small = await fplLoadImg(src))) break; } im = small || im; }
     if (im) {
-      c.save(); c.beginPath(); c.rect(0, 0, W, 64); c.clip(); c.imageSmoothingQuality = "high";
-      const h = 84, w = im.width * h / im.height; c.drawImage(im, (W - w) / 2, 64 - h + 2, w, h); c.restore();
+      c.save(); c.beginPath(); c.rect(0, 0, W, PH); c.clip(); c.imageSmoothingQuality = "high";
+      // The big headshot is tight around the head, so fit it whole with a little headroom
+      const h = big ? PH - 5 : PH + 20, w = im.width * h / im.height; c.drawImage(im, (W - w) / 2, PH - h + (big ? 0 : 2), w, h); c.restore();
     }
     const line = (y, col, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = 1; if (dash) c.setLineDash([1, 1.5]); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); c.restore(); };
     const spaced = (t, x, y, sp) => { for (const ch of t) { c.fillText(ch, x, y); x += c.measureText(ch).width + sp; } };
-    line(64.5, RED);
+    line(PH + 0.5, RED);
     // Name (+ captain tag in black)
     c.textBaseline = "alphabetic"; c.font = `700 13px ${F}`;
     const tag = o.mult === 2 ? " (C)" : o.mult === 3 ? " (TC)" : "";
     c.font = `700 13px ${F}`; const nw = c.measureText(o.name).width; c.font = `800 11px ${F}`; const tw = tag ? c.measureText(tag).width : 0;
     let x = (W - nw - tw) / 2;
-    c.font = `700 13px ${F}`; c.fillStyle = RED; c.fillText(o.name, x, 82);
-    if (tag) { c.font = `800 11px ${F}`; c.fillStyle = INK; c.fillText(tag, x + nw, 82); }
-    line(89.5, RED);
+    c.font = `700 13px ${F}`; c.fillStyle = RED; c.fillText(o.name, x, 82 + Y);
+    if (tag) { c.font = `800 11px ${F}`; c.fillStyle = INK; c.fillText(tag, x + nw, 82 + Y); }
+    line(89.5 + Y, RED);
     // xPTS and Points rows
     const row = (lab, val, y, col) => {
       c.fillStyle = col; c.font = `700 8.5px ${F}`; c.textAlign = "left";
@@ -1523,14 +1524,14 @@
       else spaced(lab, 7, y, 1);
       c.font = `800 17px ${F}`; c.textAlign = "right"; c.fillText(val, W - 7, y + 1); c.textAlign = "left";
     };
-    row("xPTS", o.xpts.toFixed(1), 107, INK);
-    line(113.5, GREY, true);
-    row("POINTS", String(Math.round(o.pts * 10) / 10), 131, GREY);
+    row("xPTS", o.xpts.toFixed(1), 107 + Y, INK);
+    line(113.5 + Y, GREY, true);
+    row("POINTS", String(Math.round(o.pts * 10) / 10), 131 + Y, GREY);
     // Luck strip
     const d = o.pts - o.xpts, up = d > 0.05, down = d < -0.05;
-    c.fillStyle = up ? "rgba(26,127,55,0.1)" : down ? "rgba(225,6,0,0.08)" : PAPER; c.fillRect(0, 138, W, H - 138);
-    line(138.5, RED);
-    c.fillStyle = up ? "#1a7f37" : down ? RED : INK; c.font = `800 13px ${F}`; c.textAlign = "center"; c.fillText(signed(d), W / 2, 154); c.textAlign = "left";
+    c.fillStyle = up ? "rgba(26,127,55,0.1)" : down ? "rgba(225,6,0,0.08)" : PAPER; c.fillRect(0, 138 + Y, W, H - 138 - Y);
+    line(138.5 + Y, RED);
+    c.fillStyle = up ? "#1a7f37" : down ? RED : INK; c.font = `800 13px ${F}`; c.textAlign = "center"; c.fillText(signed(d), W / 2, 154 + Y); c.textAlign = "left";
     // Card border
     c.strokeStyle = RED; c.lineWidth = 1.5; c.strokeRect(0.75, 0.75, W - 1.5, H - 1.5);
     const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
