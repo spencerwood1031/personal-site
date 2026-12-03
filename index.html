@@ -440,6 +440,14 @@
   .fpl-two tbody.total tr.r2 td { border-top: 1px dotted var(--soft) !important; }
   .fpl-two tbody.total td.who .pos { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 10px; } .fpl-two tbody.total .pos.up { color: #1a7f37; } .fpl-two tbody.total .pos.down { color: var(--red); }
   .fpl-two tbody.total + tbody tr.r1 td, .fpl-two tbody.total + tbody td.who { border-top: 2px solid var(--red); }
+  /* Freeze the player / row-name column when a wide FPL table scrolls sideways */
+  .fpl-two th:first-child, .fpl-two td.who, .fpl-detail .fpl-two td.kind { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: inset -1px 0 var(--soft); }
+  .fpl-two th:first-child, .fpl-two tbody.total td.who, .fpl-detail .fpl-two tbody.total td.kind { background: linear-gradient(rgba(225, 6, 0, 0.07), rgba(225, 6, 0, 0.07)), var(--paper); }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two thead th:first-child { z-index: 3; background: #f3dcd3; box-shadow: inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red), inset -1px 0 var(--soft); }
+  .fpl-two tbody:is(.bench, .wait, .dnp) td.who { opacity: 1; }
+  .fpl-detail .fpl-two { border-collapse: separate; border-spacing: 0; }
+  .fpl-two tbody.bench td.who > * { opacity: 0.6; }
+  .fpl-two tbody:is(.wait, .dnp) td.who > * { opacity: 0.55; }
   .fpl-two tbody.bench-first tr.r1 td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
   .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: 0 0 16px; font-size: 13px; }
   /* One joined search box (ID + Show) and the GW picker, all 2px outlines, same height */
@@ -1527,7 +1535,7 @@
     const rows = g.players.map(p => {
       const bench = p.mult === 0, f = toPlay(g, p), dn = dnp(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "") + (dn ? " dnp" : "");
       if (bench) firstBench = false;
-      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
+      const lead = `<td rowspan="2" class="who"><span>${esc(p.name)}</span>${tagOf(p.mult)}<span class="pos"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
       if (dn) return `<tbody class="${cls}"><tr class="exp r1">${lead}<td class="kind">Expected</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
         `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="act r2"><td class="kind beside">Realized</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
