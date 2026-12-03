@@ -377,7 +377,7 @@
   .fpl-table tr.bench td { opacity: 0.45; }
   .fpl-table tr.bench-first td { border-top: 2px solid var(--red); }
   .fpl-table .pos { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-  .fpl-table .cap { color: var(--red); font-weight: 900; font-size: 12px; margin-left: 6px; }
+  .fpl-table .cap { color: var(--ink); font-weight: 900; font-size: 12px; margin-left: 6px; }
   .fpl-table .up { color: #1a7f37; } .fpl-table .down { color: var(--red); }
   .fpl-note { margin-top: 22px; font-size: 13px; }
   .fpl-table td.pp { opacity: 0.75; }
@@ -407,12 +407,24 @@
   .fpl-mgr b { display: block; font-size: 15px; font-weight: 800; }
   .fpl-mgr span { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .fpl-mgr em { font-style: normal; font-weight: 400; }
+  /* Card points: scoreboard rows (xPts red, Pts black, +/- tinted strip) */
+  .fpl-card i { font-style: normal; }
+  .fpl-card .pts { display: block; margin: 3px -3px -5px; border-top: 1px solid var(--red); text-align: left; font-variant-numeric: tabular-nums; }
+  .fpl-card .pts > span { display: flex; justify-content: space-between; align-items: baseline; padding: 1px 6px; }
+  .fpl-card .pts i { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .fpl-card .pts b { font-size: 14px; font-weight: 800; line-height: 1.25; }
+  .fpl-card .pts .r { border-top: 1px dotted var(--soft); }
+  .fpl-card .pts .r b { color: var(--ink); }
+  .fpl-card .pts .d { justify-content: center; font-size: 12px; font-weight: 800; line-height: 1.5; color: var(--red); background: rgba(225, 6, 0, 0.08); border-top: 1px solid var(--red); }
+  .fpl-card .pts .d.up { color: #1a7f37; background: rgba(26, 127, 55, 0.1); }
+  .fpl-card .pts .d.even { color: var(--ink); background: none; }
   /* Totals box in the pitch's top-left corner (name and rank top-right); the big totals row above is only for the table view */
   .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; width: 160px; background: var(--paper); border: 1px solid var(--red); font-variant-numeric: tabular-nums; }
   .fpl-sum .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; }
   .fpl-sum .row + .row { border-top: 1px dotted var(--soft); }
   .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
   .fpl-sum b { font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--red); }
+  .fpl-sum .real b { color: var(--ink); }
   .fpl-sum .luck { border-top: 2px solid var(--red) !important; background: rgba(225, 6, 0, 0.06); }
   .fpl-sum .luck.up { background: rgba(26, 127, 55, 0.08); }
   .fpl-sum .luck.up b { color: #1a7f37; }
@@ -438,17 +450,20 @@
   .fpl-pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 1px solid #c9cfa8; border-radius: 50%; }
   .fpl-line { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; margin: 6px 0; }
   .fpl-card { flex: 0 1 108px; min-width: 0; font: inherit; color: var(--red); background: var(--paper); border: 1px solid var(--red); padding: 6px 3px 5px; text-align: center; cursor: pointer; font-variant-numeric: tabular-nums; }
-  .fpl-card .ph { display: block; height: 50px; margin: -2px 0 3px; background: var(--paper); isolation: isolate; }
+  .fpl-card .ph { display: block; height: 44px; margin: -2px 0 3px; background: var(--paper); isolation: isolate; }
   .fpl-card .ph img { height: 100%; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .fpl-card .nm { display: block; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fpl-card .nm .cap { margin-left: 3px; font-size: 11px; font-weight: 900; }
+  .fpl-card .nm .cap { color: var(--ink); margin-left: 3px; font-size: 11px; font-weight: 900; }
   .fpl-card b { display: block; font-size: 21px; font-weight: 800; line-height: 1.15; }
   .fpl-card .sub { display: block; font-size: 11px; white-space: nowrap; }
   .fpl-card .up { color: #1a7f37; } .fpl-card .down { color: var(--red); }
   .fpl-card.on { background: var(--red); color: var(--paper); }
+  .fpl-card.on .pts, .fpl-card.on .pts .d { border-color: var(--paper); }
+  .fpl-card.on .pts i, .fpl-card.on .pts b, .fpl-card.on .pts .d { color: var(--paper); }
+  .fpl-card.on .pts .d { background: rgba(255, 255, 255, 0.15); }
   .fpl-card.on .up, .fpl-card.on .down, .fpl-card.on .cap { color: var(--paper); }
   .fpl-detail .pos { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; margin-left: 8px; }
-  .fpl-detail .cap { font-size: 13px; font-weight: 900; margin-left: 6px; }
+  .fpl-detail .cap { color: var(--ink); font-size: 13px; font-weight: 900; margin-left: 6px; }
   .fpl-bench-label { margin: 16px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
   .fpl-bench .fpl-line { margin-top: 0; }
   .fpl-bench.out .fpl-card:not(.on) { opacity: 0.5; }
@@ -1256,8 +1271,9 @@
       const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k;  // xpts = sum of expected categories
       return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
         `<span class="ph">${photo(p)}</span>` +
-        `<span class="nm">${esc(p.name)}${tagOf(p.mult)}</span><b>${(p.xpts * k).toFixed(1)}</b>` +
-        `<span class="sub">Pts ${p.pts * k} · <span class="${diffCls(d)}">${signed(d)}</span></span></button>`;
+        `<span class="nm">${esc(p.name)}${tagOf(p.mult)}</span>` +
+        `<span class="pts"><span class="x"><i>${X}Pts</i><b>${(p.xpts * k).toFixed(1)}</b></span><span class="r"><i>Pts</i><b>${p.pts * k}</b></span>` +
+        `<span class="d ${d > 0.05 ? "up" : d < -0.05 ? "down" : "even"}">${signed(d)}</span></span></button>`;
     };
     const lines = ["GK", "DEF", "MID", "FWD"].map(pos => on.filter(i => g.players[i].pos === pos))
       .filter(l => l.length).map(l => `<div class="fpl-line">${l.map(card).join("")}</div>`).join("");
@@ -1270,7 +1286,7 @@
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
     const diff = g.pts - g.xpts;
     const totals = `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
-      `<div class="row"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
+      `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
       `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span><b>${signed(diff)}</b></div></div>`;
     return `<div class="fpl-pitch">${fplManager(g)}${totals}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
