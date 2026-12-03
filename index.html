@@ -385,10 +385,10 @@
   .fpl-two td, .fpl-two th { padding: 7px 8px; border-left: 1px solid var(--soft); }
   .fpl-two th { background: rgba(225, 6, 0, 0.07); border-bottom: 2px solid var(--red); padding-top: 8px; }
   /* Full table: header row stays put while scrolling (the table scrolls inside its own box) */
-  #fpl-view > .fpl-wrap { max-height: calc(100vh - 24px); overflow: auto; }
-  #fpl-view > .fpl-wrap .fpl-two { border-collapse: separate; border-spacing: 0; }
-  #fpl-view > .fpl-wrap .fpl-two thead th { position: sticky; top: 0; z-index: 2; background: #f3dcd3; border-bottom: 0; box-shadow: inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red); padding-top: 10px; }
-  #fpl-view > .fpl-wrap > .fpl-two { border-top: 0; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap { max-height: calc(100vh - 24px); overflow: auto; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two { border-collapse: separate; border-spacing: 0; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two thead th { position: sticky; top: 0; z-index: 2; background: #f3dcd3; border-bottom: 0; box-shadow: inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red); padding-top: 10px; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap > .fpl-two { border-top: 0; }
   .fpl-two th:first-child, .fpl-two td:first-child { padding-left: 8px; border-left: 0; }
   .fpl-two tbody tr.act td, .fpl-two tbody td.who { border-top: 1.5px solid var(--red); }
   .fpl-two tbody:first-of-type tr.act td, .fpl-two tbody:first-of-type td.who { border-top: 0; }
@@ -400,8 +400,8 @@
   .fpl-two tr.exp td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
   .fpl-two .c { width: 76px; min-width: 76px; }
   .fpl-two td.c, .fpl-two th.c { text-align: center; }  /* numbers and their headers centered */
-  #fpl-view > .fpl-wrap .fpl-two .c { width: 54px; min-width: 54px; padding-left: 4px; padding-right: 4px; }
-  #fpl-view > .fpl-wrap .fpl-two th.c { font-size: 10px; letter-spacing: 0.04em; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 54px; min-width: 54px; padding-left: 4px; padding-right: 4px; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c { font-size: 10px; letter-spacing: 0.04em; }
   .fpl-detail .fpl-two { table-layout: fixed; width: auto; }
   .fpl-detail .fpl-two .c { width: 50px; min-width: 0; padding-left: 3px; padding-right: 6px; }
   .fpl-detail .fpl-two th { font-size: 9.5px; letter-spacing: 0.03em; }
@@ -458,6 +458,27 @@
   .fpl-total .fpl-mgr b { font-size: 15px; color: inherit; }
   @media (max-width: 480px) { .fpl-mgr { top: 6px; right: 6px; max-width: 30%; padding: 5px 7px; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
   .fpl-who { margin: 0 0 10px; font-size: 14px; }
+  /* Players tab */
+  .fpl-pbox { border-top: 2px solid var(--red); }
+  .fpl-psearch { padding: 14px 0 12px; }
+  .fpl-lb td:nth-child(2), .fpl-lb th:nth-child(2) { text-align: left; }
+  .fpl-psearch input { box-sizing: border-box; width: 100%; max-width: 360px; height: 34px; font: inherit; padding: 5px 10px; color: var(--ink); background: none; border: 2px solid var(--red); border-radius: 0; }
+  .fpl-phead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .fpl-phead .ph img { height: 56px; width: auto; mix-blend-mode: multiply; }
+  .fpl-phead h3 { margin: 0; font-size: 20px; color: var(--ink); }
+  .fpl-phead .pos { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+  .fpl-pback, .fpl-plink, .fpl-sort { font: inherit; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
+  .fpl-pback { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fpl-plink { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 3px; }
+  .fpl-lb { border: 2px solid var(--red); }
+  .fpl-lb th { background: rgba(225, 6, 0, 0.07); border-bottom: 2px solid var(--red); padding: 8px; font-size: 10px; }
+  .fpl-lb td { padding: 6px 8px; border-left: 1px solid var(--soft); }
+  .fpl-lb td:first-child, .fpl-lb th:first-child { border-left: 0; padding-left: 8px; }
+  .fpl-lb td.c, .fpl-lb th.c { text-align: center; width: 70px; }
+  .fpl-lb td.rank { width: 30px; color: var(--ink); opacity: 0.6; }
+  .fpl-lb td .pos { margin-left: 8px; font-size: 11px; letter-spacing: 0.06em; }
+  .fpl-lb td.pm { font-weight: 800; }
+  .fpl-sort.on { text-decoration: underline; text-underline-offset: 3px; }
   .fpl-bar { position: relative; z-index: 3; display: flex; align-items: flex-end; margin-bottom: -2px; }
   .fpl-bar { max-width: 600px; }  /* same spot in pitch and table view */
   .fpl-bar .fpl-modes { margin-bottom: 0; }
@@ -482,7 +503,7 @@
   .fpl-modes button.on { border-color: var(--red); background: #e1e3c6; cursor: default; }
   .fpl-modes.table button.on { background: #f3dcd3; }
   #fpl:not(.wide) .fpl-modes { max-width: 600px; }
-  #fpl-view > .fpl-wrap > .fpl-two { border-width: 2px; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap > .fpl-two { border-width: 2px; }
   .fpl-pitch { position: relative; border: 2px solid var(--red); padding: 10px 6px; background: repeating-linear-gradient(to bottom, #e1e3c6 0 48px, #eaead3 48px 96px); }
   .fpl-pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #c9cfa8; }
   .fpl-pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 1px solid #c9cfa8; border-radius: 50%; }
@@ -720,7 +741,7 @@
       <div id="fpl-top"></div>
       <!-- Folder tabs on the left, search box and GW on the right, all sitting on the pitch / table's top line -->
       <div class="fpl-bar">
-      <div id="fpl-modes" class="fpl-modes pitch"><button type="button" data-mode="pitch" class="on">Pitch</button><button type="button" data-mode="table">Table</button></div>
+      <div id="fpl-modes" class="fpl-modes pitch"><button type="button" data-mode="pitch" class="on">Pitch</button><button type="button" data-mode="table">Table</button><button type="button" data-mode="players">Players</button></div>
       <form id="fpl-team" class="fpl-team" autocomplete="off">
         <label><input id="fpl-id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="FPL Team ID" aria-label="FPL Team ID"></label>
         <button type="submit">Show</button>
@@ -1369,13 +1390,80 @@
       `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
       `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span><b>${signed(diff)}</b></div></div>`;
   }
+  // ---- Players tab: any player's expected vs realized points, season and by gameweek ----
+  // Built in the browser from data/fpl-players.json + every data/fpl-live/<gw>.json
+  let fplSeason = null, fplSeasonLoading = null, fplPlayer = null, fplSort = "xpts";
+  function loadSeason() {
+    fplSeasonLoading = fplSeasonLoading || (async () => {
+      fplMeta = fplMeta || getJSON("data/fpl-players.json");
+      const meta = await fplMeta;
+      const lives = await Promise.all(meta.gws.map(gw => (fplLive[gw] = fplLive[gw] || getJSON(`data/fpl-live/${gw}.json`))));
+      const by = {};
+      lives.forEach(l => Object.entries(l.p).forEach(([el, s]) => {
+        const info = meta.players[el]; if (!info) return;
+        const p = by[el] = by[el] || { id: +el, name: info[0], code: info[1], team: info[2], pos: info[3], full: info[4], gws: [], xpts: 0, pts: 0, min: 0 };
+        const act = {}, exp = {};
+        FPL_CATS.forEach(([c]) => { act[c] = (s.act || {})[c] || 0; exp[c] = (s.exp || {})[c] || 0; });
+        const x = Object.values(exp).reduce((t, v) => t + v, 0);
+        p.gws.push({ gw: l.gw, min: s.min, xg: s.xg, xa: s.xa, xgc: s.xgc, act, exp, xpts: x, pts: s.pts, mult: 1 });
+        p.xpts += x; p.pts += s.pts; p.min += s.min;
+      }));
+      Object.values(by).forEach(p => p.gws.sort((a, b) => b.gw - a.gw));
+      fplSeason = by;
+      if (fplMode === "players") renderFpl();
+    })().catch(() => { fplSeasonLoading = null; fplView.innerHTML = "<p>The player numbers couldn't be loaded. Try again in a minute.</p>"; });
+  }
+  function fplPlayers() {
+    if (!fplSeason) { loadSeason(); return "<p>Loading every player's numbers…</p>"; }
+    const all = Object.values(fplSeason);
+    const opts = all.slice().sort((a, b) => a.name.localeCompare(b.name))
+      .map(p => `<option value="${esc(p.name)} · ${esc(p.team || "")}"></option>`).join("");
+    const search = `<div class="fpl-psearch"><input id="fpl-pq" list="fpl-plist" placeholder="Search a player, e.g. Haaland" aria-label="Player" autocomplete="off"><datalist id="fpl-plist">${opts}</datalist></div>`;
+    const p = fplPlayer != null && fplSeason[fplPlayer];
+    if (p) {
+      const cats = usedCats(p.gws), d = p.pts - p.xpts;
+      const season = { act: {}, exp: {}, pts: p.pts, mult: 1 };
+      FPL_CATS.forEach(([c]) => { season.act[c] = p.gws.reduce((t, g) => t + g.act[c], 0); season.exp[c] = p.gws.reduce((t, g) => t + g.exp[c], 0); });
+      const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${d >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`]
+        .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
+      return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.full)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span></div>` +
+        `<button type="button" class="fpl-pback">← All players</button></div>` +
+        `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Gameweek</th>")}${rows.join("")}</table></div>` +
+        `<p class="fpl-note">Every gameweek he played or scored, newest first. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G, ${X}A and ${X}GC; everything else counts as it happened.</p>`;
+    }
+    // No player picked: season leaderboard (players with 270+ minutes), sortable
+    const list = all.filter(p => p.min >= 270);
+    const key = { xpts: p => p.xpts, pts: p => p.pts, luck: p => p.pts - p.xpts, unluck: p => p.xpts - p.pts }[fplSort];
+    list.sort((a, b) => key(b) - key(a));
+    const th = (k, l) => `<th class="c"><button type="button" class="fpl-sort${fplSort === k ? " on" : ""}" data-sort="${k}">${l}</button></th>`;
+    const body = list.slice(0, 50).map((p, i) => { const d = p.pts - p.xpts;
+      return `<tr><td class="c rank">${i + 1}</td><td><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.name)}</button><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}</span></td>` +
+        `<td class="c"><b>${p.xpts.toFixed(1)}</b></td><td class="c"><b>${p.pts.toFixed(1)}</b></td><td class="c pm ${diffCls(d)}">${signed(d)}</td></tr>`; }).join("");
+    return search + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
+      `<p class="fpl-note">Season so far, players with 270+ minutes, top 50. Tap a column to sort (tap +/− again to flip it), or a name for their gameweek-by-gameweek breakdown.</p>`;
+  }
+  fplView.addEventListener("change", e => {
+    if (e.target.id !== "fpl-pq" || !fplSeason) return;
+    const v = e.target.value.trim().toLowerCase();
+    const p = Object.values(fplSeason).find(p => `${p.name} · ${p.team || ""}`.toLowerCase() === v) ||
+      Object.values(fplSeason).find(p => p.name.toLowerCase() === v || p.full.toLowerCase() === v);
+    if (p) { fplPlayer = p.id; renderFpl(); }
+  });
+  fplView.addEventListener("input", e => { if (e.target.id === "fpl-pq" && e.inputType === "insertReplacementText" || e.target.id === "fpl-pq" && !e.inputType) e.target.dispatchEvent(new Event("change", { bubbles: true })); });
+  fplView.addEventListener("click", e => {
+    const l = e.target.closest(".fpl-plink"), so = e.target.closest(".fpl-sort");
+    if (l) { fplPlayer = +l.dataset.el; renderFpl(); scrollTo(0, 0); }
+    else if (so) { fplSort = so.dataset.sort; renderFpl(); }
+    else if (e.target.closest(".fpl-pback")) { fplPlayer = null; renderFpl(); }
+  });
   function renderFpl() {
     const g = FPL.gameweeks.find(x => x.gw === +fplSel.value);
     if (!g) return;
     const diff = g.pts - g.xpts;
-    document.getElementById("fpl").classList.toggle("wide", fplMode === "table");  // the table uses the full width; the pitch keeps its shape
-    fplModes.className = "fpl-modes " + fplMode;
+    document.getElementById("fpl").classList.toggle("wide", fplMode !== "pitch");  // tables use the full width; the pitch keeps its shape
+    fplModes.className = "fpl-modes " + (fplMode === "pitch" ? "pitch" : "table");
     fplModes.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === fplMode));
+    if (fplMode === "players") { fplTop.innerHTML = ""; fplView.innerHTML = `<div class="fpl-pbox">${fplPlayers()}</div>`; return; }
     fplTop.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
