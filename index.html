@@ -601,6 +601,7 @@
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
   .fpl-help { margin-top: 14px; font-size: 13px; max-width: 640px; }
   .fpl-how { margin-top: 22px; }
+  .fpl-how p { margin: 0 0 8px; } .fpl-how ul { margin: 0 0 8px; padding-left: 18px; } .fpl-how li { margin: 2px 0; }
   .fpl-note { max-width: 640px; }
   .fpl-upd { margin-top: 14px; opacity: 0.7; }
   .fpl-help[open] summary { margin-bottom: 6px; }
@@ -878,7 +879,18 @@
       </div>
       </div>
       <div id="fpl-view"></div>
-      <details class="fpl-help fpl-how"><summary>How <span class="lc">x</span>PTS works</summary>xPTS swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose the expected 1 point per 2 goals conceded, treating goals conceded as a random draw around their xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. FPL sometimes revises a match's xG, xA and xGC for a day or two after a gameweek, so the latest gameweek's xPTS can shift a little until those numbers settle.</details>
+      <details class="fpl-help fpl-how"><summary>How <span class="lc">x</span>PTS works</summary>
+        <p><span class="lc">x</span>PTS is the points a player would score on average from the chances they were involved in, not just what went in. Tap a player for their breakdown.</p>
+        <ul class="fpl-eq">
+          <li><b>Goal Points</b> = <span class="lc">x</span>G × goal points (GK 10, DEF 6, MID 5, FWD 4)</li>
+          <li><b>Assist Points</b> = <span class="lc">x</span>A × 3</li>
+          <li><b>CS Points</b> = e<sup>−<span class="lc">x</span>GC</sup> × clean sheet points (GK/DEF 4, MID 1), with 60+ minutes</li>
+          <li><b>GC Points</b> = −(<span class="lc">x</span>GC − (1 − e<sup>−2 × <span class="lc">x</span>GC</sup>) ÷ 2) ÷ 2, keepers and defenders only</li>
+          <li><b>Minutes, Save, DEFCON, Bonus and YC + RC Points</b> = as they happened</li>
+          <li><b><span class="lc">x</span>PTS</b> = the sum of all of the above</li>
+        </ul>
+        <p>e<sup>−<span class="lc">x</span>GC</sup> is the chance of conceding no goals, and the GC formula is the expected number of 2-goal steps, both from treating goals conceded as a random (Poisson) draw around <span class="lc">x</span>GC.</p>
+        <p>Captain counts double; bench doesn’t count. FPL sometimes revises <span class="lc">x</span>G, <span class="lc">x</span>A and <span class="lc">x</span>GC for a day or two after a gameweek, so the latest gameweek’s <span class="lc">x</span>PTS can shift a little.</p></details>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
       <p class="fpl-note fpl-upd"><span id="fpl-updated"></span></p>
     </section>
