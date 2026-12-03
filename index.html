@@ -1423,11 +1423,19 @@
     return name || rank ? `<div class="fpl-mgr"><b>${esc(name)}</b>${rank}</div>` : "";
   }
   // Scoring categories (same keys as scripts/build_fpl.py CATS), shown as table columns
-  const FPL_CATS = [["min", "Mins", "Minutes played"], ["g", "Goals", "Goals / xG"], ["a", "Assists", "Assists / xA"],
+  const FPL_CATS = [["min", "Mins", "Minutes played"], ["gn", "Goals", "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
+    ["an", "Assists", "Assists / xA"], ["a", "Assist Points", "Points from assists / xA × 3"],
     ["cs", "CS", "Clean sheet / chance of one"], ["gc", "GC", "Goals conceded / xGC"], ["sv", "Saves", "Saves"],
     ["dc", "DefCon", "Defensive contributions"], ["bon", "Bonus", "Bonus"], ["cards", "Cards", "Yellow and red cards"],
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
+  // Goals and Assists columns are plain counts (goals / xG, assists / xA), not points: not multiplied by the captaincy and not part of the totals
+  const RAW = { gn: 1, an: 1 }, GOAL_PTS = { GK: 10, DEF: 6, MID: 5, FWD: 4 };
+  const rawVal = (p, row, c) => p.raw ? p.raw[row][c] :
+    c === "gn" ? (row === "act" ? ((p.act || {}).g || 0) / (GOAL_PTS[p.pos] || 1) : p.xg || 0)
+               : (row === "act" ? ((p.act || {}).a || 0) / 3 : p.xa || 0);
+  const rawSum = ps => Object.fromEntries(["act", "exp"].map(r => [r, { gn: ps.reduce((t, q) => t + rawVal(q, r, "gn"), 0), an: ps.reduce((t, q) => t + rawVal(q, r, "an"), 0) }]));
+  const cellVal = (p, row, c, i) => RAW[c] ? rawVal(p, row, c).toFixed(2) : ptsCell(catVal(p, row, c), i);
   // Show only the categories that score something for someone this gameweek
   // Core columns always show; pens, own goals and other only when someone has them
   const usedCats = ps => FPL_CATS.filter(([c]) => !["pen", "og", "oth"].includes(c) || ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
@@ -1437,10 +1445,10 @@
   const noCat = (p, c) => !!p.pos &&
     ((p.pos === "FWD" && (c === "cs" || c === "gc")) || (c === "sv" && p.pos !== "GK") || (c === "dc" && p.pos === "GK"));
   function breakdownRows(p, cats, lead) {
-    const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
+    const k = mul(p), xt = cats.reduce((s, [c]) => s + (RAW[c] ? 0 : catVal(p, "exp", c)), 0), at = p.pts * k, d = at - xt;
     // Total and +/- come first (left), then one column per scoring category
-    return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c">${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}</tr>` +
-      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c">${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}</tr>`;
+    return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "act", c, 0)}</td>`).join("")}</tr>` +
+      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "exp", c, 1)}</td>`).join("")}</tr>`;
   }
   const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Total</th><th class="c">+/−</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
   function fplTable(g) {
@@ -1458,11 +1466,11 @@
     // Team total: starters (and captain multiplier) summed per column, as two rows like a player
     const sumOf = row => Object.fromEntries(FPL_CATS.map(([c]) => [c, g.players.reduce((t, p) => t + (p.mult ? catVal(p, row, c) : 0), 0)]));
     const diff = g.pts - g.xpts;
-    const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), pts: g.pts, mult: 1 }, cats,
+    const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), raw: rawSum(g.players.filter(p => p.mult)), pts: g.pts, mult: 1 }, cats,
       `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${g.upcoming ? "" : `GW${g.gw}: `}${luckWord(diff)}</span></td>`)}</tbody>`;
     if (!g.upcoming) rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
-      `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
+      `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals and Assists show the counts (goals and ${X}G, assists and ${X}A); the Points columns next to them, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
   }
   function fplPitch(g) {
     const idx = g.players.map((p, i) => i);
@@ -1542,7 +1550,7 @@
     const p = fplPlayer != null && fplSeason[fplPlayer];
     if (p) {
       const cats = usedCats(p.gws), d = p.pts - p.xpts;
-      const season = { act: {}, exp: {}, pts: p.pts, mult: 1 };
+      const season = { act: {}, exp: {}, raw: rawSum(p.gws), pts: p.pts, mult: 1 };
       FPL_CATS.forEach(([c]) => { season.act[c] = p.gws.reduce((t, g) => t + g.act[c], 0); season.exp[c] = p.gws.reduce((t, g) => t + g.exp[c], 0); });
       const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${luckWord(d, "player")}</span></td>`)}</tbody>`]
         .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
