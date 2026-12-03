@@ -1206,10 +1206,10 @@
   // Show only the categories that score something for someone this gameweek
   // Core columns always show; pens, own goals and other only when someone has them
   const usedCats = ps => FPL_CATS.filter(([c]) => !["pen", "og", "oth"].includes(c) || ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
-  const ptsCell = v => Number.isInteger(v) ? v : v.toFixed(1);
+  const ptsCell = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);  // always one decimal, e.g. 0.0, 2.0
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
-    return `<tr class="act">${lead}<td class="kind">Realized</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td><b>${at}</b></td><td rowspan="2" class="pm ${diffCls(d)}">${signed(d)}</td></tr>` +
+    return `<tr class="act">${lead}<td class="kind">Realized</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td><b>${at.toFixed(1)}</b></td><td rowspan="2" class="pm ${diffCls(d)}">${signed(d)}</td></tr>` +
       `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td>${cats.map(([c]) => `<td>${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}<td><b>${xt.toFixed(1)}</b></td></tr>`;
   }
   const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th>${cats.map(([, l, tip]) => `<th title="${tip}">${l}</th>`).join("")}<th>Total</th><th>+/−</th></tr></thead>`;
