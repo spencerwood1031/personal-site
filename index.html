@@ -497,6 +497,14 @@
   .fpl-bar .fpl-modes { margin-bottom: 0; }
   .fpl-bar .fpl-team { margin: 0 0 0 auto; flex-wrap: nowrap; }
   .fpl-bar .fpl-team .fpl-gw { margin-left: 10px; }
+  /* Laptops: Team ID search far left, GW in the middle, folder tabs on the right */
+  @media (min-width: 561px) {
+    .fpl-bar .fpl-team { display: contents; }
+    .fpl-bar .fpl-team label { order: 1; }
+    .fpl-bar .fpl-team > button { order: 2; }
+    .fpl-bar .fpl-team .fpl-gw { order: 3; margin: 0 auto; }
+    .fpl-bar .fpl-modes { order: 4; }
+  }
   /* Phones: search box and GW on their own line on top, then the totals, then the tabs */
   @media (max-width: 560px) {
     .fpl-head { display: flex; flex-direction: column; }
