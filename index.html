@@ -392,6 +392,10 @@
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap { max-height: calc(100vh - 24px); overflow: auto; }
   /* Wide screens: the table fits, so let the header row stick to the top of the window as the page scrolls */
   @media (min-width: 1180px) { :is(#fpl-view, .fpl-pbox) > .fpl-wrap { max-height: none; overflow: visible; } }
+  /* Players leaderboard: header sticks to the top of the window while scrolling (the list is narrow enough not to need its own scroll box) */
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap:has(> .fpl-lb) { max-height: none; overflow: visible; }
+  #fpl-view .fpl-lb thead th { position: sticky; top: 0; z-index: 2; background: #f3dcd3; border-bottom: 0; box-shadow: inset 0 -2px 0 var(--red); }
+  .fpl-lb td.c { font-size: 13px; } .fpl-lb td.pm { font-size: 14px; }  /* same number sizes as the Table tab */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two { border-collapse: separate; border-spacing: 0; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two thead th { position: sticky; top: 0; z-index: 2; background: #f3dcd3; border-bottom: 0; box-shadow: inset 0 2px 0 var(--red), inset 0 -2px 0 var(--red); padding-top: 10px; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap > .fpl-two { border-top: 0; }
