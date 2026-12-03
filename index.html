@@ -400,6 +400,10 @@
   .fpl-detail .fpl-two td.kind, .fpl-detail .fpl-two th:first-child { width: 88px; }
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   .fpl-two tbody.bench td { opacity: 0.45; }
+  .fpl-two tbody.total td { background: rgba(225, 6, 0, 0.07); font-weight: 800; border-top: 2px solid var(--red) !important; }
+  .fpl-two tbody.total tr.exp td { border-top: 1px dotted var(--soft) !important; }
+  .fpl-two tbody.total td.who .pos { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; } .fpl-two tbody.total .pos.up { color: #1a7f37; } .fpl-two tbody.total .pos.down { color: var(--red); }
+  .fpl-two tbody.total + tbody tr.act td, .fpl-two tbody.total + tbody td.who { border-top: 2px solid var(--red); }
   .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
   .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: 0 0 16px; font-size: 13px; }
   /* One joined search box (ID + Show) and the GW picker, all 2px outlines, same height */
@@ -432,7 +436,8 @@
   .fpl-sum .luck.up b { color: #1a7f37; }
   .fpl-total { display: none !important; }
   /* Table view: scoreboard box left, name box right; same 2px outlines and height as the bar below */
-  .fpl-thead { display: flex; justify-content: space-between; align-items: stretch; gap: 12px; margin-bottom: 14px; }
+  .fpl-thead .fpl-sum { display: none !important; }  /* the Team Total row in the table carries the score */
+  .fpl-thead { display: flex; justify-content: flex-end; align-items: stretch; gap: 12px; margin-bottom: 14px; }
   .fpl-thead .fpl-sum { position: static; display: flex; width: auto; border-width: 2px; }
   .fpl-thead .fpl-sum .row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 16px; border-top: 0 !important; background: none; }
   .fpl-thead .fpl-sum .row + .row { border-left: 1px solid var(--red); }
@@ -1309,8 +1314,14 @@
       if (bench) firstBench = false;
       const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)} · ${f ? (f.length ? f.map(x => `${esc(x.opp)} (${x.home ? "H" : "A"})`).join(", ") : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
-    }).join("");
-    return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows}</table></div>` +
+    });
+    // Team total: starters (and captain multiplier) summed per column, as two rows like a player
+    const sumOf = row => Object.fromEntries(FPL_CATS.map(([c]) => [c, g.players.reduce((t, p) => t + (p.mult ? catVal(p, row, c) : 0), 0)]));
+    const diff = g.pts - g.xpts;
+    const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), pts: g.pts, mult: 1 }, cats,
+      `<td rowspan="2" class="who">Team Total<span class="pos ${diffCls(diff)}">${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
+    rows.unshift(team);
+    return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
       `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
   }
   function fplPitch(g) {
@@ -1360,7 +1371,7 @@
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
       (fplMode === "table" ? `<div class="fpl-mgr-row">${fplManager(g)}</div>` : "") + `</div>` +
-      (fplMode === "table" ? `<div class="fpl-thead">${fplSum(g)}${fplManager(g)}</div>` : "");
+      (fplMode === "table" ? `<div class="fpl-thead">${fplManager(g)}</div>` : "");
     fplView.innerHTML =
       (fplMode === "pitch" ? fplPitch(g) : fplTable(g)) +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
