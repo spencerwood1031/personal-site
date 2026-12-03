@@ -676,6 +676,8 @@
   .fpl-bench.out .fpl-card:not(.on) { opacity: 0.65; }
   .fpl-detail { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--red); }
   .fpl-dl { font: inherit; font-size: 11px; font-weight: 700; color: var(--red); background: none; border: 0; padding: 0; margin-left: 10px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; vertical-align: 1px; }
+  .fpl-shot { margin: 14px 0 0; text-align: center; }
+  .fpl-dl-pitch { font: inherit; font-size: 12px; font-weight: 700; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
   .fpl-detail h3 { margin: 0 0 10px; font-size: 16px; }
   .fpl-detail dl { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 10px 16px; margin: 0; font-variant-numeric: tabular-nums; }
   .fpl-detail dt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -1544,6 +1546,32 @@
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
+  // Whole pitch + bench as one image (drawn from the page itself with html2canvas, loaded only when needed)
+  let h2c = null;
+  async function fplPitchImage(btn) {
+    const area = document.querySelector(".fpl-shotarea"); if (!area) return;
+    const label = btn.textContent; btn.textContent = "Making image…"; btn.disabled = true;
+    try {
+      h2c = h2c || new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; sc.onload = () => ok(window.html2canvas); sc.onerror = no; document.head.appendChild(sc); });
+      const html2canvas = await h2c; await document.fonts.ready;
+      const pad = 12, bg = getComputedStyle(document.body).backgroundColor;
+      area.style.padding = pad + "px"; area.style.margin = -pad + "px"; area.style.background = bg;
+      const sel = [...area.querySelectorAll(".fpl-card.on")]; sel.forEach(c => c.classList.remove("on"));  // no tapped-card highlight in the image
+      const cv = await html2canvas(area, { scale: 3, backgroundColor: bg, useCORS: true, logging: false });
+      area.style.padding = area.style.margin = area.style.background = ""; sel.forEach(c => c.classList.add("on"));
+      const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+      await saveImage(blob, `${(FPL.team_name || "FPL-team").replace(/[^\p{L}\p{N}]+/gu, "-")}-GW${area.dataset.gw}.png`);
+    } catch (e) { console.error(e); } finally { btn.textContent = label; btn.disabled = false; }
+  }
+  async function saveImage(blob, file) {
+    const f = new File([blob], file, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".fpl-dl-pitch"); if (b) { e.preventDefault(); fplPitchImage(b); } });
   document.addEventListener("click", e => { const b = e.target.closest(".fpl-dl"); if (b) { e.preventDefault(); e.stopPropagation(); fplCardImage(fplDlData[+b.dataset.k]); } }, true);
   // Manager name with their overall rank underneath (top-left of the pitch, or above the table)
   function fplManager(g) {
@@ -1635,9 +1663,10 @@
       `<dl>` + stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "")) +
       (toPlay(g, p) || dnp(g, p) ? "" : `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G · ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A · 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and the expected −1 per 2 goals conceded from " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ${p.mult === 3 ? "tripled" : "doubled"} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p>`) + `</div>`;
-    return `<div class="fpl-pitch">${fplSum(g)}${fplManager(g)}${lines}</div>` +
+    return `<div class="fpl-shotarea" data-gw="${g.gw}"><div class="fpl-pitch">${fplSum(g)}${fplManager(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
-      `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
+      `<div class="fpl-line">${bench.map(card).join("")}</div></div></div>` +
+      `<p class="fpl-shot"><button type="button" class="fpl-dl-pitch">Download pitch image</button></p>` + detail;
   }
   // Scoreboard box: xPts, Realized, Lucky/Unlucky (pitch corner, or above the table)
   const deadlineText = g => new Date(g.deadline).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
