@@ -12,6 +12,8 @@ const ALLOWED = [
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const ph = url.pathname.match(/^\/api\/photo\/(\d{1,8})$/);
+    if (ph) return photo(ph[1]);
     if (!url.pathname.startsWith("/api/fpl/")) return env.ASSETS.fetch(request);
     if (request.method !== "GET") return json({ error: "GET only" }, 405);
 
@@ -32,3 +34,15 @@ export default {
 };
 
 const json = (obj, status) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
+
+// /api/photo/<player code>: the largest Premier League headshot available, served from our own
+// domain so the FPL tab can draw it into a downloadable card image (needs same-origin pixels).
+async function photo(code) {
+  for (const size of ["500x500", "250x250", "110x140"]) {
+    const res = await fetch(`https://resources.premierleague.com/premierleague25/photos/players/${size}/${code}.png`,
+      { headers: { "User-Agent": "Mozilla/5.0" }, cf: { cacheTtl: 86400, cacheEverything: true } });
+    if (res.ok && (res.headers.get("Content-Type") || "").startsWith("image/"))
+      return new Response(res.body, { headers: { "Content-Type": res.headers.get("Content-Type"), "Cache-Control": "public, max-age=86400", "X-Photo-Size": size } });
+  }
+  return new Response("not found", { status: 404 });
+}

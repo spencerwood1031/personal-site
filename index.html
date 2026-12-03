@@ -1498,9 +1498,11 @@
     const RED = "#e10600", INK = "#000", GREY = "#82878f", PAPER = "#f1e8d7", F = '"Libre Franklin", Arial, sans-serif';
     c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
     // Photo, clipped to its band
-    let im = null; for (const src of photoSrcs(o)) { if ((im = await fplLoadImg(src))) break; }
+    // Sharpest photo we can get: the big Premier League headshot (through our /api/photo), else the small stored one
+    let im = o.code ? await fplLoadImg(`/api/photo/${o.code}`) : null;
+    if (!im || im.naturalHeight < 200) { let small = null; for (const src of photoSrcs(o)) { if ((small = await fplLoadImg(src))) break; } im = small || im; }
     if (im) {
-      c.save(); c.beginPath(); c.rect(0, 0, W, 64); c.clip();
+      c.save(); c.beginPath(); c.rect(0, 0, W, 64); c.clip(); c.imageSmoothingQuality = "high";
       const h = 84, w = im.width * h / im.height; c.drawImage(im, (W - w) / 2, 64 - h + 2, w, h); c.restore();
     }
     const line = (y, col, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = 1; if (dash) c.setLineDash([1, 1.5]); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); c.restore(); };
@@ -1625,7 +1627,7 @@
     const p = fplPick == null ? null : g.players[fplPick];
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const cats = p && p.act ? usedCats([p]) : [];
-    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span>${toPlay(g, p) ? "" : dlBtn({ id: p.id, code: p.code, name: p.name, mult: p.mult, gw: g.gw, xpts: p.xpts * mul(p), pts: p.pts * mul(p) })}</h3>` +
+    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span>${toPlay(g, p) ? "" : dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: p.xpts, pts: p.pts })}</h3>` +
       // Yet to play / didn't play: one clear status box instead of a breakdown full of zeros
       (toPlay(g, p) ? `<div class="fpl-status wait"><b>Yet to play</b><span>${toPlay(g, p).length ? "vs " : ""}${esc(fixText(toPlay(g, p)))}</span></div>` :
        dnp(g, p) ? `<div class="fpl-status dnp"><b>Didn’t play</b>${dnp(g, p).length ? `<span>vs ${esc(oppText(dnp(g, p)))}</span>` : ""}</div>` :
