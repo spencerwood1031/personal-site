@@ -675,6 +675,7 @@
   .fpl-bench .fpl-line { margin-top: 0; }
   .fpl-bench.out .fpl-card:not(.on) { opacity: 0.65; }
   .fpl-detail { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--red); }
+  .fpl-dl { font: inherit; font-size: 11px; font-weight: 700; color: var(--red); background: none; border: 0; padding: 0; margin-left: 10px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; vertical-align: 1px; }
   .fpl-detail h3 { margin: 0 0 10px; font-size: 16px; }
   .fpl-detail dl { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 10px 16px; margin: 0; font-variant-numeric: tabular-nums; }
   .fpl-detail dt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -1486,6 +1487,61 @@
     p.code && `https://resources.premierleague.com/premierleague/photos/players/110x140/p${p.code}.png`].filter(Boolean);
   const photo = p => { const s = photoSrcs(p); return s.length ? `<img alt="" loading="lazy" src="${s[0]}" data-next="${s.slice(1).join(" ")}" onerror="fplImgErr(this)">` : ""; };
   window.fplImgErr = img => { const r = (img.dataset.next || "").split(" ").filter(Boolean); if (r.length) { img.dataset.next = r.slice(1).join(" "); img.src = r[0]; } else img.remove(); };
+  // ---- Shareable card image: a player's photo, xPTS, Points and luck, drawn like a pitch card ----
+  const fplDlData = [];
+  const dlBtn = (o, label = "Download image") => { fplDlData.push(o); return `<button type="button" class="fpl-dl" data-k="${fplDlData.length - 1}">${label}</button>`; };
+  const fplLoadImg = src => new Promise(ok => { const im = new Image(); if (/^https?:/.test(src)) im.crossOrigin = "anonymous"; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+  async function fplCardImage(o) {
+    await document.fonts.ready;
+    const S = 6, W = 124, H = 160, cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
+    const c = cv.getContext("2d"); c.scale(S, S);
+    const RED = "#e10600", INK = "#000", GREY = "#82878f", PAPER = "#f1e8d7", F = '"Libre Franklin", Arial, sans-serif';
+    c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+    // Photo, clipped to its band
+    let im = null; for (const src of photoSrcs(o)) { if ((im = await fplLoadImg(src))) break; }
+    if (im) {
+      c.save(); c.beginPath(); c.rect(0, 0, W, 64); c.clip();
+      const h = 84, w = im.width * h / im.height; c.drawImage(im, (W - w) / 2, 64 - h + 2, w, h); c.restore();
+    }
+    const line = (y, col, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = 1; if (dash) c.setLineDash([1, 1.5]); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); c.restore(); };
+    const spaced = (t, x, y, sp) => { for (const ch of t) { c.fillText(ch, x, y); x += c.measureText(ch).width + sp; } };
+    line(64.5, RED);
+    // Name (+ captain tag in black)
+    c.textBaseline = "alphabetic"; c.font = `700 13px ${F}`;
+    const tag = o.mult === 2 ? " (C)" : o.mult === 3 ? " (TC)" : "";
+    c.font = `700 13px ${F}`; const nw = c.measureText(o.name).width; c.font = `800 11px ${F}`; const tw = tag ? c.measureText(tag).width : 0;
+    let x = (W - nw - tw) / 2;
+    c.font = `700 13px ${F}`; c.fillStyle = RED; c.fillText(o.name, x, 82);
+    if (tag) { c.font = `800 11px ${F}`; c.fillStyle = INK; c.fillText(tag, x + nw, 82); }
+    line(89.5, RED);
+    // xPTS and Points rows
+    const row = (lab, val, y, col) => {
+      c.fillStyle = col; c.font = `700 8.5px ${F}`; c.textAlign = "left";
+      if (lab === "xPTS") { c.font = `700 8.5px ${F}`; c.fillText("x", 7, y); spaced("PTS", 7 + c.measureText("x").width + 1, y, 1); }
+      else spaced(lab, 7, y, 1);
+      c.font = `800 17px ${F}`; c.textAlign = "right"; c.fillText(val, W - 7, y + 1); c.textAlign = "left";
+    };
+    row("xPTS", o.xpts.toFixed(1), 107, INK);
+    line(113.5, GREY, true);
+    row("POINTS", String(Math.round(o.pts * 10) / 10), 131, GREY);
+    // Luck strip
+    const d = o.pts - o.xpts, up = d > 0.05, down = d < -0.05;
+    c.fillStyle = up ? "rgba(26,127,55,0.1)" : down ? "rgba(225,6,0,0.08)" : PAPER; c.fillRect(0, 138, W, H - 138);
+    line(138.5, RED);
+    c.fillStyle = up ? "#1a7f37" : down ? RED : INK; c.font = `800 13px ${F}`; c.textAlign = "center"; c.fillText(signed(d), W / 2, 154); c.textAlign = "left";
+    // Card border
+    c.strokeStyle = RED; c.lineWidth = 1.5; c.strokeRect(0.75, 0.75, W - 1.5, H - 1.5);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    const file = `${o.name.replace(/[^\p{L}\p{N}]+/gu, "-")}-GW${o.gw}.png`;
+    const f = new File([blob], file, { type: "image/png" });
+    // Phones: the share sheet has "Save Image"; computers: a normal download
+    if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest(".fpl-dl"); if (b) { e.preventDefault(); e.stopPropagation(); fplCardImage(fplDlData[+b.dataset.k]); } }, true);
   // Manager name with their overall rank underneath (top-left of the pitch, or above the table)
   function fplManager(g) {
     const name = FPL === MINE ? "Spencer Wood" : (FPL.manager || FPL.team_name || "");
@@ -1569,7 +1625,7 @@
     const p = fplPick == null ? null : g.players[fplPick];
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const cats = p && p.act ? usedCats([p]) : [];
-    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3>` +
+    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span>${toPlay(g, p) ? "" : dlBtn({ id: p.id, code: p.code, name: p.name, mult: p.mult, gw: g.gw, xpts: p.xpts * mul(p), pts: p.pts * mul(p) })}</h3>` +
       // Yet to play / didn't play: one clear status box instead of a breakdown full of zeros
       (toPlay(g, p) ? `<div class="fpl-status wait"><b>Yet to play</b><span>${toPlay(g, p).length ? "vs " : ""}${esc(fixText(toPlay(g, p)))}</span></div>` :
        dnp(g, p) ? `<div class="fpl-status dnp"><b>Didn’t play</b>${dnp(g, p).length ? `<span>vs ${esc(oppText(dnp(g, p)))}</span>` : ""}</div>` :
@@ -1631,7 +1687,7 @@
       const season = { act: {}, exp: {}, raw: rawSum(p.gws), pts: p.pts, mult: 1 };
       FPL_CATS.forEach(([c]) => { season.act[c] = p.gws.reduce((t, g) => t + g.act[c], 0); season.exp[c] = p.gws.reduce((t, g) => t + g.exp[c], 0); });
       const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${luckWord(d, "player")}</span></td>`)}</tbody>`]
-        .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
+        .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}${dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: g.xpts, pts: g.pts }, "Image")}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
       // Where he ranks this season among everyone with 270+ minutes
       const pool = all.filter(q => q.min >= 270), ord = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
       const rankBy = f => 1 + pool.filter(q => f(q) > f(p)).length;
