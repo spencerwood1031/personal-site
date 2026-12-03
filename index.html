@@ -901,9 +901,10 @@
           <li><b><span class="tip" tabindex="0" data-tip="Goalkeepers get 1 point for every 3 saves.">Save Points</span></b>: 1 per 3 saves</li>
           <li><b><span class="tip" tabindex="0" data-tip="Defensive contributions: 2 points when a defender makes 10+ clearances, blocks, interceptions and tackles, or a midfielder or forward makes 12+ (ball recoveries also count).">DEFCON Points</span></b>: points for defensive contributions</li>
           <li><b><span class="tip" tabindex="0" data-tip="The three best players in each match by FPL’s Bonus Points System get 3, 2 and 1.">Bonus Points</span></b>: FPL’s 1–3 bonus points</li>
-          <li><b><span class="tip" tabindex="0" data-tip="−1 for a yellow card, −3 for a red card.">YC + RC Points</span></b>: −1 for a yellow card, −3 for a red</li>
+          <li><b><span class="tip" tabindex="0" data-tip="Every yellow card costs 1 point.">YC Points</span></b>: −1 per yellow card</li>
+          <li><b><span class="tip" tabindex="0" data-tip="A red card (including a second yellow) costs 3 points.">RC Points</span></b>: −3 per red card</li>
         </ul>
-        <p>The last five columns are the same in both rows, because they count as they happened.</p>
+        <p>The last six columns are the same in both rows, because they count as they happened.</p>
         <p>e<sup>−<span class="lc">x</span>GC</sup> is the chance of conceding no goals, and the GC formula is the expected number of 2-goal steps, both from treating goals conceded as a random (<span class="tip" tabindex="0" data-tip="A Poisson model treats goals as rare, independent events around an average (here xGC), giving the chance of 0, 1, 2… goals.">Poisson</span>) draw around <span class="lc">x</span>GC.</p>
         <p>Captain counts double; bench doesn’t count. FPL sometimes revises <span class="lc">x</span>G, <span class="lc">x</span>A and <span class="lc">x</span>GC for a day or two after a gameweek, so the latest gameweek’s <span class="lc">x</span>PTS can shift a little.</p></details>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
@@ -1499,7 +1500,7 @@
     ["an", `${X}A/<wbr>Assists`, "Expected assists (the chance each pass becomes an assisted goal, added up) / assists"], ["a", "Assist Points", "3 points per assist. Expected = xA · 3"],
     ["csn", `${X}CS/<wbr>CS`, "Chance of a clean sheet (60+ minutes) / clean sheet kept"], ["cs", "CS Points", "Clean sheet points: GK/DEF 4, MID 1. Expected = chance · that"],
     ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded (xG of shots faced while on the pitch) / goals conceded"], ["gc", "GC Points", "GK/DEF lose 1 point per 2 goals conceded. Expected uses xGC"], ["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["sv", "Save Points", "1 point per 3 saves"],
-    ["dc", "DEFCON Points", "2 points for 10+ defensive actions (DEF) or 12+ (MID/FWD)"], ["bon", "Bonus Points", "Top 3 players per match by FPL's bonus system get 3, 2, 1"], ["cards", "YC&nbsp;+&nbsp;RC Points", "−1 yellow, −3 red"],
+    ["dc", "DEFCON Points", "2 points for 10+ defensive actions (DEF) or 12+ (MID/FWD)"], ["bon", "Bonus Points", "Top 3 players per match by FPL's bonus system get 3, 2, 1"], ["yc", "YC Points", "−1 per yellow card"], ["rc", "RC Points", "−3 per red card"],
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
   // Goals and Assists columns are plain counts (goals / xG, assists / xA), not points: not multiplied by the captaincy and not part of the totals

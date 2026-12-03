@@ -26,10 +26,10 @@ def get(path):
 
 
 # Scoring categories, in table order. FPL's "explain" identifiers map onto them.
-CATS = ["min", "g", "a", "cs", "gc", "sv", "dc", "bon", "cards", "pen", "og"]
+CATS = ["min", "g", "a", "cs", "gc", "sv", "dc", "bon", "yc", "rc", "pen", "og"]
 IDENT = {"minutes": "min", "goals_scored": "g", "assists": "a", "clean_sheets": "cs",
          "goals_conceded": "gc", "saves": "sv", "defensive_contribution": "dc", "bonus": "bon",
-         "yellow_cards": "cards", "red_cards": "cards", "penalties_saved": "pen",
+         "yellow_cards": "yc", "red_cards": "rc", "penalties_saved": "pen",
          "penalties_missed": "pen", "own_goals": "og"}
 
 
