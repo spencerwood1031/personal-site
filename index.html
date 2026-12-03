@@ -427,6 +427,7 @@
   .fpl-two td.c { font-size: 13px; }
   /* Table headers in normal case, one size, bottom-aligned so every column lines up */
   .fpl-table th, :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c, .fpl-detail .fpl-two th { text-transform: none; letter-spacing: 0; font-size: 10.5px; font-weight: 700; line-height: 1.25; vertical-align: bottom; }
+  .fpl-two th.mid { vertical-align: middle !important; }  /* Points and Luck centered in the header */
   .fpl-two td.pm { font-size: 14px; }
   .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
@@ -1479,7 +1480,7 @@
     return `<tr class="exp r1">${lead}<td class="kind">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "exp", c, 1)}</td>`).join("")}</tr>` +
       `<tr class="act r2"><td class="kind${lead ? " beside" : ""}">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "act", c, 0)}</td>`).join("")}</tr>`;
   }
-  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Points</th><th class="c">Luck</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
+  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c mid">Points</th><th class="c mid">Luck</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
   function fplTable(g) {
     if (!g.players.some(p => p.act)) return "<p>Refreshing the numbers, check back in a minute.</p>";
     const cats = usedCats(g.players);
