@@ -1428,7 +1428,7 @@
     return name || rank ? `<div class="fpl-mgr"><b>${esc(name)}</b>${rank}</div>` : "";
   }
   // Scoring categories (same keys as scripts/build_fpl.py CATS), shown as table columns
-  const FPL_CATS = [["min", "Mins", "Minutes played"], ["gn", "Goals", "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
+  const FPL_CATS = [["min", "Played", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["gn", "Goals", "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
     ["an", "Assists", "Assists / xA"], ["a", "Assist Points", "Points from assists / xA × 3"],
     ["cs", "CS", "Clean sheet / chance of one"], ["gc", "GC", "Goals conceded / xGC"], ["sv", "Saves", "Saves"],
     ["dc", "DefCon", "Defensive contributions"], ["bon", "Bonus", "Bonus"], ["cards", "Cards", "Yellow and red cards"],
