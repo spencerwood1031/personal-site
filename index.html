@@ -414,6 +414,9 @@
   .fpl-detail .fpl-two th { font-size: 9.5px; letter-spacing: 0.03em; }
   .fpl-detail .fpl-two td.kind, .fpl-detail .fpl-two th:first-child { width: 88px; }
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
+  /* Less bold: only Total and +/- stand out; the team row's category cells are regular weight */
+  .fpl-two td.tot b { font-weight: 600; }
+  .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
   .fpl-two tbody.total td { background: rgba(225, 6, 0, 0.07); font-weight: 800; border-top: 2px solid var(--red) !important; }
   .fpl-two tbody.total tr.exp td { border-top: 1px dotted var(--soft) !important; }
