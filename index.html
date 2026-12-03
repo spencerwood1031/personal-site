@@ -1416,7 +1416,7 @@
     const sumOf = row => Object.fromEntries(FPL_CATS.map(([c]) => [c, g.players.reduce((t, p) => t + (p.mult ? catVal(p, row, c) : 0), 0)]));
     const diff = g.pts - g.xpts;
     const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), pts: g.pts, mult: 1 }, cats,
-      `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
+      `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${g.upcoming ? "" : `GW${g.gw}: `}${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
     if (!g.upcoming) rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
       `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
