@@ -1643,7 +1643,7 @@
     ranked.sort((a, b) => key(b) - key(a));
     ranked.forEach((p, i) => { p.rank = i + 1; });  // rank among all players, kept when the 1% filter hides some
     const list = fplOwned === "all" ? ranked : ranked.filter(p => (p.own || 0) >= +fplOwned);
-    const th = (k, l) => `<th class="c"><button type="button" class="fpl-sort${fplSort === k ? " on" : ""}" data-sort="${k}">${l}</button></th>`;
+    const th = (k, l) => `<th class="c"><button type="button" class="fpl-sort${fplSort === k ? " on" : ""}" data-sort="${k}">${l}${fplSort === k ? " ↓" : ""}</button></th>`;
     const body = list.slice(0, fplLimit).map((p, i) => { const d = p.pts - p.xpts;
       return `<tr><td class="c rank">${p.rank}</td><td><div class="fpl-lbname"><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.show || p.name)}</button><span class="dots"></span><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}${p.own != null ? ` · ${p.own.toFixed(1)}%` : ""}</span></div></td>` +
         `<td class="c"><b>${p.xpts.toFixed(1)}</b></td><td class="c"><b>${p.pts.toFixed(1)}</b></td><td class="c pm ${diffCls(d)}">${signed(d)}</td></tr>`; }).join("");
@@ -1651,7 +1651,7 @@
     const scope = `<select class="fpl-gw fpl-scope" aria-label="Total or gameweek points"><option value="season"${fplScope === "season" ? " selected" : ""}>Season points</option>` +
       gwsAll.map(n => `<option value="${n}"${String(n) === String(fplScope) ? " selected" : ""}>GW ${n} points</option>`).join("") + `</select>` +
       (all.some(p => p.own != null) ? `<select class="fpl-gw fpl-owned" aria-label="Ownership"><option value="all"${fplOwned === "all" ? " selected" : ""}>All players</option>${["1", "2", "5"].map(n => `<option value="${n}"${fplOwned === n ? " selected" : ""}>${n}%+ owned</option>`).join("")}</select>` : "");
-    return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "PTS")}${th("pts", "Points")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">Luck ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
+    return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "PTS")}${th("pts", "Points")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">Luck${fplSort === "luck" ? " ↓" : fplSort === "unluck" ? " ↑" : ""}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
       (list.length > fplLimit ? `<button type="button" class="fpl-more">Show 50 more <span>(${Math.min(fplLimit, list.length)} of ${list.length})</span></button>` : "") +
       `<p class="fpl-note">${fplScope === "season" ? "Season so far, players with 270+ minutes" : `Gameweek ${gw}, everyone who played`}${fplOwned !== "all" ? `, owned by ${fplOwned}%+ of managers` + " (the # is still the rank among all players)" : ""}. The % is how many managers own him now. Tap a column to sort (tap Luck again to flip it), or a name for their gameweek-by-gameweek breakdown.</p>`;
   }
