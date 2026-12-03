@@ -430,9 +430,15 @@
   .fpl-sum .luck { border-top: 2px solid var(--red) !important; background: rgba(225, 6, 0, 0.06); }
   .fpl-sum .luck.up { background: rgba(26, 127, 55, 0.08); }
   .fpl-sum .luck.up b { color: #1a7f37; }
-  #fpl:not(.wide) .fpl-total { display: none; }
+  .fpl-total { display: none !important; }
+  /* Table view: scoreboard box left, name box right; same 2px outlines and height as the bar below */
+  .fpl-thead { display: flex; justify-content: space-between; align-items: stretch; gap: 12px; margin-bottom: 14px; }
+  .fpl-thead .fpl-sum { position: static; display: flex; width: auto; border-width: 2px; }
+  .fpl-thead .fpl-sum .row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 6px 16px; border-top: 0 !important; background: none; }
+  .fpl-thead .fpl-sum .row + .row { border-left: 1px solid var(--red); }
+  .fpl-thead .fpl-mgr { position: static; max-width: none; border-width: 2px; display: flex; flex-direction: column; justify-content: center; }
   /* Phones: no room in the corner, so the totals stay in the row above the pitch */
-  @media (max-width: 560px) { .fpl-sum { display: none; } #fpl:not(.wide) .fpl-total { display: flex; } }
+  @media (max-width: 560px) { .fpl-sum { display: none; } .fpl-total { display: flex !important; } .fpl-thead { display: none; } }
   .fpl-total .fpl-mgr-row { margin-left: auto; align-self: center; }
   .fpl-mgr-row .fpl-mgr { position: static; display: inline-block; max-width: none; }
   .fpl-total .fpl-mgr span { font-size: 13px; letter-spacing: 0; text-transform: none; }
@@ -1332,13 +1338,16 @@
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
-    const diff = g.pts - g.xpts;
-    const totals = `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
-      `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
-      `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span><b>${signed(diff)}</b></div></div>`;
-    return `<div class="fpl-pitch">${fplManager(g)}${totals}${lines}</div>` +
+    return `<div class="fpl-pitch">${fplManager(g)}${fplSum(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
+  }
+  // Scoreboard box: xPts, Realized, Lucky/Unlucky (pitch corner, or above the table)
+  function fplSum(g) {
+    const diff = g.pts - g.xpts;
+    return `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
+      `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
+      `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span><b>${signed(diff)}</b></div></div>`;
   }
   function renderFpl() {
     const g = FPL.gameweeks.find(x => x.gw === +fplSel.value);
@@ -1350,7 +1359,8 @@
     fplTop.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
-      (fplMode === "table" ? `<div class="fpl-mgr-row">${fplManager(g)}</div>` : "") + `</div>`;
+      (fplMode === "table" ? `<div class="fpl-mgr-row">${fplManager(g)}</div>` : "") + `</div>` +
+      (fplMode === "table" ? `<div class="fpl-thead">${fplSum(g)}${fplManager(g)}</div>` : "");
     fplView.innerHTML =
       (fplMode === "pitch" ? fplPitch(g) : fplTable(g)) +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
