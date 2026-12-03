@@ -1,6 +1,6 @@
 {
  "team_id": 7357037,
- "updated": "2026-12-02T23:38Z",
+ "updated": "2026-12-03T00:29Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -8,6 +8,7 @@
    "players": [
     {
      "name": "Raya",
+     "full": "David Raya Mart\u00edn",
      "id": 1,
      "code": 154561,
      "team": "Arsenal",
@@ -48,6 +49,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -88,6 +90,7 @@
     },
     {
      "name": "Maguire",
+     "full": "Harry Maguire",
      "id": 418,
      "code": 95658,
      "team": "Man Utd",
@@ -128,6 +131,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -168,6 +172,7 @@
     },
     {
      "name": "Shaw",
+     "full": "Luke Shaw",
      "id": 423,
      "code": 106760,
      "team": "Man Utd",
@@ -208,6 +213,7 @@
     },
     {
      "name": "B.Fernandes",
+     "full": "Bruno Borges Fernandes",
      "id": 426,
      "code": 141746,
      "team": "Man Utd",
@@ -248,6 +254,7 @@
     },
     {
      "name": "Szoboszlai",
+     "full": "Dominik Szoboszlai",
      "id": 368,
      "code": 424876,
      "team": "Liverpool",
@@ -288,6 +295,7 @@
     },
     {
      "name": "E.Le F\u00e9e",
+     "full": "Enzo Le F\u00e9e",
      "id": 542,
      "code": 484420,
      "team": "Sunderland",
@@ -328,6 +336,7 @@
     },
     {
      "name": "Isak",
+     "full": "Alexander Isak",
      "id": 379,
      "code": 219168,
      "team": "Liverpool",
@@ -368,6 +377,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -408,6 +418,7 @@
     },
     {
      "name": "Calvert-Lewin",
+     "full": "Dominic Calvert-Lewin",
      "id": 346,
      "code": 177815,
      "team": "Leeds",
@@ -448,6 +459,7 @@
     },
     {
      "name": "Kelleher",
+     "full": "Caoimh\u00edn Kelleher",
      "id": 82,
      "code": 200720,
      "team": "Brentford",
@@ -488,6 +500,7 @@
     },
     {
      "name": "Anderson",
+     "full": "Elliot Anderson",
      "id": 481,
      "code": 215379,
      "team": "Man City",
@@ -528,6 +541,7 @@
     },
     {
      "name": "Lacroix",
+     "full": "Maxence Lacroix",
      "id": 200,
      "code": 437499,
      "team": "Chelsea",
@@ -568,6 +582,7 @@
     },
     {
      "name": "Ndiaye",
+     "full": "Iliman Ndiaye",
      "id": 237,
      "code": 440993,
      "team": "Man City",
@@ -619,6 +634,7 @@
    "players": [
     {
      "name": "Raya",
+     "full": "David Raya Mart\u00edn",
      "id": 1,
      "code": 154561,
      "team": "Arsenal",
@@ -659,6 +675,7 @@
     },
     {
      "name": "Maguire",
+     "full": "Harry Maguire",
      "id": 418,
      "code": 95658,
      "team": "Man Utd",
@@ -699,6 +716,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -739,6 +757,7 @@
     },
     {
      "name": "Shaw",
+     "full": "Luke Shaw",
      "id": 423,
      "code": 106760,
      "team": "Man Utd",
@@ -779,6 +798,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -819,6 +839,7 @@
     },
     {
      "name": "B.Fernandes",
+     "full": "Bruno Borges Fernandes",
      "id": 426,
      "code": 141746,
      "team": "Man Utd",
@@ -859,6 +880,7 @@
     },
     {
      "name": "Szoboszlai",
+     "full": "Dominik Szoboszlai",
      "id": 368,
      "code": 424876,
      "team": "Liverpool",
@@ -899,6 +921,7 @@
     },
     {
      "name": "Ndiaye",
+     "full": "Iliman Ndiaye",
      "id": 237,
      "code": 440993,
      "team": "Man City",
@@ -939,6 +962,7 @@
     },
     {
      "name": "Isak",
+     "full": "Alexander Isak",
      "id": 379,
      "code": 219168,
      "team": "Liverpool",
@@ -979,6 +1003,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -1019,6 +1044,7 @@
     },
     {
      "name": "Calvert-Lewin",
+     "full": "Dominic Calvert-Lewin",
      "id": 346,
      "code": 177815,
      "team": "Leeds",
@@ -1059,6 +1085,7 @@
     },
     {
      "name": "Kelleher",
+     "full": "Caoimh\u00edn Kelleher",
      "id": 82,
      "code": 200720,
      "team": "Brentford",
@@ -1099,6 +1126,7 @@
     },
     {
      "name": "E.Le F\u00e9e",
+     "full": "Enzo Le F\u00e9e",
      "id": 542,
      "code": 484420,
      "team": "Sunderland",
@@ -1139,6 +1167,7 @@
     },
     {
      "name": "Lacroix",
+     "full": "Maxence Lacroix",
      "id": 200,
      "code": 437499,
      "team": "Chelsea",
@@ -1179,6 +1208,7 @@
     },
     {
      "name": "Anderson",
+     "full": "Elliot Anderson",
      "id": 481,
      "code": 215379,
      "team": "Man City",
@@ -1230,6 +1260,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -1270,6 +1301,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -1310,6 +1342,7 @@
     },
     {
      "name": "Ajer",
+     "full": "Kristoffer Ajer",
      "id": 87,
      "code": 191866,
      "team": "Brentford",
@@ -1350,6 +1383,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -1390,6 +1424,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -1430,6 +1465,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -1470,6 +1506,7 @@
     },
     {
      "name": "Cherki",
+     "full": "Rayan Cherki",
      "id": 399,
      "code": 466052,
      "team": "Man City",
@@ -1510,6 +1547,7 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "full": "Mamadou Sangar\u00e9",
      "id": 565,
      "code": 513545,
      "team": "Brentford",
@@ -1550,6 +1588,7 @@
     },
     {
      "name": "Szoboszlai",
+     "full": "Dominik Szoboszlai",
      "id": 368,
      "code": 424876,
      "team": "Liverpool",
@@ -1590,6 +1629,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -1630,6 +1670,7 @@
     },
     {
      "name": "Wissa",
+     "full": "Yoane Wissa",
      "id": 464,
      "code": 216646,
      "team": "Newcastle",
@@ -1670,6 +1711,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -1710,6 +1752,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -1750,6 +1793,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -1790,6 +1834,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -1841,6 +1886,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -1881,6 +1927,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -1921,6 +1968,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -1961,6 +2009,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -2001,6 +2050,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -2041,6 +2091,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -2081,6 +2132,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -2121,6 +2173,7 @@
     },
     {
      "name": "Szoboszlai",
+     "full": "Dominik Szoboszlai",
      "id": 368,
      "code": 424876,
      "team": "Liverpool",
@@ -2161,6 +2214,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -2201,6 +2255,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -2241,6 +2296,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -2281,6 +2337,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -2321,6 +2378,7 @@
     },
     {
      "name": "Wissa",
+     "full": "Yoane Wissa",
      "id": 464,
      "code": 216646,
      "team": "Newcastle",
@@ -2361,6 +2419,7 @@
     },
     {
      "name": "Ajer",
+     "full": "Kristoffer Ajer",
      "id": 87,
      "code": 191866,
      "team": "Brentford",
@@ -2401,6 +2460,7 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "full": "Mamadou Sangar\u00e9",
      "id": 565,
      "code": 513545,
      "team": "Brentford",
@@ -2452,6 +2512,7 @@
    "players": [
     {
      "name": "Donnarumma",
+     "full": "Gianluigi Donnarumma",
      "id": 384,
      "code": 204936,
      "team": "Man City",
@@ -2492,6 +2553,7 @@
     },
     {
      "name": "Hall",
+     "full": "Lewis Hall",
      "id": 449,
      "code": 487838,
      "team": "Newcastle",
@@ -2532,6 +2594,7 @@
     },
     {
      "name": "Gvardiol",
+     "full": "Jo\u0161ko Gvardiol",
      "id": 391,
      "code": 477424,
      "team": "Man City",
@@ -2572,6 +2635,7 @@
     },
     {
      "name": "Mu\u00f1oz",
+     "full": "Daniel Mu\u00f1oz Mej\u00eda",
      "id": 201,
      "code": 247348,
      "team": "Nott'm Forest",
@@ -2612,6 +2676,7 @@
     },
     {
      "name": "Saka",
+     "full": "Bukayo Saka",
      "id": 12,
      "code": 223340,
      "team": "Arsenal",
@@ -2652,6 +2717,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -2692,6 +2758,7 @@
     },
     {
      "name": "Dewsbury-Hall",
+     "full": "Kiernan Dewsbury-Hall",
      "id": 236,
      "code": 215413,
      "team": "Everton",
@@ -2732,6 +2799,7 @@
     },
     {
      "name": "Gibbs-White",
+     "full": "Morgan Gibbs-White",
      "id": 480,
      "code": 222531,
      "team": "Nott'm Forest",
@@ -2772,6 +2840,7 @@
     },
     {
      "name": "Calvert-Lewin",
+     "full": "Dominic Calvert-Lewin",
      "id": 346,
      "code": 177815,
      "team": "Leeds",
@@ -2812,6 +2881,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -2852,6 +2922,7 @@
     },
     {
      "name": "Barry",
+     "full": "Thierno Barry",
      "id": 249,
      "code": 586309,
      "team": "Everton",
@@ -2892,6 +2963,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -2932,6 +3004,7 @@
     },
     {
      "name": "Muharemovi\u0107",
+     "full": "Tarik Muharemovi\u0107",
      "id": 334,
      "code": 522047,
      "team": "Leeds",
@@ -2972,6 +3045,7 @@
     },
     {
      "name": "O'Shea",
+     "full": "Dara O'Shea",
      "id": 304,
      "code": 216616,
      "team": "Ipswich Town",
@@ -3012,6 +3086,7 @@
     },
     {
      "name": "Slater",
+     "full": "Regan Slater",
      "id": 290,
      "code": 243413,
      "team": "Hull City",
@@ -3063,6 +3138,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -3103,6 +3179,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -3143,6 +3220,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -3183,6 +3261,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -3223,6 +3302,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -3263,6 +3343,7 @@
     },
     {
      "name": "Ajer",
+     "full": "Kristoffer Ajer",
      "id": 87,
      "code": 191866,
      "team": "Brentford",
@@ -3303,6 +3384,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -3343,6 +3425,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -3383,6 +3466,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -3423,6 +3507,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -3463,6 +3548,7 @@
     },
     {
      "name": "Wissa",
+     "full": "Yoane Wissa",
      "id": 464,
      "code": 216646,
      "team": "Newcastle",
@@ -3503,6 +3589,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -3543,6 +3630,7 @@
     },
     {
      "name": "Szoboszlai",
+     "full": "Dominik Szoboszlai",
      "id": 368,
      "code": 424876,
      "team": "Liverpool",
@@ -3583,6 +3671,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -3623,6 +3712,7 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "full": "Mamadou Sangar\u00e9",
      "id": 565,
      "code": 513545,
      "team": "Brentford",
@@ -3674,6 +3764,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -3714,6 +3805,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -3754,6 +3846,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -3794,6 +3887,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -3834,6 +3928,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -3874,6 +3969,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -3914,6 +4010,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -3954,6 +4051,7 @@
     },
     {
      "name": "Szoboszlai",
+     "full": "Dominik Szoboszlai",
      "id": 368,
      "code": 424876,
      "team": "Liverpool",
@@ -3994,6 +4092,7 @@
     },
     {
      "name": "Wissa",
+     "full": "Yoane Wissa",
      "id": 464,
      "code": 216646,
      "team": "Newcastle",
@@ -4034,6 +4133,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -4074,6 +4174,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -4114,6 +4215,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -4154,6 +4256,7 @@
     },
     {
      "name": "Ajer",
+     "full": "Kristoffer Ajer",
      "id": 87,
      "code": 191866,
      "team": "Brentford",
@@ -4194,6 +4297,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -4234,6 +4338,7 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "full": "Mamadou Sangar\u00e9",
      "id": 565,
      "code": 513545,
      "team": "Brentford",
@@ -4285,6 +4390,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -4325,6 +4431,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -4365,6 +4472,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -4405,6 +4513,7 @@
     },
     {
      "name": "Ajer",
+     "full": "Kristoffer Ajer",
      "id": 87,
      "code": 191866,
      "team": "Brentford",
@@ -4445,6 +4554,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -4485,6 +4595,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -4525,6 +4636,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -4565,6 +4677,7 @@
     },
     {
      "name": "M.Sangar\u00e9",
+     "full": "Mamadou Sangar\u00e9",
      "id": 565,
      "code": 513545,
      "team": "Brentford",
@@ -4605,6 +4718,7 @@
     },
     {
      "name": "Manzambi",
+     "full": "Johan Manzambi",
      "id": 53,
      "code": 614071,
      "team": "Aston Villa",
@@ -4645,6 +4759,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -4685,6 +4800,7 @@
     },
     {
      "name": "Wissa",
+     "full": "Yoane Wissa",
      "id": 464,
      "code": 216646,
      "team": "Newcastle",
@@ -4725,6 +4841,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -4765,6 +4882,7 @@
     },
     {
      "name": "Jo\u00e3o Pedro",
+     "full": "Jo\u00e3o Pedro Junqueira de Jesus",
      "id": 165,
      "code": 475168,
      "team": "Chelsea",
@@ -4805,6 +4923,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -4845,6 +4964,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -4896,6 +5016,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -4936,6 +5057,7 @@
     },
     {
      "name": "Ajer",
+     "full": "Kristoffer Ajer",
      "id": 87,
      "code": 191866,
      "team": "Brentford",
@@ -4976,6 +5098,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -5016,6 +5139,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -5056,6 +5180,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -5096,6 +5221,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -5136,6 +5262,7 @@
     },
     {
      "name": "Tavernier",
+     "full": "Marcus Tavernier",
      "id": 68,
      "code": 201658,
      "team": "Bournemouth",
@@ -5176,6 +5303,7 @@
     },
     {
      "name": "Manzambi",
+     "full": "Johan Manzambi",
      "id": 53,
      "code": 614071,
      "team": "Aston Villa",
@@ -5216,6 +5344,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -5256,6 +5385,7 @@
     },
     {
      "name": "Barry",
+     "full": "Thierno Barry",
      "id": 249,
      "code": 586309,
      "team": "Everton",
@@ -5296,6 +5426,7 @@
     },
     {
      "name": "N.Jackson",
+     "full": "Nicolas Jackson",
      "id": 166,
      "code": 517052,
      "team": "Aston Villa",
@@ -5336,6 +5467,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -5376,6 +5508,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -5416,6 +5549,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -5456,6 +5590,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -5507,6 +5642,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -5547,6 +5683,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -5587,6 +5724,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -5627,6 +5765,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -5667,6 +5806,7 @@
     },
     {
      "name": "Van Hecke",
+     "full": "Jan Paul van Hecke",
      "id": 112,
      "code": 469142,
      "team": "Spurs",
@@ -5707,6 +5847,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -5747,6 +5888,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -5787,6 +5929,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -5827,6 +5970,7 @@
     },
     {
      "name": "Tavernier",
+     "full": "Marcus Tavernier",
      "id": 68,
      "code": 201658,
      "team": "Bournemouth",
@@ -5867,6 +6011,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -5907,6 +6052,7 @@
     },
     {
      "name": "Barry",
+     "full": "Thierno Barry",
      "id": 249,
      "code": 586309,
      "team": "Everton",
@@ -5947,6 +6093,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -5987,6 +6134,7 @@
     },
     {
      "name": "N.Jackson",
+     "full": "Nicolas Jackson",
      "id": 166,
      "code": 517052,
      "team": "Aston Villa",
@@ -6027,6 +6175,7 @@
     },
     {
      "name": "Manzambi",
+     "full": "Johan Manzambi",
      "id": 53,
      "code": 614071,
      "team": "Aston Villa",
@@ -6067,6 +6216,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -6118,6 +6268,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -6158,6 +6309,7 @@
     },
     {
      "name": "Calafiori",
+     "full": "Riccardo Calafiori",
      "id": 8,
      "code": 466075,
      "team": "Arsenal",
@@ -6198,6 +6350,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -6238,6 +6391,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -6278,6 +6432,7 @@
     },
     {
      "name": "Van Hecke",
+     "full": "Jan Paul van Hecke",
      "id": 112,
      "code": 469142,
      "team": "Spurs",
@@ -6318,6 +6473,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -6358,6 +6514,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -6398,6 +6555,7 @@
     },
     {
      "name": "Tavernier",
+     "full": "Marcus Tavernier",
      "id": 68,
      "code": 201658,
      "team": "Bournemouth",
@@ -6438,6 +6596,7 @@
     },
     {
      "name": "Gomez",
+     "full": "Diego G\u00f3mez Amarilla",
      "id": 127,
      "code": 514254,
      "team": "Brighton",
@@ -6478,6 +6637,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -6518,6 +6678,7 @@
     },
     {
      "name": "N.Jackson",
+     "full": "Nicolas Jackson",
      "id": 166,
      "code": 517052,
      "team": "Aston Villa",
@@ -6558,6 +6719,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -6598,6 +6760,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -6638,6 +6801,7 @@
     },
     {
      "name": "Barry",
+     "full": "Thierno Barry",
      "id": 249,
      "code": 586309,
      "team": "Everton",
@@ -6678,6 +6842,7 @@
     },
     {
      "name": "Manzambi",
+     "full": "Johan Manzambi",
      "id": 53,
      "code": 614071,
      "team": "Aston Villa",
@@ -6729,6 +6894,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -6769,6 +6935,7 @@
     },
     {
      "name": "Muharemovi\u0107",
+     "full": "Tarik Muharemovi\u0107",
      "id": 334,
      "code": 522047,
      "team": "Leeds",
@@ -6809,6 +6976,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -6849,6 +7017,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -6889,6 +7058,7 @@
     },
     {
      "name": "Van Hecke",
+     "full": "Jan Paul van Hecke",
      "id": 112,
      "code": 469142,
      "team": "Spurs",
@@ -6929,6 +7099,7 @@
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -6969,6 +7140,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -7009,6 +7181,7 @@
     },
     {
      "name": "Tavernier",
+     "full": "Marcus Tavernier",
      "id": 68,
      "code": 201658,
      "team": "Bournemouth",
@@ -7049,6 +7222,7 @@
     },
     {
      "name": "Gro\u00df",
+     "full": "Pascal Gro\u00df",
      "id": 124,
      "code": 60307,
      "team": "Brighton",
@@ -7089,6 +7263,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -7129,6 +7304,7 @@
     },
     {
      "name": "N.Jackson",
+     "full": "Nicolas Jackson",
      "id": 166,
      "code": 517052,
      "team": "Aston Villa",
@@ -7169,6 +7345,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -7209,6 +7386,7 @@
     },
     {
      "name": "Barry",
+     "full": "Thierno Barry",
      "id": 249,
      "code": 586309,
      "team": "Everton",
@@ -7249,6 +7427,7 @@
     },
     {
      "name": "Konsa",
+     "full": "Ezri Konsa Ngoyo",
      "id": 31,
      "code": 199798,
      "team": "Arsenal",
@@ -7289,6 +7468,7 @@
     },
     {
      "name": "Manzambi",
+     "full": "Johan Manzambi",
      "id": 53,
      "code": 614071,
      "team": "Aston Villa",
@@ -7340,6 +7520,7 @@
    "players": [
     {
      "name": "Verbruggen",
+     "full": "Bart Verbruggen",
      "id": 109,
      "code": 489639,
      "team": "Brighton",
@@ -7380,6 +7561,7 @@
     },
     {
      "name": "Gabriel",
+     "full": "Gabriel dos Santos Magalh\u00e3es",
      "id": 4,
      "code": 226597,
      "team": "Arsenal",
@@ -7420,6 +7602,7 @@
     },
     {
      "name": "Van Hecke",
+     "full": "Jan Paul van Hecke",
      "id": 112,
      "code": 469142,
      "team": "Spurs",
@@ -7460,15 +7643,16 @@
     },
     {
      "name": "Jacquet",
+     "full": "Jeremy Jacquet",
      "id": 362,
      "code": 606702,
      "team": "Liverpool",
      "pos": "DEF",
      "mult": 1,
      "min": 90,
-     "xg": 0.29,
+     "xg": 0.3,
      "xa": 0.03,
-     "xgc": 0.76,
+     "xgc": 0.72,
      "act": {
       "min": 2,
       "g": 0,
@@ -7476,7 +7660,7 @@
       "cs": 0,
       "gc": 0,
       "sv": 0,
-      "dc": 0,
+      "dc": 2,
       "bon": 0,
       "cards": 0,
       "pen": 0,
@@ -7484,22 +7668,23 @@
      },
      "exp": {
       "min": 2,
-      "g": 1.74,
+      "g": 1.8,
       "a": 0.09,
-      "cs": 1.87,
-      "gc": -0.38,
+      "cs": 1.95,
+      "gc": -0.36,
       "sv": 0,
-      "dc": 0,
+      "dc": 2,
       "bon": 0,
       "cards": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 5.32,
-     "pts": 2
+     "xpts": 7.48,
+     "pts": 4
     },
     {
      "name": "Rogers",
+     "full": "Morgan Rogers",
      "id": 40,
      "code": 244850,
      "team": "Chelsea",
@@ -7540,6 +7725,7 @@
     },
     {
      "name": "Palmer",
+     "full": "Cole Palmer",
      "id": 154,
      "code": 244851,
      "team": "Chelsea",
@@ -7580,6 +7766,7 @@
     },
     {
      "name": "Tavernier",
+     "full": "Marcus Tavernier",
      "id": 68,
      "code": 201658,
      "team": "Bournemouth",
@@ -7620,6 +7807,7 @@
     },
     {
      "name": "Manzambi",
+     "full": "Johan Manzambi",
      "id": 53,
      "code": 614071,
      "team": "Aston Villa",
@@ -7660,6 +7848,7 @@
     },
     {
      "name": "Haaland",
+     "full": "Erling Haaland",
      "id": 411,
      "code": 223094,
      "team": "Man City",
@@ -7700,6 +7889,7 @@
     },
     {
      "name": "N.Jackson",
+     "full": "Nicolas Jackson",
      "id": 166,
      "code": 517052,
      "team": "Aston Villa",
@@ -7740,6 +7930,7 @@
     },
     {
      "name": "Barry",
+     "full": "Thierno Barry",
      "id": 249,
      "code": 586309,
      "team": "Everton",
@@ -7780,6 +7971,7 @@
     },
     {
      "name": "Dubravka",
+     "full": "Martin Dubravka",
      "id": 497,
      "code": 67089,
      "team": "Spurs",
@@ -7820,6 +8012,7 @@
     },
     {
      "name": "De Cuyper",
+     "full": "Maxim De Cuyper",
      "id": 115,
      "code": 465730,
      "team": "Brighton",
@@ -7860,6 +8053,7 @@
     },
     {
      "name": "Gro\u00df",
+     "full": "Pascal Gro\u00df",
      "id": 124,
      "code": 60307,
      "team": "Brighton",
@@ -7900,6 +8094,7 @@
     },
     {
      "name": "Muharemovi\u0107",
+     "full": "Tarik Muharemovi\u0107",
      "id": 334,
      "code": 522047,
      "team": "Leeds",
@@ -7939,11 +8134,11 @@
      "pts": 1
     }
    ],
-   "xpts": 53.6,
-   "pts": 45,
+   "xpts": 55.8,
+   "pts": 47,
    "hits": 0,
-   "overall_rank": 23750,
-   "total": 815
+   "overall_rank": 26386,
+   "total": 860
   }
  ]
 }
