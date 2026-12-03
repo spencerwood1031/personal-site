@@ -133,7 +133,8 @@ def write_fixtures(boot, gw):
     clubs = {}
     for f in get(f"fixtures/?event={gw}"):
         for us, them, home in ((f["team_h"], f["team_a"], True), (f["team_a"], f["team_h"], False)):
-            clubs.setdefault(name[us], []).append({"opp": short[them], "home": home, "ko": f["kickoff_time"], "started": bool(f["started"])})
+            clubs.setdefault(name[us], []).append({"opp": short[them], "home": home, "ko": f["kickoff_time"], "started": bool(f["started"]),
+                                         "finished": bool(f.get("finished") or f.get("finished_provisional"))})
     (OUT.parent / "fpl-fixtures.json").write_text(json.dumps({"gw": gw, "clubs": clubs}, separators=(",", ":"), ensure_ascii=False) + "\n")
 
 

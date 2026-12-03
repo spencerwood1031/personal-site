@@ -459,6 +459,7 @@
   .fpl-total .fpl-mgr b { font-size: 15px; color: inherit; }
   @media (max-width: 480px) { .fpl-mgr { top: 6px; right: 6px; max-width: 30%; padding: 5px 7px; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
   .fpl-who { margin: 0 0 10px; font-size: 14px; }
+  .fpl-who a { color: var(--red); }
   /* Players tab */
   .fpl-pbox { border-top: 2px solid var(--red); }
   .fpl-psearch { padding: 14px 0 12px; flex: 1 1 260px; }
@@ -536,6 +537,14 @@
   .fpl-card .pts.fix .ko { display: block; padding: 0; font-size: 11px; }
   .fpl-card.on .pts.fix { color: var(--paper); }
   .fpl-two tbody.wait td { opacity: 0.55; }
+  .fpl-two tbody.dnp td:not(.dnp-cell) { opacity: 0.55; }
+  .fpl-two td.dnp-cell { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a;
+    background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.035) 0 8px, transparent 8px 16px); }
+  /* Didn't play: grey photo with a DNP stamp, greyed numbers */
+  .fpl-card.dnp .ph { position: relative; }
+  .fpl-card.dnp .ph img { filter: grayscale(1); opacity: 0.55; }
+  .fpl-card.dnp .ph::after { content: "DNP"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); border: 2px solid var(--ink); color: var(--ink); background: var(--paper); font-size: 12px; font-weight: 900; line-height: 1; letter-spacing: 0.12em; padding: 3px 5px; }
+  .fpl-card.dnp:not(.on) .pts b, .fpl-card.dnp:not(.on) .pts .d { color: #8a8a8a; }
   .fpl-card.on .pts, .fpl-card.on .pts .d { border-color: var(--paper); }
   .fpl-card.on .pts i, .fpl-card.on .pts b, .fpl-card.on .pts .d { color: var(--paper); }
   .fpl-card.on .pts .d { background: rgba(255, 255, 255, 0.15); }
@@ -1315,6 +1324,16 @@
     const f = fplFix.clubs[p.team] || [];
     return f.some(x => x.started) ? null : f;
   };
+  // Didn't play: 0 minutes once the club's match is over (or any past gameweek). Returns the club's fixtures
+  // (empty for past gameweeks), or null if the player played, is yet to play, or his match is still going.
+  const dnp = (g, p) => {
+    if (p.min > 0 || toPlay(g, p)) return null;
+    if (!fplFix || fplFix.gw !== g.gw) return [];
+    const f = fplFix.clubs[p.team] || [];
+    const over = x => x.finished != null ? x.finished : Date.now() > Date.parse(x.ko) + 115 * 60000;
+    return f.length && f.every(over) ? f : null;
+  };
+  const oppText = f => f.map(x => `${esc(x.opp)} (${x.home ? "H" : "A"})`).join(", ");
   const koTime = iso => new Date(iso).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
   const fixText = f => f.length ? f.map(x => `${x.opp} (${x.home ? "H" : "A"}) ${koTime(x.ko)}`).join(", ") : "No match this gameweek";
   // Captain (x2) and triple captain (x3) points shown multiplied; bench and normal players x1
@@ -1356,9 +1375,11 @@
     const cats = usedCats(g.players);
     let firstBench = true;
     const rows = g.players.map(p => {
-      const bench = p.mult === 0, f = toPlay(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "");
+      const bench = p.mult === 0, f = toPlay(g, p), dn = dnp(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "") + (dn ? " dnp" : "");
       if (bench) firstBench = false;
-      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)} · ${f ? (f.length ? f.map(x => `${esc(x.opp)} (${x.home ? "H" : "A"})`).join(", ") : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
+      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)}${dn ? (dn.length ? " · " + oppText(dn) : "") : " · " + (f ? (f.length ? oppText(f) : "No match") : p.min + "′")}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
+      if (dn) return `<tbody class="${cls}"><tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
+        `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="exp"><td class="kind beside">Expected</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
     });
     // Team total: starters (and captain multiplier) summed per column, as two rows like a player
@@ -1377,9 +1398,9 @@
     const bench = idx.filter(i => !on.includes(i));
     if (fplPick != null && !g.players[fplPick]) fplPick = null;  // nothing selected until a card is tapped
     const card = i => {
-      const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k, f = toPlay(g, p);  // xpts = sum of expected categories
+      const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k, f = toPlay(g, p), dn = dnp(g, p);  // xpts = sum of expected categories
       const pts = f ? `<span class="pts fix">${f.length ? f.map(x => `<span class="vs">vs ${esc(x.opp)} (${x.home ? "H" : "A"})</span><span class="ko">${koTime(x.ko)}</span>`).join("") : `<span class="vs">No match</span>`}</span>` : null;
-      return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}${f ? " wait" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
+      return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}${f ? " wait" : ""}${dn ? " dnp" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
         `<span class="ph">${photo(p)}</span>` +
         `<span class="nm">${esc(p.name)}${tagOf(p.mult)}</span>` +
         (pts || `<span class="pts"><span class="x"><i>${X}Pts</i><b>${(p.xpts * k).toFixed(1)}</b></span><span class="r"><i>Pts</i><b>${p.pts * k}</b></span>` +
@@ -1391,7 +1412,8 @@
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const cats = p && p.act ? usedCats([p]) : [];
     const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3>` +
-      (toPlay(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Yet to play: ${esc(fixText(toPlay(g, p)))}.</p>` : "") + `<dl>` +
+      (toPlay(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Yet to play: ${esc(fixText(toPlay(g, p)))}.</p>` : "") +
+      (dnp(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Didn’t play${dnp(g, p).length ? " vs " + oppText(dnp(g, p)) : ""}.</p>` : "") + `<dl>` +
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
