@@ -1347,8 +1347,8 @@
   // bottom third of luck sizes = "a tad", top fifth = "very", the smallest few percent = "about right".
   const LUCK_CUTS = { team: [1, 5, 15], player: [1, 3, 7.5] };  // team gameweek; one player's season
   const luckWord = (d, kind = "team") => {
-    const [even, tad, very] = LUCK_CUTS[kind], a = Math.abs(d), w = d >= 0 ? "lucky" : "unlucky";
-    return a < even ? "About right" : a < tad ? "A tad " + w : a <= very ? w[0].toUpperCase() + w.slice(1) : "Very " + w;
+    const [even, tad, very] = LUCK_CUTS[kind], a = Math.abs(d), w = d >= 0 ? "LUCKY" : "UNLUCKY";  // always all caps
+    return a < even ? "ABOUT RIGHT" : a < tad ? "A TAD " + w : a <= very ? w : "VERY " + w;
   };
   const diffCls = d => d > 0.05 ? "up" : d < -0.05 ? "down" : "";
   let fplMode = "pitch", fplPick = null, fplFix = null;
