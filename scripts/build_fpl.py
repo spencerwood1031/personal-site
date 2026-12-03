@@ -170,6 +170,7 @@ def main():
                 raise
     OUT.write_text(json.dumps({
         "team_id": TEAM_ID,
+        "team_name": get(f"entry/{TEAM_ID}/").get("name", ""),
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "gameweeks": gws,
     }, indent=1) + "\n")

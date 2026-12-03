@@ -1301,10 +1301,11 @@
   const ptsCell = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);  // always one decimal, e.g. 0.0, 2.0
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
-    return `<tr class="act">${lead}<td class="kind">Realized</td>${cats.map(([c]) => `<td class="c">${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}<td class="c"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td></tr>` +
-      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td>${cats.map(([c]) => `<td class="c">${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}<td class="c"><b>${xt.toFixed(1)}</b></td></tr>`;
+    // Total and +/- come first (left), then one column per scoring category
+    return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => `<td class="c">${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}</tr>` +
+      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => `<td class="c">${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}</tr>`;
   }
-  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}<th class="c">Total</th><th class="c">+/−</th></tr></thead>`;
+  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Total</th><th class="c">+/−</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
   function fplTable(g) {
     if (!g.players.some(p => p.act)) return "<p>Refreshing the numbers, check back in a minute.</p>";
     const cats = usedCats(g.players);
@@ -1319,7 +1320,7 @@
     const sumOf = row => Object.fromEntries(FPL_CATS.map(([c]) => [c, g.players.reduce((t, p) => t + (p.mult ? catVal(p, row, c) : 0), 0)]));
     const diff = g.pts - g.xpts;
     const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), pts: g.pts, mult: 1 }, cats,
-      `<td rowspan="2" class="who">Team Total<span class="pos ${diffCls(diff)}">${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
+      `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
     rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
       `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
