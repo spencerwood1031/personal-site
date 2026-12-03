@@ -403,12 +403,12 @@
   .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
   .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 16px; padding: 10px 14px; background: rgba(225, 6, 0, 0.05); font-size: 13px; }
   @media (min-width: 1100px) { .fpl-card { flex-basis: 128px; } .fpl-line { gap: 10px; } }
-  .fpl-mgr { position: absolute; z-index: 2; top: 10px; left: 10px; max-width: 30%; line-height: 1.25; padding: 7px 10px; background: var(--paper); border: 1px solid var(--red); }
+  .fpl-mgr { position: absolute; z-index: 2; top: 10px; right: 10px; text-align: right; max-width: 30%; line-height: 1.25; padding: 7px 10px; background: var(--paper); border: 1px solid var(--red); }
   .fpl-mgr b { display: block; font-size: 15px; font-weight: 800; }
   .fpl-mgr span { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .fpl-mgr em { font-style: normal; font-weight: 400; }
-  /* Totals box in the pitch's top-right corner; the big totals row above is only for the table view */
-  .fpl-sum { position: absolute; z-index: 2; top: 10px; right: 10px; padding: 7px 10px; background: var(--paper); border: 1px solid var(--red); text-align: right; }
+  /* Totals box in the pitch's top-left corner (name and rank top-right); the big totals row above is only for the table view */
+  .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 7px 10px; background: var(--paper); border: 1px solid var(--red); }
   .fpl-sum div + div { margin-top: 6px; }
   .fpl-sum b { display: block; font-size: 22px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
   .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -416,8 +416,9 @@
   #fpl:not(.wide) .fpl-total { padding-bottom: 6px; }
   /* Phones: no room in the corner, so the totals stay in the row above the pitch */
   @media (max-width: 560px) { .fpl-sum { display: none; } #fpl:not(.wide) .fpl-total > div:not(.fpl-modes) { display: block; } #fpl:not(.wide) .fpl-total { padding-bottom: 12px; } }
+  .fpl-mgr-row { text-align: right; }
   .fpl-mgr-row .fpl-mgr { position: static; display: inline-block; max-width: none; margin-bottom: 12px; }
-  @media (max-width: 480px) { .fpl-mgr { top: 6px; left: 6px; max-width: 30%; padding: 5px 7px; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
+  @media (max-width: 480px) { .fpl-mgr { top: 6px; right: 6px; max-width: 30%; padding: 5px 7px; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
   .fpl-team #fpl-who { flex-basis: 100%; margin-bottom: 4px; font-size: 14px; }
   .fpl-team label > span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
   .fpl-team input { font: inherit; width: 130px; padding: 5px 8px; color: var(--red); background: none; border: 1px solid var(--red); }
