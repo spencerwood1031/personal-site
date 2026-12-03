@@ -359,6 +359,7 @@
   }
 
   /* FPL xPts */
+  #fpl:not(.wide) { max-width: 700px; }
   .page > main { min-width: 0; } /* lets wide tables scroll inside their box on phones */
   .fpl-team .fpl-gw { margin-left: auto; }
   .fpl-gw { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
@@ -1255,6 +1256,7 @@
     const g = FPL.gameweeks.find(x => x.gw === +fplSel.value);
     if (!g) return;
     const diff = g.pts - g.xpts;
+    document.getElementById("fpl").classList.toggle("wide", fplMode === "table");  // the table uses the full width; the pitch keeps its shape
     fplView.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
