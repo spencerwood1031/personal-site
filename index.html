@@ -400,6 +400,10 @@
   .fpl-two tr.exp td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
   .fpl-two .c { width: 76px; min-width: 76px; }
   .fpl-two td.c, .fpl-two th.c { text-align: center; }
+  /* Position tag before each name in the table */
+  .ptag { display: inline-block; min-width: 30px; box-sizing: border-box; text-align: center; margin-right: 7px; padding: 3px 4px; border-radius: 3px; vertical-align: 2px;
+    font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.06em; color: #fff; }
+  .ptag.GK { background: #e8b400; } .ptag.DEF { background: #2f8f4e; } .ptag.MID { background: #2b6cb0; } .ptag.FWD { background: #c0392b; }
   .fpl-two td.na { background: rgba(0, 0, 0, 0.04); }  /* numbers and their headers centered */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 54px; min-width: 54px; padding-left: 4px; padding-right: 4px; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c { font-size: 10px; letter-spacing: 0.04em; }
@@ -1399,7 +1403,7 @@
     const rows = g.players.map(p => {
       const bench = p.mult === 0, f = toPlay(g, p), dn = dnp(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "") + (dn ? " dnp" : "");
       if (bench) firstBench = false;
-      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos">${esc(p.pos)}${dn ? (dn.length ? " · " + oppText(dn) : "") : " · " + (f ? (f.length ? oppText(f) : "No match") : p.min + "′")}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
+      const lead = `<td rowspan="2" class="who"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${esc(p.name)}${tagOf(p.mult)}<span class="pos">${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
       if (dn) return `<tbody class="${cls}"><tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
         `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="exp"><td class="kind beside">Expected</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
