@@ -1659,7 +1659,8 @@
       updated: MINE && MINE.updated, gameweeks };
   }
   const fplWho = document.getElementById("fpl-who"), fplId = document.getElementById("fpl-id");
-  const goTeam = () => { const id = fplId.value.replace(/\D/g, ""); if (id && location.hash !== "#fpl/" + id) location.hash = "#fpl/" + id; };
+  // Load the typed team, then empty the box again (the team's name shows on the pitch)
+  const goTeam = () => { const id = fplId.value.replace(/\D/g, ""); fplId.value = ""; if (id && location.hash !== "#fpl/" + id) location.hash = "#fpl/" + id; };
   document.getElementById("fpl-team").addEventListener("submit", e => { e.preventDefault(); fplId.blur(); goTeam(); });
   fplId.addEventListener("change", goTeam);  // also when you type an ID and tap away
   // Next gameweek, listed ahead of its deadline: the latest squad, every player "yet to play" with his fixture.
