@@ -425,6 +425,8 @@
   /* Player column only as wide as the names; smaller numbers */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two td.who, :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th:first-child { width: 1%; white-space: nowrap; }
   .fpl-two td.c { font-size: 13px; }
+  /* Table headers in normal case, one size, bottom-aligned so every column lines up */
+  .fpl-table th, :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c, .fpl-detail .fpl-two th { text-transform: none; letter-spacing: 0; font-size: 10.5px; font-weight: 700; line-height: 1.25; vertical-align: bottom; }
   .fpl-two td.pm { font-size: 14px; }
   .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
@@ -1447,7 +1449,7 @@
     ["an", `${X}A/<wbr>Assists`, "Assists / xA"], ["a", "Assist Points", "Points from assists / xA × 3"],
     ["csn", `${X}CS/<wbr>CS`, "Chance of a clean sheet / clean sheets kept"], ["cs", "CS Points", "Clean sheet points / chance × clean sheet points"],
     ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded / goals conceded"], ["gc", "GC Points", "Goals conceded points / −0.5 × xGC"], ["sv", "Save Points", "Saves"],
-    ["dc", "DEFCON Points", "Defensive contributions"], ["bon", "Bonus Points", "Bonus"], ["cards", "YC + RC Points", "Yellow and red cards"],
+    ["dc", "DEFCON Points", "Defensive contributions"], ["bon", "Bonus Points", "Bonus"], ["cards", "YC&nbsp;+&nbsp;RC Points", "Yellow and red cards"],
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
   // Goals and Assists columns are plain counts (goals / xG, assists / xA), not points: not multiplied by the captaincy and not part of the totals
