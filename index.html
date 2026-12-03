@@ -528,6 +528,20 @@
   .fpl-sugg li.on, .fpl-sugg li[data-el]:hover { background: rgba(225, 6, 0, 0.08); }
   .fpl-sugg li.none { color: #8a8a8a; cursor: default; }
   .fpl-ptop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+  /* Phones: controls join into one continuous block of touching boxes, the full width of the page */
+  @media (max-width: 560px) {
+    .fpl-bar .fpl-team { display: flex; width: 100%; }
+    .fpl-bar .fpl-team label { flex: 1 1 auto; min-width: 0; }
+    .fpl-bar .fpl-team input { width: 100%; box-sizing: border-box; }
+    .fpl-bar .fpl-team .fpl-gw { margin-left: -2px !important; }
+    .fpl-ptop { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 14px 0 12px; }
+    .fpl-ptop .fpl-psearch { grid-column: 1 / -1; padding: 0; }
+    .fpl-ptop .fpl-psearch input, .fpl-ptop .fpl-sugg { max-width: none; }
+    .fpl-ptop .fpl-sugg { top: 100%; }
+    .fpl-ptop .fpl-scope, .fpl-ptop .fpl-owned { width: 100%; margin: -2px 0 0; text-align: left; }
+    .fpl-ptop .fpl-owned { width: calc(100% + 2px); margin-left: -2px; }
+    .fpl-ptop .fpl-scope:only-of-type { grid-column: 1 / -1; }
+  }
   .fpl-scope { margin: 0 0 12px auto; height: 34px; box-sizing: border-box; }
   .fpl-owned { margin: 0 0 12px 10px; height: 34px; box-sizing: border-box; }
   @media (min-width: 561px) { .fpl-scope, .fpl-owned { margin-top: 12px; } }
