@@ -360,10 +360,10 @@
 
   /* FPL xPts */
   .page > main { min-width: 0; } /* lets wide tables scroll inside their box on phones */
-  .fpl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-  .fpl-head select { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
+  .fpl-team .fpl-gw { margin-left: auto; }
+  .fpl-gw { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
   .fpl-total { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 36px; margin-bottom: 30px; padding-bottom: 22px; border-bottom: 2px solid var(--red); }
-  @media (max-width: 560px) { .fpl-team input { width: 105px; } .fpl-team { padding: 14px; } }
+  @media (max-width: 560px) { .fpl-team .fpl-gw { margin-left: 0; flex-basis: 100%; } .fpl-team input { width: 105px; } .fpl-team { padding: 14px; } }
   .fpl-total b { display: block; font-size: 38px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
   .fpl-total span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-wrap { overflow-x: auto; }
@@ -393,7 +393,7 @@
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   .fpl-two tbody.bench td { opacity: 0.45; }
   .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
-  .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 4px 0 34px; padding: 16px 18px; background: rgba(225, 6, 0, 0.05); font-size: 13px; }
+  .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 34px; padding: 16px 18px; background: rgba(225, 6, 0, 0.05); font-size: 13px; }
   .fpl-mgr { position: absolute; z-index: 2; top: 10px; left: 10px; max-width: 30%; line-height: 1.25; padding: 7px 10px; background: var(--paper); border: 1px solid var(--red); }
   .fpl-mgr b { display: block; font-size: 15px; font-weight: 800; }
   .fpl-mgr span { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -630,13 +630,11 @@
 
     <!-- FPL xPts: numbers come from data/fpl.json, rebuilt every few hours by .github/workflows/fpl.yml -->
     <section id="fpl">
-      <div class="fpl-head">
-        <select id="fpl-gw" aria-label="Gameweek"></select>
-      </div>
       <form id="fpl-team" class="fpl-team" autocomplete="off">
         <span id="fpl-who"></span>
         <label><span>See your team</span> <input id="fpl-id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="FPL Team ID" aria-label="FPL Team ID"></label>
         <button type="submit">Show</button>
+        <select id="fpl-gw" class="fpl-gw" aria-label="Gameweek"></select>
       </form>
       <div id="fpl-view"><p>Loading…</p></div>
       <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
