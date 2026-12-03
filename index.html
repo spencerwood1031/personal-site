@@ -1506,11 +1506,24 @@
     if (im) {
       c.save(); c.beginPath(); c.rect(0, 0, W, PH); c.clip(); c.imageSmoothingQuality = "high";
       // The big headshot is tight around the head, so fit it whole with a little headroom
-      const h = big ? PH - 5 : PH + 20, w = im.width * h / im.height; c.drawImage(im, (W - w) / 2, PH - h + (big ? 0 : 2), w, h); c.restore();
+      const h = big ? PH - 5 : PH + 20, w = im.width * h / im.height;
+      let src = im;
+      if (o.dnp) {  // grey, faded photo like the pitch card
+        const t = document.createElement("canvas"); t.width = im.naturalWidth; t.height = im.naturalHeight;
+        const tc = t.getContext("2d"); tc.drawImage(im, 0, 0);
+        try { const px = tc.getImageData(0, 0, t.width, t.height); for (let k = 0; k < px.data.length; k += 4) { const v = 0.3 * px.data[k] + 0.59 * px.data[k + 1] + 0.11 * px.data[k + 2]; px.data[k] = px.data[k + 1] = px.data[k + 2] = v; } tc.putImageData(px, 0, 0); } catch (e) {}
+        src = t; c.globalAlpha = 0.55;
+      }
+      c.drawImage(src, (W - w) / 2, PH - h + (big ? 0 : 2), w, h); c.globalAlpha = 1; c.restore();
     }
     const line = (y, col, dash) => { c.save(); c.strokeStyle = col; c.lineWidth = 1; if (dash) c.setLineDash([1, 1.5]); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); c.restore(); };
     const spaced = (t, x, y, sp) => { for (const ch of t) { c.fillText(ch, x, y); x += c.measureText(ch).width + sp; } };
     line(PH + 0.5, RED);
+    if (o.dnp) {  // DNP stamp across the photo
+      c.save(); c.translate(W / 2, PH / 2 + 4); c.rotate(-8 * Math.PI / 180); c.font = `800 14px ${F}`;
+      const sw = c.measureText("DNP").width + 16; c.fillStyle = PAPER; c.fillRect(-sw / 2, -11, sw, 22);
+      c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(-sw / 2, -11, sw, 22); c.fillStyle = INK; c.textAlign = "center"; c.fillText("DNP", 0, 5); c.restore();
+    }
     // Name (+ captain tag in black)
     c.textBaseline = "alphabetic"; c.font = `700 13px ${F}`;
     const tag = o.mult === 2 ? " (C)" : o.mult === 3 ? " (TC)" : "";
@@ -1526,14 +1539,14 @@
       else spaced(lab, 7, y, 1);
       c.font = `800 17px ${F}`; c.textAlign = "right"; c.fillText(val, W - 7, y + 1); c.textAlign = "left";
     };
-    row("xPTS", o.xpts.toFixed(1), 107 + Y, INK);
+    row("xPTS", o.xpts.toFixed(1), 107 + Y, o.dnp ? GREY : INK);
     line(113.5 + Y, GREY, true);
     row("POINTS", String(Math.round(o.pts * 10) / 10), 131 + Y, GREY);
     // Luck strip
     const d = o.pts - o.xpts, up = d > 0.05, down = d < -0.05;
     c.fillStyle = up ? "rgba(26,127,55,0.1)" : down ? "rgba(225,6,0,0.08)" : PAPER; c.fillRect(0, 138 + Y, W, H - 138 - Y);
     line(138.5 + Y, RED);
-    c.fillStyle = up ? "#1a7f37" : down ? RED : INK; c.font = `800 13px ${F}`; c.textAlign = "center"; c.fillText(signed(d), W / 2, 154 + Y); c.textAlign = "left";
+    c.fillStyle = o.dnp ? GREY : up ? "#1a7f37" : down ? RED : INK; c.font = `800 13px ${F}`; c.textAlign = "center"; c.fillText(signed(d), W / 2, 154 + Y); c.textAlign = "left";
     // Card border
     c.strokeStyle = RED; c.lineWidth = 1.5; c.strokeRect(0.75, 0.75, W - 1.5, H - 1.5);
     const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
@@ -1660,7 +1673,7 @@
     const p = fplPick == null ? null : g.players[fplPick];
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const cats = p && p.act ? usedCats([p]) : [];
-    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span>${toPlay(g, p) ? "" : dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: p.xpts, pts: p.pts })}</h3>` +
+    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span>${toPlay(g, p) ? "" : dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: p.xpts, pts: p.pts, dnp: !!dnp(g, p) })}</h3>` +
       // Yet to play / didn't play: one clear status box instead of a breakdown full of zeros
       (toPlay(g, p) ? `<div class="fpl-status wait"><b>Yet to play</b><span>${toPlay(g, p).length ? "vs " : ""}${esc(fixText(toPlay(g, p)))}</span></div>` :
        dnp(g, p) ? `<div class="fpl-status dnp"><b>Didn’t play</b>${dnp(g, p).length ? `<span>vs ${esc(oppText(dnp(g, p)))}</span>` : ""}</div>` :
@@ -1683,7 +1696,7 @@
   }
   // ---- Players tab: any player's expected vs realized points, season and by gameweek ----
   // Built in the browser from data/fpl-players.json + every data/fpl-live/<gw>.json
-  let fplSeason = null, fplSeasonLoading = null, fplPlayer = null, fplSort = "xpts", fplScope = "season", fplOwned = "all", fplLimit = 50;
+  let fplSeason = null, fplSeasonGws = [], fplSeasonLoading = null, fplPlayer = null, fplSort = "xpts", fplScope = "season", fplOwned = "all", fplLimit = 50;
   function loadSeason() {
     fplSeasonLoading = fplSeasonLoading || (async () => {
       fplMeta = fplMeta || getJSON("data/fpl-players.json");
@@ -1701,7 +1714,7 @@
         p.xpts += x; p.pts += s.pts; p.min += s.min;
       }));
       Object.values(by).forEach(p => p.gws.sort((a, b) => b.gw - a.gw));
-      fplSeason = by;
+      fplSeason = by; fplSeasonGws = meta.gws;
       if (fplMode === "players") renderFpl();
     })().catch(() => { fplSeasonLoading = null; pageWait(false); fplView.innerHTML = "<p>The player numbers couldn't be loaded. Try again in a minute.</p>"; });
   }
@@ -1720,10 +1733,15 @@
     const p = fplPlayer != null && fplSeason[fplPlayer];
     if (p) {
       const cats = usedCats(p.gws), d = p.pts - p.xpts;
+      // Every gameweek since his first appearance, with "Didn't play" rows for the weeks he missed
+      const first = Math.min(...p.gws.map(g => g.gw));
+      const weeks = fplSeasonGws.filter(gw => gw >= first).sort((a, b) => b - a).map(gw => p.gws.find(g => g.gw === gw) || { gw, dnp: true });
+      const dnpRow = g => `<tbody class="dnp"><tr class="exp r1"><td rowspan="2" class="who"><span>GW ${g.gw}</span>${dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: 0, pts: 0, dnp: true }, "Image")}<span class="pos"><span>0′</span></span></td><td class="kind">Expected</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
+        `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="act r2"><td class="kind beside">Realized</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       const season = { act: {}, exp: {}, raw: rawSum(p.gws), pts: p.pts, mult: 1 };
       FPL_CATS.forEach(([c]) => { season.act[c] = p.gws.reduce((t, g) => t + g.act[c], 0); season.exp[c] = p.gws.reduce((t, g) => t + g.exp[c], 0); });
       const rows = [`<tbody class="total">${breakdownRows(season, cats, `<td rowspan="2" class="who">Season<span class="pos ${diffCls(d)}">${luckWord(d, "player")}</span></td>`)}</tbody>`]
-        .concat(p.gws.map(g => `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}${dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: g.xpts, pts: g.pts }, "Image")}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
+        .concat(weeks.map(g => g.dnp ? dnpRow(g) : `<tbody>${breakdownRows(g, cats, `<td rowspan="2" class="who">GW ${g.gw}${dlBtn({ id: p.id, code: p.code, name: p.name, mult: 1, gw: g.gw, xpts: g.xpts, pts: g.pts }, "Image")}<span class="pos">${g.min}′</span><span class="pos">${X}G ${fix(g.xg, 2)} · ${X}A ${fix(g.xa, 2)}</span></td>`)}</tbody>`));
       // Where he ranks this season among everyone with 270+ minutes
       const pool = all.filter(q => q.min >= 270), ord = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
       const rankBy = f => 1 + pool.filter(q => f(q) > f(p)).length;
