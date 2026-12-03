@@ -407,7 +407,7 @@
     font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.06em; color: #fff; }
   .ptag.GK { background: #e8b400; } .ptag.DEF { background: #2f8f4e; } .ptag.MID { background: #2b6cb0; } .ptag.FWD { background: #c0392b; }
   .fpl-two td.na { background: rgba(0, 0, 0, 0.04); }  /* numbers and their headers centered */
-  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 54px; min-width: 54px; padding-left: 4px; padding-right: 4px; }
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 46px; min-width: 46px; padding-left: 4px; padding-right: 4px; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c { font-size: 10px; letter-spacing: 0.04em; }
   .fpl-detail .fpl-two { table-layout: fixed; width: auto; }
   .fpl-detail .fpl-two .c { width: 50px; min-width: 0; padding-left: 3px; padding-right: 6px; }
@@ -416,6 +416,8 @@
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   /* Less bold: only Total and +/- stand out; the team row's category cells are regular weight */
   .fpl-two td.tot b { font-weight: 600; }
+  /* Narrower number columns; row labels in normal case */
+  .fpl-two td.kind { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
   .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
   .fpl-two tbody.total td { background: rgba(225, 6, 0, 0.07); font-weight: 800; border-top: 2px solid var(--red) !important; }
@@ -1453,7 +1455,7 @@
     return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "act", c, 0)}</td>`).join("")}</tr>` +
       `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c${RAW[c] ? " raw" : ""}">${cellVal(p, "exp", c, 1)}</td>`).join("")}</tr>`;
   }
-  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Total</th><th class="c">+/−</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
+  const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Total</th><th class="c">Luck</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
   function fplTable(g) {
     if (!g.players.some(p => p.act)) return "<p>Refreshing the numbers, check back in a minute.</p>";
     const cats = usedCats(g.players);
