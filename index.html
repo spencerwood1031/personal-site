@@ -427,7 +427,8 @@
   .fpl-two td.c { font-size: 13px; }
   /* Table headers in normal case, one size, bottom-aligned so every column lines up */
   .fpl-table th, :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c, .fpl-detail .fpl-two th { text-transform: none; letter-spacing: 0; font-size: 10.5px; font-weight: 700; line-height: 1.25; vertical-align: bottom; }
-  .fpl-two th.mid { vertical-align: middle !important; }  /* Points and Luck centered in the header */
+  .fpl-two th.mid { vertical-align: middle !important; }
+  .fpl-two td.who .pos .ptag { margin-right: 6px; vertical-align: 1px; }  /* position tag sits on the minutes line */  /* Points and Luck centered in the header */
   .fpl-two td.pm { font-size: 14px; }
   .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
@@ -1488,7 +1489,7 @@
     const rows = g.players.map(p => {
       const bench = p.mult === 0, f = toPlay(g, p), dn = dnp(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "") + (dn ? " dnp" : "");
       if (bench) firstBench = false;
-      const lead = `<td rowspan="2" class="who"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${esc(p.name)}${tagOf(p.mult)}<span class="pos">${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
+      const lead = `<td rowspan="2" class="who">${esc(p.name)}${tagOf(p.mult)}<span class="pos"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
       if (dn) return `<tbody class="${cls}"><tr class="exp r1">${lead}<td class="kind">Expected</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
         `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="act r2"><td class="kind beside">Realized</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
