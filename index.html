@@ -492,10 +492,6 @@
   .fpl-lbname .pos { margin-left: 0 !important; white-space: nowrap; text-align: right; }
   @media (max-width: 560px) { .fpl-lbname { display: block; } .fpl-lbname .dots { display: none; } .fpl-lbname .pos { text-align: left; } }
   .fpl-sort.on { text-decoration: underline; text-underline-offset: 3px; }
-  /* Sort arrow: same chevron as the dropdowns, on whichever column is sorted (flipped when +/- is lowest first) */
-  .fpl-sort.on::after { content: ""; display: inline-block; width: 10px; height: 6px; margin-left: 5px; vertical-align: 2px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e10600' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center; }
-  .fpl-sort.on[data-sort="luck"]::after { transform: rotate(180deg); }
   .fpl-bar { position: relative; z-index: 3; display: flex; align-items: flex-end; margin-bottom: -2px; }
   .fpl-bar { max-width: 600px; }  /* same spot in pitch and table view */
   .fpl-bar .fpl-modes { margin-bottom: 0; }
@@ -1498,7 +1494,7 @@
     const scope = `<select class="fpl-gw fpl-scope" aria-label="Total or gameweek points"><option value="season"${fplScope === "season" ? " selected" : ""}>Total points</option>` +
       gwsAll.map(n => `<option value="${n}"${String(n) === String(fplScope) ? " selected" : ""}>GW ${n} points</option>`).join("") + `</select>` +
       (all.some(p => p.own != null) ? `<select class="fpl-gw fpl-owned" aria-label="Ownership"><option value="all"${fplOwned === "all" ? " selected" : ""}>All players</option><option value="1"${fplOwned === "1" ? " selected" : ""}>1%+ owned</option></select>` : "");
-    return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/−</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
+    return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
       `<p class="fpl-note">${fplScope === "season" ? "Season so far, players with 270+ minutes" : `Gameweek ${gw}, everyone who played`}${fplOwned === "1" ? ", owned by 1%+ of managers (the # is still the rank among all players)" : ""}, top 50. The % is how many managers own him now. Tap a column to sort (tap +/− again to flip it), or a name for their gameweek-by-gameweek breakdown.</p>`;
   }
   fplView.addEventListener("change", e => {
