@@ -399,7 +399,8 @@
   .fpl-two tr.exp td { border-top: 1px dotted var(--soft); }
   .fpl-two tr.exp td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
   .fpl-two .c { width: 76px; min-width: 76px; }
-  .fpl-two td.c, .fpl-two th.c { text-align: center; }  /* numbers and their headers centered */
+  .fpl-two td.c, .fpl-two th.c { text-align: center; }
+  .fpl-two td.na { background: rgba(0, 0, 0, 0.04); }  /* numbers and their headers centered */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 54px; min-width: 54px; padding-left: 4px; padding-right: 4px; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c { font-size: 10px; letter-spacing: 0.04em; }
   .fpl-detail .fpl-two { table-layout: fixed; width: auto; }
@@ -1339,11 +1340,15 @@
   // Core columns always show; pens, own goals and other only when someone has them
   const usedCats = ps => FPL_CATS.filter(([c]) => !["pen", "og", "oth"].includes(c) || ps.some(p => catVal(p, "act", c) || catVal(p, "exp", c)));
   const ptsCell = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);  // always one decimal, e.g. 0.0, 2.0
+  // Categories a position can never score in are left blank:
+  // forwards get no clean sheet or goals conceded, only keepers get save points, keepers get no DefCon
+  const noCat = (p, c) => !!p.pos &&
+    (p.pos === "FWD" && (c === "cs" || c === "gc")) || (c === "sv" && p.pos !== "GK") || (c === "dc" && p.pos === "GK");
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
     // Total and +/- come first (left), then one column per scoring category
-    return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => `<td class="c">${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}</tr>` +
-      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => `<td class="c">${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}</tr>`;
+    return `<tr class="act">${lead}<td class="kind">Realized</td><td class="c tot"><b>${at.toFixed(1)}</b></td><td rowspan="2" class="c pm ${diffCls(d)}">${signed(d)}</td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c">${ptsCell(catVal(p, "act", c), 0)}</td>`).join("")}</tr>` +
+      `<tr class="exp"><td class="kind${lead ? " beside" : ""}">Expected</td><td class="c tot"><b>${xt.toFixed(1)}</b></td>${cats.map(([c]) => noCat(p, c) ? `<td class="c na"></td>` : `<td class="c">${ptsCell(catVal(p, "exp", c), 1)}</td>`).join("")}</tr>`;
   }
   const breakdownHead = (cats, lead) => `<thead><tr>${lead}<th></th><th class="c">Total</th><th class="c">+/−</th>${cats.map(([, l, tip]) => `<th class="c" title="${tip}">${l}</th>`).join("")}</tr></thead>`;
   function fplTable(g) {
@@ -1387,7 +1392,7 @@
     const cats = p && p.act ? usedCats([p]) : [];
     const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3>` +
       (toPlay(g, p) ? `<p class="fpl-note" style="margin:0 0 10px">Yet to play: ${esc(fixText(toPlay(g, p)))}.</p>` : "") + `<dl>` +
-      stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) + `</dl>` +
+      stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
     return `<div class="fpl-pitch">${fplManager(g)}${fplSum(g)}${lines}</div>` +
@@ -1417,7 +1422,7 @@
         const act = {}, exp = {};
         FPL_CATS.forEach(([c]) => { act[c] = (s.act || {})[c] || 0; exp[c] = (s.exp || {})[c] || 0; });
         const x = Object.values(exp).reduce((t, v) => t + v, 0);
-        p.gws.push({ gw: l.gw, min: s.min, xg: s.xg, xa: s.xa, xgc: s.xgc, act, exp, xpts: x, pts: s.pts, mult: 1 });
+        p.gws.push({ gw: l.gw, pos: p.pos, min: s.min, xg: s.xg, xa: s.xa, xgc: s.xgc, act, exp, xpts: x, pts: s.pts, mult: 1 });
         p.xpts += x; p.pts += s.pts; p.min += s.min;
       }));
       Object.values(by).forEach(p => p.gws.sort((a, b) => b.gw - a.gw));
