@@ -637,7 +637,7 @@
 
     <nav>
       <a href="#about" data-tab="about">About</a>
-      <a href="#fpl" data-tab="fpl">FPL <span class="lc">x</span>Pts</a>
+      <a href="#fpl" data-tab="fpl">FPL <span class="lc">x</span>PTS</a>
       <a href="https://anki.spencerjwood.com/">Anki Bot</a>
       <a href="#articles" data-tab="articles">Articles</a>
       <a href="#books" data-tab="books">Bookshelf</a>
@@ -804,7 +804,7 @@
       </div>
       </div>
       <div id="fpl-view"></div>
-      <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
+      <p class="fpl-note">xPTS swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
     </section>
   </main>
@@ -1446,7 +1446,7 @@
       return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}${f ? " wait" : ""}${dn ? " dnp" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
         `<span class="ph">${photo(p)}</span>` +
         `<span class="nm">${esc(p.name)}${tagOf(p.mult)}</span>` +
-        (pts || `<span class="pts"><span class="x"><i>${X}Pts</i><b>${(p.xpts * k).toFixed(1)}</b></span><span class="r"><i>Pts</i><b>${p.pts * k}</b></span>` +
+        (pts || `<span class="pts"><span class="x"><i>${X}PTS</i><b>${(p.xpts * k).toFixed(1)}</b></span><span class="r"><i>Points</i><b>${p.pts * k}</b></span>` +
         `<span class="d ${d > 0.05 ? "up" : d < -0.05 ? "down" : "even"}">${signed(d)}</span></span>`) + `</button>`;
     };
     const lines = ["GK", "DEF", "MID", "FWD"].map(pos => on.filter(i => g.players[i].pos === pos))
@@ -1469,7 +1469,7 @@
   function fplSum(g) {
     if (g.upcoming) return `<div class="fpl-sum"><div class="row" style="display:block"><span>GW ${g.gw} deadline</span><b style="display:block;font-size:20px;white-space:nowrap;margin-top:4px">${deadlineText(g)}</b></div></div>`;
     const diff = g.pts - g.xpts;
-    return `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
+    return `<div class="fpl-sum"><div class="row"><span>${X}PTS</span><b>${g.xpts.toFixed(1)}</b></div>` +
       `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
       `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${luckWord(diff)}</span><b>${signed(diff)}</b></div></div>`;
   }
@@ -1520,7 +1520,7 @@
       const pool = all.filter(q => q.min >= 270), ord = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
       const rankBy = f => 1 + pool.filter(q => f(q) > f(p)).length;
       const ranks = p.min >= 270
-        ? `<span class="pos fpl-pranks">Luck: <b>${ord(rankBy(q => q.pts - q.xpts))}</b> of ${pool.length} · ${X}Pts: <b>${ord(rankBy(q => q.xpts))}</b> · Pts: <b>${ord(rankBy(q => q.pts))}</b></span>`
+        ? `<span class="pos fpl-pranks">Luck: <b>${ord(rankBy(q => q.pts - q.xpts))}</b> of ${pool.length} · ${X}PTS: <b>${ord(rankBy(q => q.xpts))}</b> · Points: <b>${ord(rankBy(q => q.pts))}</b></span>`
         : `<span class="pos fpl-pranks">Not ranked yet (under 270 minutes)</span>`;
       return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.show)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span>${ranks}</div>` +
         `<button type="button" class="fpl-pback">← All players</button></div>` +
@@ -1543,7 +1543,7 @@
     const scope = `<select class="fpl-gw fpl-scope" aria-label="Total or gameweek points"><option value="season"${fplScope === "season" ? " selected" : ""}>Season points</option>` +
       gwsAll.map(n => `<option value="${n}"${String(n) === String(fplScope) ? " selected" : ""}>GW ${n} points</option>`).join("") + `</select>` +
       (all.some(p => p.own != null) ? `<select class="fpl-gw fpl-owned" aria-label="Ownership"><option value="all"${fplOwned === "all" ? " selected" : ""}>All players</option><option value="1"${fplOwned === "1" ? " selected" : ""}>1%+ owned</option></select>` : "");
-    return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
+    return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "PTS")}${th("pts", "Points")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
       (list.length > fplLimit ? `<button type="button" class="fpl-more">Show 50 more <span>(${Math.min(fplLimit, list.length)} of ${list.length})</span></button>` : "") +
       `<p class="fpl-note">${fplScope === "season" ? "Season so far, players with 270+ minutes" : `Gameweek ${gw}, everyone who played`}${fplOwned === "1" ? ", owned by 1%+ of managers (the # is still the rank among all players)" : ""}. The % is how many managers own him now. Tap a column to sort (tap +/− again to flip it), or a name for their gameweek-by-gameweek breakdown.</p>`;
   }
@@ -1602,7 +1602,7 @@
     fplModes.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === fplMode));
     if (fplMode === "players") { fplTop.innerHTML = ""; fplView.innerHTML = `<div class="fpl-pbox">${fplPlayers()}</div>`; return; }
     fplTop.innerHTML = g.upcoming ? `<div class="fpl-total"><div><b style="font-size:22px">${deadlineText(g)}</b><span>GW ${g.gw} deadline</span></div></div>` :
-      `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
+      `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}PTS</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${luckWord(diff)}</span></div>` +
       `</div>`;
     fplView.innerHTML =
