@@ -5,8 +5,8 @@ For every gameweek so far it fetches the team's picks and each player's match st
 from the FPL API, then works out expected points (xPts) from xG and xA.
 Run by .github/workflows/fpl.yml; also works by hand:  python3 scripts/build_fpl.py
 """
-import json, math, pathlib, urllib.request
-from datetime import datetime, timezone
+import json, math, pathlib, sys, urllib.request
+from datetime import datetime, timedelta, timezone
 
 TEAM_ID = 7357037
 API = "https://fantasy.premierleague.com/api"
@@ -125,13 +125,42 @@ def write_shared(boot, players, teams, live):
             json.dumps({"gw": gw, "p": out}, separators=(",", ":")) + "\n")
 
 
+def write_fixtures(boot, gw):
+    """data/fpl-fixtures.json: this gameweek's matches per club, so the page can show
+    "yet to play" players with their opponent and kickoff instead of points."""
+    short = {t["id"]: t["short_name"] for t in boot["teams"]}
+    name = {t["id"]: t["name"] for t in boot["teams"]}
+    clubs = {}
+    for f in get(f"fixtures/?event={gw}"):
+        for us, them, home in ((f["team_h"], f["team_a"], True), (f["team_a"], f["team_h"], False)):
+            clubs.setdefault(name[us], []).append({"opp": short[them], "home": home, "ko": f["kickoff_time"], "started": bool(f["started"])})
+    (OUT.parent / "fpl-fixtures.json").write_text(json.dumps({"gw": gw, "clubs": clubs}, separators=(",", ":"), ensure_ascii=False) + "\n")
+
+
+def match_on_now():
+    """True while a Premier League match is on or just finished (kickoff - 10 min to kickoff + 2.5 h).
+    The 15-minute schedule uses this so it only does the full update on match days."""
+    now = datetime.now(timezone.utc)
+    for f in get("fixtures/"):
+        if f.get("kickoff_time"):
+            ko = datetime.fromisoformat(f["kickoff_time"].replace("Z", "+00:00"))
+            if ko - timedelta(minutes=10) <= now <= ko + timedelta(hours=2, minutes=30):
+                return True
+    return False
+
+
 def main():
+    if "--if-match-on" in sys.argv and not match_on_now():
+        print("No match on right now, nothing to update")
+        return
     boot = get("bootstrap-static/")
     players = {p["id"]: p for p in boot["elements"]}
     teams = {t["id"]: t["name"] for t in boot["teams"]}
     started = [e["id"] for e in boot["events"] if e["finished"] or e["is_current"]]
     live = {gw: get(f"event/{gw}/live/")["elements"] for gw in started}
     write_shared(boot, players, teams, live)
+    if started:
+        write_fixtures(boot, max(started))
     gws = []
     for gw in started:
         try:
