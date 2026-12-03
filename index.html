@@ -464,7 +464,7 @@
   .fpl-card .pts .d.even { color: var(--ink); background: none; }
   /* Totals box in the pitch's top-left corner (name and rank top-right); the big totals row above is only for the table view */
   .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; width: 176px; background: var(--paper); border: 1px solid var(--red); font-variant-numeric: tabular-nums; }
-  .fpl-sum .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; }
+  .fpl-sum .row { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; }
   .fpl-sum .row + .row { border-top: 1px dotted var(--soft); }
   .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
   .fpl-sum b { font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--red); }
