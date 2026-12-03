@@ -366,7 +366,7 @@
   .fpl-gw { -webkit-appearance: none; appearance: none; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); border: 2px solid var(--red); border-radius: 0; padding: 5px 30px 5px 14px; cursor: pointer;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e10600' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center; }
   .fpl-total { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 32px; margin-bottom: 14px; }
-  @media (max-width: 560px) { .fpl-team input { width: 110px; } .fpl-team button { padding: 0 9px; } .fpl-team .fpl-gw { padding: 6px 24px 6px 9px; background-position: right 8px center; letter-spacing: 0.04em; font-size: 11px; } }
+  @media (max-width: 560px) { .fpl-team input { width: 150px; } .fpl-team button { padding: 0 9px; } .fpl-team .fpl-gw { padding: 6px 24px 6px 9px; background-position: right 8px center; letter-spacing: 0.04em; font-size: 11px; } }
   .fpl-total b { display: block; font-size: 34px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
   .fpl-total span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-wrap { overflow-x: auto; }
@@ -522,7 +522,7 @@
     .fpl-head .fpl-modes { order: 1; margin-bottom: -2px; position: relative; z-index: 3; }
   }
   .fpl-team label > span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
-  .fpl-team input { font: inherit; width: 130px; padding: 5px 8px; color: var(--red); background: none; border: 2px solid var(--red); border-right: 0; border-radius: 0; }
+  .fpl-team input { font: inherit; width: 160px; padding: 5px 8px; color: var(--red); background: none; border: 2px solid var(--red); border-radius: 0; }
   .fpl-team button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); background: var(--red); border: 2px solid var(--red); border-radius: 0; padding: 0 12px; cursor: pointer; }
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
   .fpl-help { margin-top: 14px; font-size: 13px; }
@@ -785,8 +785,9 @@
       <div class="fpl-bar">
       <div id="fpl-modes" class="fpl-modes pitch"><button type="button" data-mode="pitch" class="on">Pitch</button><button type="button" data-mode="table">Table</button><button type="button" data-mode="players">Players</button></div>
       <form id="fpl-team" class="fpl-team" autocomplete="off">
-        <label><input id="fpl-id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="FPL Team ID" aria-label="FPL Team ID"></label>
-        <button type="submit">Show</button>
+        <!-- No Show button: Enter (or "Go" on a phone keyboard, or tapping away) loads the team.
+             Full keyboard on phones, since the number pad has no Go key. -->
+        <label><input id="fpl-id" enterkeyhint="go" maxlength="10" placeholder="FPL Team ID" aria-label="FPL Team ID, press Enter"></label>
         <select id="fpl-gw" class="fpl-gw" aria-label="Gameweek"></select>
       </form>
       </div>
@@ -1626,11 +1627,9 @@
       updated: MINE && MINE.updated, gameweeks };
   }
   const fplWho = document.getElementById("fpl-who"), fplId = document.getElementById("fpl-id");
-  document.getElementById("fpl-team").addEventListener("submit", e => {
-    e.preventDefault();
-    const id = fplId.value.replace(/\D/g, "");
-    if (id) location.hash = "#fpl/" + id;
-  });
+  const goTeam = () => { const id = fplId.value.replace(/\D/g, ""); if (id && location.hash !== "#fpl/" + id) location.hash = "#fpl/" + id; };
+  document.getElementById("fpl-team").addEventListener("submit", e => { e.preventDefault(); fplId.blur(); goTeam(); });
+  fplId.addEventListener("change", goTeam);  // also when you type an ID and tap away
   async function showFpl() {
     if (!FPL) pageWait(true);
     fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).catch(() => fetch("data/fpl.json?t=" + Date.now()).then(r => r.json())).then(d => (MINE = d)).catch(() => null);
