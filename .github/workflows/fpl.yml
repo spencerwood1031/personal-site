@@ -2,24 +2,29 @@ name: Update FPL xPts
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours
-    - cron: "*/15 * * * *"   # every 15 minutes, but only updates while a match is on
-  workflow_dispatch:          # "Run workflow" button on GitHub
+    - cron: "17 */3 * * *"   # backup restarter; GitHub has not been firing this schedule
+  workflow_dispatch:          # "Run workflow" button on GitHub; also how each run starts the next one
 
 permissions:
   contents: write
-
-concurrency: fpl-data   # one update at a time
+  actions: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    concurrency: fpl-data   # one update at a time
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 scripts/build_fpl.py ${{ github.event.schedule == '*/15 * * * *' && '--if-match-on' || '' }}
+      # Chained runs: full refresh in the first 15 minutes of every 3rd hour, otherwise only while a match is on
+      - run: |
+          if [ "${{ github.actor }}" = "github-actions[bot]" ] && { [ $(( 10#$(date -u +%H) % 3 )) -ne 0 ] || [ $(( 10#$(date -u +%M) )) -ge 15 ]; }; then
+            python3 scripts/build_fpl.py --if-match-on
+          else
+            python3 scripts/build_fpl.py
+          fi
       - name: Commit if the numbers changed
         run: |
           git add data/fpl.json data/fpl-players.json data/fpl-live $(ls data/fpl-fixtures.json 2>/dev/null)
@@ -32,3 +37,21 @@ jobs:
           # If someone pushed to main while this ran, catch up and try again
           for i in 1 2 3; do git push && exit 0; git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull --rebase -q && sleep 5; done; exit 1
 
+
+  # GitHub's own schedule never fires for this repo, so each run starts the next one about 15 minutes later
+  next:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          sleep 780
+          busy=$(gh api "repos/${{ github.repository }}/actions/workflows/fpl.yml/runs?per_page=20" \
+            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and .status != "completed")] | length')
+          if [ "$busy" = "0" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/fpl.yml/dispatches" -f ref=main
+          else
+            echo "Another run is going; it will start the next one"
+          fi
