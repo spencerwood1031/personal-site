@@ -529,7 +529,7 @@
   .fpl-more:hover span { color: var(--paper); }
   .fpl-more span { color: var(--ink); font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
   .fpl-pranks { display: block; margin-top: 3px; }
-  .fpl-pranks b { color: var(--red); }
+  .fpl-pranks b { color: var(--ink); } .fpl-pranks b.up { color: #1a7f37; } .fpl-pranks b.down { color: var(--red); }
   .fpl-psearch { position: relative; padding: 14px 0 12px; flex: 1 1 260px; }
   .fpl-sugg { position: absolute; z-index: 20; top: calc(100% - 14px); left: 0; width: 100%; max-width: 360px; box-sizing: border-box; margin: 0; padding: 0; list-style: none;
     background: var(--paper); border: 2px solid var(--red); border-top: 0; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08); }
@@ -1723,8 +1723,10 @@
       // Where he ranks this season among everyone with 270+ minutes
       const pool = all.filter(q => q.min >= 270), ord = n => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
       const rankBy = f => 1 + pool.filter(q => f(q) > f(p)).length;
+      // Top third green, bottom third red, middle plain black
+      const rk = n => `<b class="${n <= pool.length / 3 ? "up" : n > pool.length * 2 / 3 ? "down" : ""}">${ord(n)}</b>`;
       const ranks = p.min >= 270
-        ? `<span class="pos fpl-pranks">Luck: <b>${ord(rankBy(q => q.pts - q.xpts))}</b> of ${pool.length} · ${X}PTS: <b>${ord(rankBy(q => q.xpts))}</b> · Points: <b>${ord(rankBy(q => q.pts))}</b></span>`
+        ? `<span class="pos fpl-pranks">Luck: ${rk(rankBy(q => q.pts - q.xpts))} of ${pool.length} · ${X}PTS: ${rk(rankBy(q => q.xpts))} · Points: ${rk(rankBy(q => q.pts))}</span>`
         : `<span class="pos fpl-pranks">Not ranked yet (under 270 minutes)</span>`;
       return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.show)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span>${ranks}</div>` +
         `<button type="button" class="fpl-pback">← All players</button></div>` +
