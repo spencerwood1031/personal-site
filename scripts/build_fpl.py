@@ -102,7 +102,7 @@ def write_shared(boot, players, teams, live):
     (OUT.parent / "fpl-live").mkdir(exist_ok=True)
     (OUT.parent / "fpl-players.json").write_text(json.dumps({
         "gws": sorted(live), "total_players": boot["total_players"],
-        "players": {el: [pl["web_name"], pl["code"], teams.get(pl["team"]), POS[pl["element_type"]], f'{pl["first_name"]} {pl["second_name"]}']
+        "players": {el: [pl["web_name"], pl["code"], teams.get(pl["team"]), POS[pl["element_type"]], f'{pl["first_name"]} {pl["second_name"]}', pl["first_name"]]
                     for el, pl in players.items()},
     }, separators=(",", ":"), ensure_ascii=False) + "\n")
     for gw, elements in live.items():
