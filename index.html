@@ -1465,10 +1465,10 @@
     return name || rank ? `<div class="fpl-mgr"><b>${esc(name)}</b>${rank}</div>` : "";
   }
   // Scoring categories (same keys as scripts/build_fpl.py CATS), shown as table columns
-  const FPL_CATS = [["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["gn", `${X}G/<wbr>Goals`, "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
+  const FPL_CATS = [["gn", `${X}G/<wbr>Goals`, "Goals scored / xG"], ["g", "Goal Points", "Points from goals / xG × goal points"],
     ["an", `${X}A/<wbr>Assists`, "Assists / xA"], ["a", "Assist Points", "Points from assists / xA × 3"],
     ["csn", `${X}CS/<wbr>CS`, "Chance of a clean sheet / clean sheets kept"], ["cs", "CS Points", "Clean sheet points / chance × clean sheet points"],
-    ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded / goals conceded"], ["gc", "GC Points", "Goals conceded points / −0.5 × xGC"], ["sv", "Save Points", "Saves"],
+    ["gcn", `${X}GC/<wbr>GC`, "Expected goals conceded / goals conceded"], ["gc", "GC Points", "Goals conceded points / −0.5 × xGC"], ["min", "Minutes Points", "Appearance points: 1 for under 60 minutes, 2 for 60+"], ["sv", "Save Points", "Saves"],
     ["dc", "DEFCON Points", "Defensive contributions"], ["bon", "Bonus Points", "Bonus"], ["cards", "YC&nbsp;+&nbsp;RC Points", "Yellow and red cards"],
     ["pen", "Pens", "Penalties saved or missed"], ["og", "OG", "Own goals"], ["oth", "Other", "Anything else FPL scored"]];
   const catVal = (p, row, c) => ((p[row] || {})[c] || 0) * mul(p);
