@@ -408,10 +408,14 @@
   .fpl-mgr span { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .fpl-mgr em { font-style: normal; font-weight: 400; }
   /* Totals box in the pitch's top-left corner (name and rank top-right); the big totals row above is only for the table view */
-  .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 7px 10px; background: var(--paper); border: 1px solid var(--red); }
-  .fpl-sum div + div { margin-top: 6px; }
-  .fpl-sum b { display: block; font-size: 22px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
-  .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fpl-sum { position: absolute; z-index: 2; top: 10px; left: 10px; width: 160px; background: var(--paper); border: 1px solid var(--red); font-variant-numeric: tabular-nums; }
+  .fpl-sum .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; }
+  .fpl-sum .row + .row { border-top: 1px dotted var(--soft); }
+  .fpl-sum span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .fpl-sum b { font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--red); }
+  .fpl-sum .luck { border-top: 2px solid var(--red) !important; background: rgba(225, 6, 0, 0.06); }
+  .fpl-sum .luck.up { background: rgba(26, 127, 55, 0.08); }
+  .fpl-sum .luck.up b { color: #1a7f37; }
   #fpl:not(.wide) .fpl-total > div:not(.fpl-modes) { display: none; }
   #fpl:not(.wide) .fpl-total { padding-bottom: 6px; }
   /* Phones: no room in the corner, so the totals stay in the row above the pitch */
@@ -1265,8 +1269,9 @@
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
     const diff = g.pts - g.xpts;
-    const totals = `<div class="fpl-sum"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
-      `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div></div>`;
+    const totals = `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
+      `<div class="row"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
+      `<div class="row luck ${diff >= 0 ? "up" : "down"}"><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span><b>${signed(diff)}</b></div></div>`;
     return `<div class="fpl-pitch">${fplManager(g)}${totals}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
