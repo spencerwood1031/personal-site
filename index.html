@@ -467,7 +467,7 @@
   .fpl-scope button.on { background: var(--red); color: var(--paper); }
   @media (min-width: 561px) { .fpl-scope { margin-top: 12px; } }
   @media (max-width: 560px) { .fpl-lb td .pos { display: block; margin: 2px 0 0; } .fpl-lb td.c, .fpl-lb th.c { width: 46px; padding: 6px 4px; } .fpl-lb td.rank { width: 22px; } }
-  .fpl-lb td:nth-child(2), .fpl-lb th:nth-child(2) { text-align: left; }
+  .fpl-lb td:nth-child(2), .fpl-lb th:nth-child(2) { text-align: left; white-space: normal; }
   .fpl-psearch input { box-sizing: border-box; width: 100%; max-width: 360px; height: 34px; font: inherit; padding: 5px 10px; color: var(--ink); background: none; border: 2px solid var(--red); border-radius: 0; }
   .fpl-phead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .fpl-phead .ph img { height: 56px; width: auto; mix-blend-mode: multiply; }
@@ -1422,8 +1422,8 @@
   function fplPlayers() {
     if (!fplSeason) { loadSeason(); return "<p>Loading every player's numbers…</p>"; }
     const all = Object.values(fplSeason);
-    const opts = all.slice().sort((a, b) => a.name.localeCompare(b.name))
-      .map(p => `<option value="${esc(p.name)} · ${esc(p.team || "")}"></option>`).join("");
+    const opts = all.slice().sort((a, b) => a.full.localeCompare(b.full))
+      .map(p => `<option value="${esc(p.full)} · ${esc(p.team || "")}">${p.name !== p.full ? esc(p.name) : ""}</option>`).join("");
     const search = `<div class="fpl-psearch"><input id="fpl-pq" list="fpl-plist" placeholder="Search a player, e.g. Haaland" aria-label="Player" autocomplete="off"><datalist id="fpl-plist">${opts}</datalist></div>`;
     const p = fplPlayer != null && fplSeason[fplPlayer];
     if (p) {
@@ -1445,7 +1445,7 @@
     list.sort((a, b) => key(b) - key(a));
     const th = (k, l) => `<th class="c"><button type="button" class="fpl-sort${fplSort === k ? " on" : ""}" data-sort="${k}">${l}</button></th>`;
     const body = list.slice(0, 50).map((p, i) => { const d = p.pts - p.xpts;
-      return `<tr><td class="c rank">${i + 1}</td><td><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.name)}</button><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}</span></td>` +
+      return `<tr><td class="c rank">${i + 1}</td><td><button type="button" class="fpl-plink" data-el="${p.id}">${esc(p.full || p.name)}</button><span class="pos">${esc(p.pos)} · ${esc(p.team || "")}</span></td>` +
         `<td class="c"><b>${p.xpts.toFixed(1)}</b></td><td class="c"><b>${p.pts.toFixed(1)}</b></td><td class="c pm ${diffCls(d)}">${signed(d)}</td></tr>`; }).join("");
     const scope = `<div class="fpl-scope"><button type="button" data-scope="season" class="${fplScope === "season" ? "on" : ""}">Total points</button><button type="button" data-scope="week" class="${fplScope === "week" ? "on" : ""}">GW ${gw} points</button></div>`;
     return `<div class="fpl-ptop">${search}${scope}</div>` + `<div class="fpl-wrap"><table class="fpl-table fpl-lb"><thead><tr><th class="c">#</th><th>Player</th>${th("xpts", X + "Pts")}${th("pts", "Pts")}<th class="c"><button type="button" class="fpl-sort${fplSort === "luck" || fplSort === "unluck" ? " on" : ""}" data-sort="${fplSort === "luck" ? "unluck" : "luck"}">+/− ${fplSort === "unluck" ? "↑" : "↓"}</button></th></tr></thead><tbody>${body}</tbody></table></div>` +
@@ -1454,9 +1454,9 @@
   fplView.addEventListener("change", e => {
     if (e.target.id !== "fpl-pq" || !fplSeason) return;
     const v = e.target.value.trim().toLowerCase();
-    const p = Object.values(fplSeason).find(p => `${p.name} · ${p.team || ""}`.toLowerCase() === v) ||
+    const p = Object.values(fplSeason).find(p => `${p.full} · ${p.team || ""}`.toLowerCase() === v) ||
       Object.values(fplSeason).find(p => p.name.toLowerCase() === v || p.full.toLowerCase() === v);
-    if (p) { fplPlayer = p.id; renderFpl(); }
+    if (p && fplPlayer !== p.id) { fplPlayer = p.id; setTimeout(renderFpl); }  // after the event, so the input isn't removed mid-blur
   });
   fplView.addEventListener("input", e => { if (e.target.id === "fpl-pq" && e.inputType === "insertReplacementText" || e.target.id === "fpl-pq" && !e.inputType) e.target.dispatchEvent(new Event("change", { bubbles: true })); });
   fplView.addEventListener("click", e => {
