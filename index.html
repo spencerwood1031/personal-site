@@ -460,7 +460,21 @@
   .fpl-thead .fpl-sum .row + .row { border-left: 1px solid var(--red); }
   .fpl-thead .fpl-mgr { position: static; max-width: none; border-width: 2px; display: flex; flex-direction: column; justify-content: center; }
   /* Phones: no room in the corner, so the totals stay in the row above the pitch */
-  @media (max-width: 560px) { .fpl-sum { display: none; } .fpl-total { display: flex !important; } .fpl-thead { display: none; } }
+  @media (max-width: 560px) { .fpl-thead { display: none; } }
+  /* Phones: the score sits inside the pitch as a 3-cell strip, with the manager and overall rank on one line under it */
+  @media (max-width: 560px) {
+    #fpl-top { display: none; }
+    .fpl-pitch .fpl-sum { display: flex; position: static; width: auto; margin: -1px 0 8px; border: 0; border-bottom: 2px solid var(--red); }
+    .fpl-pitch .fpl-sum .row { flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; text-align: center; }
+    .fpl-pitch .fpl-sum .row + .row { border-top: 0; border-left: 1px solid var(--red); }
+    .fpl-pitch .fpl-sum b { font-size: 22px; }
+    .fpl-pitch .fpl-sum span { font-size: 9px; }
+    .fpl-pitch .fpl-mgr { position: static; width: auto; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 6px; margin: 0 0 4px; border: 0; background: none; }
+    .fpl-pitch .fpl-mgr b { padding: 0; font-size: 14px; }
+    .fpl-pitch .fpl-mgr .rk { display: flex; align-items: baseline; gap: 5px; padding: 0; border: 0; }
+    .fpl-pitch .fpl-mgr .rk::before { content: "·"; font-weight: 700; }
+    .fpl-pitch .fpl-mgr .rk strong { margin: 0; font-size: 15px; }
+  }
   .fpl-total .fpl-mgr-row { margin-left: auto; align-self: center; }
   .fpl-mgr-row .fpl-mgr { position: static; display: inline-block; max-width: none; }
   .fpl-total .fpl-mgr span { font-size: 13px; letter-spacing: 0; text-transform: none; }
@@ -1467,7 +1481,7 @@
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
-    return `<div class="fpl-pitch">${fplManager(g)}${fplSum(g)}${lines}</div>` +
+    return `<div class="fpl-pitch">${fplSum(g)}${fplManager(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
   }
