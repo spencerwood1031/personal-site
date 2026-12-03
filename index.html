@@ -586,6 +586,11 @@
   }
   .lc { text-transform: none !important; }
 </style>
+<style>html.page-wait body { visibility: hidden; }</style>
+<script>
+  // FPL tab: keep the whole page blank until its numbers have loaded (Spencer's call); never longer than 10s
+  if (/^#fpl/.test(location.hash)) { document.documentElement.classList.add("page-wait"); setTimeout(() => document.documentElement.classList.remove("page-wait"), 10000); }
+</script>
 </head>
 <body>
 <div class="page">
@@ -786,7 +791,7 @@
       </form>
       </div>
       </div>
-      <div id="fpl-view"><p>Loading…</p></div>
+      <div id="fpl-view"></div>
       <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
     </section>
@@ -1466,7 +1471,7 @@
       Object.values(by).forEach(p => p.gws.sort((a, b) => b.gw - a.gw));
       fplSeason = by;
       if (fplMode === "players") renderFpl();
-    })().catch(() => { fplSeasonLoading = null; fplView.innerHTML = "<p>The player numbers couldn't be loaded. Try again in a minute.</p>"; });
+    })().catch(() => { fplSeasonLoading = null; pageWait(false); fplView.innerHTML = "<p>The player numbers couldn't be loaded. Try again in a minute.</p>"; });
   }
   // First name + the name FPL uses ("Nicolas Jackson", "António Silva"); one-name players stay as is ("Evanilson")
   function shortName(p) {
@@ -1477,7 +1482,7 @@
     return plain(w).startsWith(plain(firsts[0])) ? w : `${firsts[0]} ${w}`;
   }
   function fplPlayers() {
-    if (!fplSeason) { loadSeason(); return "<p>Loading every player's numbers…</p>"; }
+    if (!fplSeason) { loadSeason(); pageWait(true); return ""; }
     const all = Object.values(fplSeason);
     const search = `<div class="fpl-psearch"><input id="fpl-pq" placeholder="Search a player, e.g. Haaland" aria-label="Player" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fpl-sugg"><ul id="fpl-sugg" class="fpl-sugg" role="listbox" hidden></ul></div>`;
     const p = fplPlayer != null && fplSeason[fplPlayer];
@@ -1553,7 +1558,10 @@
 
     else if (e.target.closest(".fpl-pback")) { fplPlayer = null; renderFpl(); }
   });
+  // Blank page while loading: hide everything, show it again once the numbers are in
+  const pageWait = on => document.documentElement.classList.toggle("page-wait", on);
   function renderFpl() {
+    pageWait(false);
     const g = FPL.gameweeks.find(x => x.gw === +fplSel.value);
     if (!g) return;
     const diff = g.pts - g.xpts;
@@ -1624,18 +1632,19 @@
     if (id) location.hash = "#fpl/" + id;
   });
   async function showFpl() {
+    if (!FPL) pageWait(true);
     fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).catch(() => fetch("data/fpl.json?t=" + Date.now()).then(r => r.json())).then(d => (MINE = d)).catch(() => null);
     fplFix = fplFix || await fetch("data/fpl-fixtures.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
     await fplLoading;
     const m = location.hash.match(/^#fpl\/(\d{1,10})/), id = m ? +m[1] : null;
     let d = MINE;
     if (id && (!MINE || id !== MINE.team_id)) {
-      if (FPL?.team_id !== id) fplView.innerHTML = `<p>Loading team ${id}…</p>`;
+      if (FPL?.team_id !== id) pageWait(true);
       fplTeams[id] = fplTeams[id] || loadTeam(id).catch(e => { delete fplTeams[id]; return { error: e.message }; });
       d = await fplTeams[id];
       if ((location.hash.match(/^#fpl\/(\d{1,10})/) || [])[1] !== String(id)) return;  // moved on meanwhile
     }
-    if (!d || d.error || !d.gameweeks.length) { fplView.innerHTML = `<p>${esc(d?.error || "The FPL numbers couldn't be loaded.")}</p>`; return; }
+    if (!d || d.error || !d.gameweeks.length) { pageWait(false); fplView.innerHTML = `<p>${esc(d?.error || "The FPL numbers couldn't be loaded.")}</p>`; return; }
     fplWho.innerHTML = d === MINE ? "" : `<a href="#fpl">← Spencer's team</a>`;
     fplWho.hidden = d === MINE;
     if (FPL !== d) {
@@ -1656,7 +1665,7 @@
     // Quotes pages have their own addresses: #quotes, #quotes/browse, #quotes/<label>
     const route = location.hash.slice(1), base = route.split("/")[0];
     const t = tabs.includes(base) ? base : "about";
-    if (t === "fpl") showFpl();
+    if (t === "fpl") showFpl(); else pageWait(false);
     if (t === "quotes") { showQuotes(route); if (route.includes("/")) scrollTo(0, 0); }
     if (t === "articles") {
       // #articles shows the list; #articles/<name> shows that article in place of the list
