@@ -30,4 +30,4 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Update FPL xPts data"
           # If someone pushed to main while this ran, catch up and try again
-          for i in 1 2 3; do git push && exit 0; git pull --rebase -q && sleep 5; done; exit 1
+          for i in 1 2 3; do git push && exit 0; git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull --rebase -q && sleep 5; done; exit 1
