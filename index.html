@@ -462,7 +462,15 @@
   .fpl-who a { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
   /* Players tab */
   .fpl-pbox { border-top: 2px solid var(--red); }
-  .fpl-psearch { padding: 14px 0 12px; flex: 1 1 260px; }
+  .fpl-psearch { position: relative; padding: 14px 0 12px; flex: 1 1 260px; }
+  .fpl-sugg { position: absolute; z-index: 20; top: calc(100% - 14px); left: 0; width: 100%; max-width: 360px; box-sizing: border-box; margin: 0; padding: 0; list-style: none;
+    background: var(--paper); border: 2px solid var(--red); border-top: 0; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08); }
+  .fpl-sugg li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 10px; cursor: pointer; border-top: 1px dotted var(--soft); }
+  .fpl-sugg li:first-child { border-top: 0; }
+  .fpl-sugg li b { font-weight: 700; color: var(--ink); }
+  .fpl-sugg li span { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+  .fpl-sugg li.on, .fpl-sugg li[data-el]:hover { background: rgba(225, 6, 0, 0.08); }
+  .fpl-sugg li.none { color: #8a8a8a; cursor: default; }
   .fpl-ptop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
   .fpl-scope { margin: 0 0 12px auto; height: 34px; box-sizing: border-box; }
   .fpl-owned { margin: 0 0 12px 10px; height: 34px; box-sizing: border-box; }
@@ -1471,9 +1479,7 @@
   function fplPlayers() {
     if (!fplSeason) { loadSeason(); return "<p>Loading every player's numbers…</p>"; }
     const all = Object.values(fplSeason);
-    const opts = all.slice().sort((a, b) => a.show.localeCompare(b.show))
-      .map(p => `<option value="${esc(p.show)} · ${esc(p.team || "")}"></option>`).join("");
-    const search = `<div class="fpl-psearch"><input id="fpl-pq" list="fpl-plist" placeholder="Search a player, e.g. Haaland" aria-label="Player" autocomplete="off"><datalist id="fpl-plist">${opts}</datalist></div>`;
+    const search = `<div class="fpl-psearch"><input id="fpl-pq" placeholder="Search a player, e.g. Haaland" aria-label="Player" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fpl-sugg"><ul id="fpl-sugg" class="fpl-sugg" role="listbox" hidden></ul></div>`;
     const p = fplPlayer != null && fplSeason[fplPlayer];
     if (p) {
       const cats = usedCats(p.gws), d = p.pts - p.xpts;
@@ -1508,13 +1514,38 @@
   fplView.addEventListener("change", e => {
     if (e.target.classList.contains("fpl-scope")) { fplScope = e.target.value; setTimeout(renderFpl); return; }
     if (e.target.classList.contains("fpl-owned")) { fplOwned = e.target.value; setTimeout(renderFpl); return; }
-    if (e.target.id !== "fpl-pq" || !fplSeason) return;
-    const v = e.target.value.trim().toLowerCase();
-    const p = Object.values(fplSeason).find(p => `${p.show} · ${p.team || ""}`.toLowerCase() === v) ||
-      Object.values(fplSeason).find(p => [p.name, p.full, p.show].some(n => n.toLowerCase() === v));
-    if (p && fplPlayer !== p.id) { fplPlayer = p.id; setTimeout(renderFpl); }  // after the event, so the input isn't removed mid-blur
   });
-  fplView.addEventListener("input", e => { if (e.target.id === "fpl-pq" && e.inputType === "insertReplacementText" || e.target.id === "fpl-pq" && !e.inputType) e.target.dispatchEvent(new Event("change", { bubbles: true })); });
+  // Player search: our own suggestion list (the browser's datalist dropdown can't be styled)
+  const fold = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let fplSuggI = 0;
+  function fplSuggest(input) {
+    const ul = document.getElementById("fpl-sugg"), q = fold(input.value.trim());
+    if (!ul) return;
+    if (!q || !fplSeason) { ul.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
+    const rank = p => { const ns = [p.show, p.name, p.full].map(fold);
+      return ns.some(n => n.startsWith(q)) ? 0 : ns.some(n => n.split(/[\s.-]+/).some(w => w.startsWith(q))) ? 1 : ns.some(n => n.includes(q)) ? 2 : 9; };
+    const hits = Object.values(fplSeason).map(p => [rank(p), p]).filter(([r]) => r < 9)
+      .sort((a, b) => a[0] - b[0] || b[1].xpts - a[1].xpts).slice(0, 8).map(([, p]) => p);
+    fplSuggI = 0;
+    ul.innerHTML = hits.length ? hits.map((p, i) => `<li role="option" data-el="${p.id}"${i === 0 ? ' class="on"' : ""}><b>${esc(p.show)}</b><span>${esc(p.pos)} · ${esc(p.team || "")}</span></li>`).join("")
+      : `<li class="none">No player found</li>`;
+    ul.hidden = false; input.setAttribute("aria-expanded", "true");
+  }
+  const fplPick1 = id => { fplPlayer = +id; setTimeout(renderFpl); };  // after the event, so the input isn't removed mid-blur
+  fplView.addEventListener("input", e => { if (e.target.id === "fpl-pq") fplSuggest(e.target); });
+  fplView.addEventListener("keydown", e => {
+    if (e.target.id !== "fpl-pq") return;
+    const ul = document.getElementById("fpl-sugg"), items = ul ? [...ul.querySelectorAll("li[data-el]")] : [];
+    if (e.key === "Escape") { ul.hidden = true; return; }
+    if (!items.length || ul.hidden) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      fplSuggI = (fplSuggI + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items.forEach((li, i) => li.classList.toggle("on", i === fplSuggI));
+    } else if (e.key === "Enter") { e.preventDefault(); fplPick1(items[fplSuggI].dataset.el); }
+  });
+  fplView.addEventListener("mousedown", e => { const li = e.target.closest(".fpl-sugg li[data-el]"); if (li) { e.preventDefault(); fplPick1(li.dataset.el); } });
+  fplView.addEventListener("focusout", e => { if (e.target.id === "fpl-pq") { const ul = document.getElementById("fpl-sugg"); if (ul) ul.hidden = true; } });
   fplView.addEventListener("click", e => {
     const l = e.target.closest(".fpl-plink"), so = e.target.closest(".fpl-sort");
     if (l) { fplPlayer = +l.dataset.el; renderFpl(); scrollTo(0, 0); }
@@ -1605,7 +1636,7 @@
       if ((location.hash.match(/^#fpl\/(\d{1,10})/) || [])[1] !== String(id)) return;  // moved on meanwhile
     }
     if (!d || d.error || !d.gameweeks.length) { fplView.innerHTML = `<p>${esc(d?.error || "The FPL numbers couldn't be loaded.")}</p>`; return; }
-    fplWho.innerHTML = d === MINE ? "" : `<a href="#fpl">← Back to Spencer's team</a>`;
+    fplWho.innerHTML = d === MINE ? "" : `<a href="#fpl">← Spencer's team</a>`;
     fplWho.hidden = d === MINE;
     if (FPL !== d) {
       FPL = d; fplPick = null;
