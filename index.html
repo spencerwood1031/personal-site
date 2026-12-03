@@ -365,8 +365,7 @@
   .fpl-team .fpl-gw { margin-left: auto; }
   .fpl-gw { -webkit-appearance: none; appearance: none; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); border: 2px solid var(--red); border-radius: 0; padding: 5px 30px 5px 14px; cursor: pointer;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e10600' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center; }
-  .fpl-total { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 32px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 2px solid var(--red); }
-  .fpl-total .fpl-modes { margin: 0 0 2px auto; }
+  .fpl-total { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 32px; margin-bottom: 14px; }
   @media (max-width: 560px) { .fpl-team { padding: 12px; gap: 8px; } .fpl-team input { width: 96px; } .fpl-team button { padding: 7px 9px; } .fpl-team .fpl-gw { padding: 6px 24px 6px 9px; background-position: right 8px center; letter-spacing: 0.04em; font-size: 11px; } }
   .fpl-total b { display: block; font-size: 34px; font-weight: 800; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
   .fpl-total span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -429,12 +428,13 @@
   .fpl-sum .luck { border-top: 2px solid var(--red) !important; background: rgba(225, 6, 0, 0.06); }
   .fpl-sum .luck.up { background: rgba(26, 127, 55, 0.08); }
   .fpl-sum .luck.up b { color: #1a7f37; }
-  #fpl:not(.wide) .fpl-total > div:not(.fpl-modes) { display: none; }
-  #fpl:not(.wide) .fpl-total { padding-bottom: 6px; }
+  #fpl:not(.wide) .fpl-total { display: none; }
   /* Phones: no room in the corner, so the totals stay in the row above the pitch */
-  @media (max-width: 560px) { .fpl-sum { display: none; } #fpl:not(.wide) .fpl-total > div:not(.fpl-modes) { display: block; } #fpl:not(.wide) .fpl-total { padding-bottom: 12px; } }
-  .fpl-mgr-row { text-align: right; }
-  .fpl-mgr-row .fpl-mgr { position: static; display: inline-block; max-width: none; margin-bottom: 12px; }
+  @media (max-width: 560px) { .fpl-sum { display: none; } #fpl:not(.wide) .fpl-total { display: flex; } }
+  .fpl-total .fpl-mgr-row { margin-left: auto; align-self: center; }
+  .fpl-mgr-row .fpl-mgr { position: static; display: inline-block; max-width: none; }
+  .fpl-total .fpl-mgr span { font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .fpl-total .fpl-mgr b { font-size: 15px; color: inherit; }
   @media (max-width: 480px) { .fpl-mgr { top: 6px; right: 6px; max-width: 30%; padding: 5px 7px; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
   .fpl-team #fpl-who { flex-basis: 100%; margin-bottom: 4px; font-size: 14px; }
   .fpl-team label > span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
@@ -443,9 +443,12 @@
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
   .fpl-help { margin-top: 14px; font-size: 13px; }
   .fpl-help[open] summary { margin-bottom: 6px; }
-  .fpl-modes { display: flex; gap: 18px; margin-bottom: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-  .fpl-modes button { font: inherit; color: var(--red); background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 3px; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
-  .fpl-modes button.on { border-bottom-color: var(--red); }
+  .fpl-modes { position: relative; z-index: 3; display: flex; margin-bottom: -2px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fpl-modes button { font: inherit; color: var(--red); background: none; border: 2px solid transparent; border-bottom: 0; padding: 7px 16px 6px; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
+  .fpl-modes button.on { border-color: var(--red); background: #e1e3c6; cursor: default; }
+  .fpl-modes.table button.on { background: #f3dcd3; }
+  #fpl:not(.wide) .fpl-modes { max-width: 600px; }
+  .fpl-modes.table + .fpl-wrap .fpl-two { border-width: 2px; }
   .fpl-pitch { position: relative; border: 2px solid var(--red); padding: 10px 6px; background: repeating-linear-gradient(to bottom, #e1e3c6 0 48px, #eaead3 48px 96px); }
   .fpl-pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #c9cfa8; }
   .fpl-pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 1px solid #c9cfa8; border-radius: 50%; }
@@ -1321,8 +1324,10 @@
     fplView.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
-      `<div class="fpl-modes"><button type="button" data-mode="pitch" class="${fplMode === "pitch" ? "on" : ""}">Pitch</button><button type="button" data-mode="table" class="${fplMode === "table" ? "on" : ""}">Table</button></div></div>` +
-      (fplMode === "pitch" ? fplPitch(g) : `<div class="fpl-mgr-row">${fplManager(g)}</div>` + fplTable(g)) +
+      (fplMode === "table" ? `<div class="fpl-mgr-row">${fplManager(g)}</div>` : "") + `</div>` +
+      // Folder tabs sitting on top of the pitch / table
+      `<div class="fpl-modes ${fplMode}"><button type="button" data-mode="pitch" class="${fplMode === "pitch" ? "on" : ""}">Pitch</button><button type="button" data-mode="table" class="${fplMode === "table" ? "on" : ""}">Table</button></div>` +
+      (fplMode === "pitch" ? fplPitch(g) : fplTable(g)) +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
       (g.hits ? `<p class="fpl-note">Transfer hits: −${g.hits} (not in the totals above)</p>` : "");
   }
