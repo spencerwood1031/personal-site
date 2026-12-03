@@ -465,7 +465,7 @@
   .fpl-scope { margin: 0 0 12px auto; height: 34px; box-sizing: border-box; }
   .fpl-owned { margin: 0 0 12px 10px; height: 34px; box-sizing: border-box; }
   @media (min-width: 561px) { .fpl-scope, .fpl-owned { margin-top: 12px; } }
-  @media (max-width: 560px) { .fpl-lb td .pos { display: block; margin: 2px 0 0; } .fpl-lb td.c, .fpl-lb th.c { width: 46px; padding: 6px 4px; } .fpl-lb td.rank { width: 22px; } }
+  @media (max-width: 560px) { .fpl-lb td .pos { display: block; margin: 2px 0 0 !important; } .fpl-lb td.c, .fpl-lb th.c { width: 46px !important; padding: 6px 4px !important; } .fpl-lb td.rank { width: 22px !important; } .fpl-lb td:nth-child(2) { text-align: left !important; } }
   .fpl-lb td:nth-child(2), .fpl-lb th:nth-child(2) { text-align: left; white-space: normal; }
   .fpl-psearch input { box-sizing: border-box; width: 100%; max-width: 360px; height: 34px; font: inherit; padding: 5px 10px; color: var(--ink); background: none; border: 2px solid var(--red); border-radius: 0; }
   .fpl-phead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -474,7 +474,7 @@
   .fpl-phead .pos { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
   .fpl-pback, .fpl-plink, .fpl-sort { font: inherit; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
   .fpl-pback { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .fpl-plink { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 3px; }
+  .fpl-plink { text-align: left; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 3px; }
   .fpl-lb { border: 2px solid var(--red); }
   .fpl-lb th { background: rgba(225, 6, 0, 0.07); border-bottom: 2px solid var(--red); padding: 8px; font-size: 10px; }
   .fpl-lb td { padding: 6px 8px; border-left: 1px solid var(--soft); }
