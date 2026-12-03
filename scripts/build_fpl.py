@@ -127,15 +127,24 @@ def write_shared(boot, players, teams, live):
 
 def write_fixtures(boot, gw):
     """data/fpl-fixtures.json: this gameweek's matches per club, so the page can show
-    "yet to play" players with their opponent and kickoff instead of points."""
+    "yet to play" players with their opponent and kickoff instead of points. Also the next
+    gameweek's matches and deadline ("next"), so the page can list it ahead of time."""
     short = {t["id"]: t["short_name"] for t in boot["teams"]}
     name = {t["id"]: t["name"] for t in boot["teams"]}
-    clubs = {}
-    for f in get(f"fixtures/?event={gw}"):
-        for us, them, home in ((f["team_h"], f["team_a"], True), (f["team_a"], f["team_h"], False)):
-            clubs.setdefault(name[us], []).append({"opp": short[them], "home": home, "ko": f["kickoff_time"], "started": bool(f["started"]),
-                                         "finished": bool(f.get("finished") or f.get("finished_provisional"))})
-    (OUT.parent / "fpl-fixtures.json").write_text(json.dumps({"gw": gw, "clubs": clubs}, separators=(",", ":"), ensure_ascii=False) + "\n")
+
+    def clubs_for(event):
+        clubs = {}
+        for f in get(f"fixtures/?event={event}"):
+            for us, them, home in ((f["team_h"], f["team_a"], True), (f["team_a"], f["team_h"], False)):
+                clubs.setdefault(name[us], []).append({"opp": short[them], "home": home, "ko": f["kickoff_time"], "started": bool(f["started"]),
+                                                 "finished": bool(f.get("finished") or f.get("finished_provisional"))})
+        return clubs
+
+    out = {"gw": gw, "clubs": clubs_for(gw)}
+    nxt = next((e for e in boot["events"] if e.get("is_next")), None)
+    if nxt and nxt["id"] != gw:
+        out["next"] = {"gw": nxt["id"], "deadline": nxt["deadline_time"], "clubs": clubs_for(nxt["id"])}
+    (OUT.parent / "fpl-fixtures.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
 
 
 def match_on_now():

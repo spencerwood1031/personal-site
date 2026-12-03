@@ -1345,17 +1345,19 @@
   let fplMode = "pitch", fplPick = null, fplFix = null;
   // Yet to play: the club's match this gameweek hasn't kicked off (data/fpl-fixtures.json from the Action).
   // Returns the club's fixtures, or null once the player has played (or for past gameweeks).
+  // This gameweek's fixtures per club, or the next gameweek's (listed ahead of its deadline)
+  const fixFor = gw => !fplFix ? null : fplFix.gw === gw ? fplFix.clubs : fplFix.next && fplFix.next.gw === gw ? fplFix.next.clubs : null;
   const toPlay = (g, p) => {
-    if (!fplFix || fplFix.gw !== g.gw || p.min > 0) return null;
-    const f = fplFix.clubs[p.team] || [];
+    if (!fixFor(g.gw) || p.min > 0) return null;
+    const f = fixFor(g.gw)[p.team] || [];
     return f.some(x => x.started) ? null : f;
   };
   // Didn't play: 0 minutes once the club's match is over (or any past gameweek). Returns the club's fixtures
   // (empty for past gameweeks), or null if the player played, is yet to play, or his match is still going.
   const dnp = (g, p) => {
     if (p.min > 0 || toPlay(g, p)) return null;
-    if (!fplFix || fplFix.gw !== g.gw) return [];
-    const f = fplFix.clubs[p.team] || [];
+    if (!fixFor(g.gw)) return [];
+    const f = fixFor(g.gw)[p.team] || [];
     const over = x => x.finished != null ? x.finished : Date.now() > Date.parse(x.ko) + 115 * 60000;
     return f.length && f.every(over) ? f : null;
   };
@@ -1413,7 +1415,7 @@
     const diff = g.pts - g.xpts;
     const team = `<tbody class="total">${breakdownRows({ act: sumOf("act"), exp: sumOf("exp"), pts: g.pts, mult: 1 }, cats,
       `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${diff >= 0 ? "Lucky" : "Unlucky"}</span></td>`)}</tbody>`;
-    rows.unshift(team);
+    if (!g.upcoming) rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
       `<p class="fpl-note">Each player has two rows: realized points (as they actually happened), then expected points. Goals, assists, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown ×2.</p>`;
   }
@@ -1448,7 +1450,9 @@
       `<div class="fpl-line">${bench.map(card).join("")}</div></div>` + detail;
   }
   // Scoreboard box: xPts, Realized, Lucky/Unlucky (pitch corner, or above the table)
+  const deadlineText = g => new Date(g.deadline).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
   function fplSum(g) {
+    if (g.upcoming) return `<div class="fpl-sum"><div class="row" style="display:block"><span>GW ${g.gw} deadline</span><b style="display:block;font-size:20px;white-space:nowrap;margin-top:4px">${deadlineText(g)}</b></div></div>`;
     const diff = g.pts - g.xpts;
     return `<div class="fpl-sum"><div class="row"><span>${X}Pts</span><b>${g.xpts.toFixed(1)}</b></div>` +
       `<div class="row real"><span>Realized</span><b>${g.pts.toFixed(1)}</b></div>` +
@@ -1574,7 +1578,7 @@
     fplModes.className = "fpl-modes " + (fplMode === "pitch" ? "pitch" : "table");
     fplModes.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === fplMode));
     if (fplMode === "players") { fplTop.innerHTML = ""; fplView.innerHTML = `<div class="fpl-pbox">${fplPlayers()}</div>`; return; }
-    fplTop.innerHTML =
+    fplTop.innerHTML = g.upcoming ? `<div class="fpl-total"><div><b style="font-size:22px">${deadlineText(g)}</b><span>GW ${g.gw} deadline</span></div></div>` :
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
       `</div>`;
@@ -1634,6 +1638,14 @@
   const goTeam = () => { const id = fplId.value.replace(/\D/g, ""); if (id && location.hash !== "#fpl/" + id) location.hash = "#fpl/" + id; };
   document.getElementById("fpl-team").addEventListener("submit", e => { e.preventDefault(); fplId.blur(); goTeam(); });
   fplId.addEventListener("change", goTeam);  // also when you type an ID and tap away
+  // Next gameweek, listed ahead of its deadline: the latest squad, every player "yet to play" with his fixture.
+  // (FPL doesn't share a team's new picks until the deadline, so transfers show up then.)
+  function addUpcoming(d) {
+    const nx = fplFix && fplFix.next, last = d && d.gameweeks && d.gameweeks[d.gameweeks.length - 1];
+    if (!nx || !last || last.upcoming || last.gw >= nx.gw) return;
+    d.gameweeks.push({ gw: nx.gw, upcoming: true, deadline: nx.deadline, chip: null, hits: 0, xpts: 0, pts: 0, overall_rank: last.overall_rank,
+      players: last.players.map(p => ({ ...p, min: 0, xg: 0, xa: 0, xgc: 0, act: {}, exp: {}, xpts: 0, pts: 0 })) });
+  }
   async function showFpl() {
     if (!FPL) pageWait(true);
     fplLoading = fplLoading || fetch("data/fpl.json", { cache: "no-cache" }).then(r => r.json()).catch(() => fetch("data/fpl.json?t=" + Date.now()).then(r => r.json())).then(d => (MINE = d)).catch(() => null);
@@ -1650,9 +1662,12 @@
     if (!d || d.error || !d.gameweeks.length) { pageWait(false); fplView.innerHTML = `<p>${esc(d?.error || "The FPL numbers couldn't be loaded.")}</p>`; return; }
     fplWho.innerHTML = d === MINE ? "" : `<a href="#fpl">← Spencer's team</a>`;
     fplWho.hidden = d === MINE;
+    addUpcoming(d);
     if (FPL !== d) {
       FPL = d; fplPick = null;
       fplSel.innerHTML = d.gameweeks.slice().reverse().map(g => `<option value="${g.gw}">GW ${g.gw}</option>`).join("");
+      const now = d.gameweeks.filter(g => !g.upcoming).pop();
+      if (now) fplSel.value = now.gw;  // open on the gameweek being played, the next one is one click away
     }
     if (!fplSel.dataset.on) {
       fplSel.dataset.on = 1;
