@@ -1343,7 +1343,7 @@
   // Categories a position can never score in are left blank:
   // forwards get no clean sheet or goals conceded, only keepers get save points, keepers get no DefCon
   const noCat = (p, c) => !!p.pos &&
-    (p.pos === "FWD" && (c === "cs" || c === "gc")) || (c === "sv" && p.pos !== "GK") || (c === "dc" && p.pos === "GK");
+    ((p.pos === "FWD" && (c === "cs" || c === "gc")) || (c === "sv" && p.pos !== "GK") || (c === "dc" && p.pos === "GK"));
   function breakdownRows(p, cats, lead) {
     const k = mul(p), xt = cats.reduce((s, [c]) => s + catVal(p, "exp", c), 0), at = p.pts * k, d = at - xt;
     // Total and +/- come first (left), then one column per scoring category
