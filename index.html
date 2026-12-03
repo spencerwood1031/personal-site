@@ -89,8 +89,11 @@
   .contact svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 
   /* Sections */
-  main { max-width: 600px; color: var(--ink); }
+  main { max-width: 640px; color: var(--ink); }
   main a { color: inherit; }
+  /* In-text links: red with a thin underline, same as the Articles list */
+  #about a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  #about a:hover { text-decoration-thickness: 2px; }
   section { display: none; }
   section.active { display: block; }
   h2 {
@@ -122,7 +125,7 @@
   /* The big reveal: the answer the whole article builds to, in a red box */
   .post .post-reveal { margin: 1.6em 0 !important; padding: 26px 20px; border: 2px solid var(--red); text-align: center; line-height: 1.2; font-weight: 800; color: var(--red); }
   .post .post-reveal .big { display: block; font-size: 72px; line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
-  .post .post-reveal .rest { display: block; font-size: 18px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.08em; }
+  .post .post-reveal .rest { display: block; font-size: 18px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.1em; }
   @media (max-width: 860px) { .post .post-reveal .big { font-size: 56px; } .post .post-reveal .rest { font-size: 14px; } }
   .post em.k { color: var(--red); }
   .post sup { font-size: 10px; line-height: 0; }
@@ -190,7 +193,8 @@
   .pv-dots button.on::after { background: var(--red); }
   .pv-title { margin-top: 10px; font-style: italic; font-size: 15px; }
   .pv-author { font-size: 14px; margin-top: 1px; }
-  .intro { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .intro { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .intro-line { font-size: 15px; margin-bottom: 12px; }
   .list { list-style: none; }
   .list li { padding: 4px 0; }
   .list .title { font-size: 15px; }
@@ -259,7 +263,7 @@
   .q-feature .q-text { font-size: 18px; line-height: 1.5; }
   .q-feature .q-text.clamp { -webkit-line-clamp: 6; }
   .q-text { white-space: pre-line; overflow-wrap: break-word; }
-  .q-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85em; margin: 0 0 10px; }
+  .q-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85em; margin: 0 0 10px; }
   .q-text.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
   .q-by { font-size: 15px; margin-top: 14px; }
   .q-by .src { font-style: italic; }
@@ -284,7 +288,7 @@
     cursor: pointer; padding-right: 20px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center / 10px no-repeat;
   }
-  .q-count { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 22px 0 0; }
+  .q-count { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 22px 0 0; }
   .q-count:empty { display: none; }
   .q-list { list-style: none; margin-top: 10px; }
   .q-list li { padding: 22px 0; border-top: 1px solid rgba(0, 0, 0, 0.15); }
@@ -299,7 +303,7 @@
   }
   .q-labels { margin-top: 8px; }
   .q-labels a {
-    color: var(--red); text-decoration: none; font-size: 11px; font-weight: 700;
+    color: var(--red); text-decoration: none; font-size: 10px; font-weight: 700;
     letter-spacing: 0.1em; text-transform: uppercase; margin-right: 14px; white-space: nowrap;
     border-bottom: 2px solid var(--soft);
   }
@@ -307,7 +311,7 @@
   .q-back { display: inline-block; margin-bottom: 24px; text-decoration: none; color: var(--red);
     font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .q-back:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .q-head { font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; color: var(--red); }
+  .q-head { font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -0.01em; color: var(--red); }  /* same as article titles */
   .q-empty { padding: 22px 0; font-style: italic; }
   .q-group { margin-top: 48px; }
   .q-group-title { display: block; font-size: 19px; font-weight: 800; line-height: 1.3; color: var(--ink); text-decoration: none; }
@@ -355,7 +359,7 @@
     .q-feature .q-controls { margin-top: 24px; }
     .q-feature .q-text { font-size: 17px; }
     .q-find { grid-template-columns: minmax(0, 1fr); }
-    .q-head { font-size: 24px; }
+    .q-head { font-size: clamp(26px, 8.4vw, 38px); }
   }
 
   /* FPL xPts */
@@ -376,8 +380,8 @@
   .fpl-table th:first-child, .fpl-table td:first-child { text-align: left; padding-left: 0; }
   .fpl-table tr.bench td { opacity: 0.6; }
   .fpl-table tr.bench-first td { border-top: 2px solid var(--red); }
-  .fpl-table .pos { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-  .fpl-table .cap { color: var(--ink); font-weight: 900; font-size: 12px; margin-left: 6px; }
+  .fpl-table .pos { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+  .fpl-table .cap { color: var(--ink); font-weight: 800; font-size: 12px; margin-left: 6px; }
   .fpl-table .up { color: #1a7f37; } .fpl-table .down { color: var(--red); }
   .fpl-note { margin-top: 22px; font-size: 13px; }
   .fpl-table td.pp { opacity: 0.75; }
@@ -397,14 +401,14 @@
   .fpl-two td.pm { border-top: 1.5px solid var(--red); vertical-align: middle; }
   .fpl-two td.who { vertical-align: top; font-weight: 700; }
   .fpl-two td.who .pos { display: block; font-weight: 400; margin-top: 2px; }
-  .fpl-two td.kind { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fpl-two td.kind { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-two tr.r2 td { border-top: 1px dotted var(--soft); }
   .fpl-two tr.r2 td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
   .fpl-two .c { width: 76px; min-width: 76px; }
   .fpl-two td.c, .fpl-two th.c { text-align: center; }
   /* Position tag before each name in the table */
   .ptag { display: inline-block; min-width: 30px; box-sizing: border-box; text-align: center; margin-right: 7px; padding: 3px 4px; border-radius: 3px; vertical-align: 2px;
-    font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.06em; color: #fff; }
+    font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.1em; color: #fff; }
   .ptag.GK { background: #e8b400; } .ptag.DEF { background: #2f8f4e; } .ptag.MID { background: #2b6cb0; } .ptag.FWD { background: #c0392b; }
   .fpl-two td.na { background: rgba(0, 0, 0, 0.04); }  /* numbers and their headers centered */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 46px; min-width: 46px; padding-left: 4px; padding-right: 4px; }
@@ -415,9 +419,9 @@
   .fpl-detail .fpl-two td.kind, .fpl-detail .fpl-two th:first-child { width: 88px; }
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   /* Less bold: only Total and +/- stand out; the team row's category cells are regular weight */
-  .fpl-two td.tot b { font-weight: 600; }
+  .fpl-two td.tot b { font-weight: 700; }
   /* Narrower number columns; row labels in normal case */
-  .fpl-two td.kind { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
+  .fpl-two td.kind { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; }
   /* Player column only as wide as the names; smaller numbers */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two td.who, :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th:first-child { width: 1%; white-space: nowrap; }
   .fpl-two td.c { font-size: 13px; }
@@ -426,7 +430,7 @@
   .fpl-two tbody.bench td { opacity: 0.6; }
   .fpl-two tbody.total td { background: rgba(225, 6, 0, 0.07); font-weight: 800; border-top: 2px solid var(--red) !important; }
   .fpl-two tbody.total tr.r2 td { border-top: 1px dotted var(--soft) !important; }
-  .fpl-two tbody.total td.who .pos { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; } .fpl-two tbody.total .pos.up { color: #1a7f37; } .fpl-two tbody.total .pos.down { color: var(--red); }
+  .fpl-two tbody.total td.who .pos { font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 10px; } .fpl-two tbody.total .pos.up { color: #1a7f37; } .fpl-two tbody.total .pos.down { color: var(--red); }
   .fpl-two tbody.total + tbody tr.r1 td, .fpl-two tbody.total + tbody td.who { border-top: 2px solid var(--red); }
   .fpl-two tbody.bench-first tr.r1 td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
   .fpl-team { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; margin: 0 0 16px; font-size: 13px; }
@@ -501,10 +505,12 @@
   .fpl-total .fpl-mgr b { font-size: 15px; color: inherit; }
   @media (max-width: 480px) { .fpl-mgr { top: 6px; right: 6px; width: 32%; } .fpl-mgr b { font-size: 12px; padding: 5px 6px; } .fpl-mgr .rk { padding: 4px 6px 5px; } .fpl-mgr .rk span { font-size: 8px; } .fpl-mgr .rk strong { font-size: 15px; } }
   .fpl-who { margin: 0 0 10px; font-size: 14px; }
-  .fpl-who a { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .fpl-who a { color: var(--red); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
   /* Players tab */
   .fpl-pbox { border-top: 2px solid var(--red); }
   .fpl-more { display: block; margin: 14px auto 0; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 8px 18px; cursor: pointer; }
+  .fpl-more:hover { background: var(--red); color: var(--paper); }
+  .fpl-more:hover span { color: var(--paper); }
   .fpl-more span { color: var(--ink); font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
   .fpl-pranks { display: block; margin-top: 3px; }
   .fpl-pranks b { color: var(--red); }
@@ -514,7 +520,7 @@
   .fpl-sugg li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 10px; cursor: pointer; border-top: 1px dotted var(--soft); }
   .fpl-sugg li:first-child { border-top: 0; }
   .fpl-sugg li b { font-weight: 700; color: var(--ink); }
-  .fpl-sugg li span { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
+  .fpl-sugg li span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); white-space: nowrap; }
   .fpl-sugg li.on, .fpl-sugg li[data-el]:hover { background: rgba(225, 6, 0, 0.08); }
   .fpl-sugg li.none { color: #8a8a8a; cursor: default; }
   .fpl-ptop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
@@ -527,9 +533,9 @@
   .fpl-phead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .fpl-phead .ph img { height: 56px; width: auto; mix-blend-mode: multiply; }
   .fpl-phead h3 { margin: 0; font-size: 20px; color: var(--ink); }
-  .fpl-phead .pos { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+  .fpl-phead .pos { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
   .fpl-pback, .fpl-plink, .fpl-sort { font: inherit; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
-  .fpl-pback { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fpl-pback { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-plink { text-align: left; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 3px; }
   .fpl-lb { border: 2px solid var(--red); }
   .fpl-lb th { background: rgba(225, 6, 0, 0.07); border-bottom: 2px solid var(--red); padding: 8px; font-size: 10px; }
@@ -537,7 +543,7 @@
   .fpl-lb td:first-child, .fpl-lb th:first-child { border-left: 0; padding-left: 8px; }
   .fpl-lb td.c, .fpl-lb th.c { text-align: center; width: 70px; }
   .fpl-lb td.rank { width: 30px; color: var(--ink); opacity: 0.6; }
-  .fpl-lb td .pos { margin-left: 8px; font-size: 11px; letter-spacing: 0.06em; }
+  .fpl-lb td .pos { margin-left: 8px; font-size: 10px; letter-spacing: 0.1em; }
   .fpl-lb td.pm { font-weight: 800; }
   /* Name on the left, details right-aligned with a dotted leader, like the Bookshelf */
   .fpl-lbname { display: flex; align-items: baseline; gap: 10px; }
@@ -567,11 +573,14 @@
     .fpl-bar .fpl-team .fpl-gw { margin-left: auto; }
     .fpl-head .fpl-modes { order: 1; margin-bottom: -2px; position: relative; z-index: 3; }
   }
-  .fpl-team label > span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
+  .fpl-team label > span { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
   .fpl-team input { font: inherit; width: 160px; padding: 5px 8px; color: var(--red); background: none; border: 2px solid var(--red); border-radius: 0; }
   .fpl-team button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); background: var(--red); border: 2px solid var(--red); border-radius: 0; padding: 0 12px; cursor: pointer; }
   .fpl-help summary { cursor: pointer; text-decoration: underline dotted; }
-  .fpl-help { margin-top: 14px; font-size: 13px; }
+  .fpl-help { margin-top: 14px; font-size: 13px; max-width: 640px; }
+  .fpl-how { margin-top: 22px; }
+  .fpl-note { max-width: 640px; }
+  .fpl-upd { margin-top: 14px; opacity: 0.7; }
   .fpl-help[open] summary { margin-bottom: 6px; }
   .fpl-modes { position: relative; z-index: 3; display: flex; margin-bottom: -2px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-modes button { font: inherit; color: var(--red); background: none; border: 2px solid transparent; border-bottom: 0; padding: 7px 16px 6px; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
@@ -592,7 +601,7 @@
   @media (max-width: 560px) { .fpl-card .ph { height: 40px; } .fpl-card .ph img { height: 58px; } }
   .fpl-card { flex: 0 1 108px; min-width: 0; font: inherit; color: var(--red); background: var(--paper); border: 1px solid var(--red); padding: 6px 3px 5px; text-align: center; cursor: pointer; font-variant-numeric: tabular-nums; }
   .fpl-card .nm { display: block; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fpl-card .nm .cap { color: var(--ink); margin-left: 3px; font-size: 11px; font-weight: 900; }
+  .fpl-card .nm .cap { color: var(--ink); margin-left: 3px; font-size: 11px; font-weight: 800; }
   .fpl-card b { display: block; font-size: 21px; font-weight: 800; line-height: 1.15; }
   .fpl-card .sub { display: block; font-size: 11px; white-space: nowrap; }
   .fpl-card .up { color: #1a7f37; } .fpl-card .down { color: var(--red); }
@@ -605,28 +614,28 @@
   .fpl-card.on .pts.fix { color: var(--paper); }
   .fpl-two tbody.wait td { opacity: 0.55; }
   .fpl-two tbody.dnp td:not(.dnp-cell) { opacity: 0.55; }
-  .fpl-two td.dnp-cell { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a;
+  .fpl-two td.dnp-cell { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8a8a;
     background: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.035) 0 8px, transparent 8px 16px); }
   /* Didn't play: grey photo with a DNP stamp, greyed numbers */
   .fpl-card.dnp .ph { position: relative; }
   .fpl-card.dnp .ph img { filter: grayscale(1); opacity: 0.55; }
-  .fpl-card.dnp .ph::after { content: "DNP"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); border: 2px solid var(--ink); color: var(--ink); background: var(--paper); font-size: 12px; font-weight: 900; line-height: 1; letter-spacing: 0.12em; padding: 3px 5px; }
+  .fpl-card.dnp .ph::after { content: "DNP"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); border: 2px solid var(--ink); color: var(--ink); background: var(--paper); font-size: 12px; font-weight: 800; line-height: 1; letter-spacing: 0.1em; padding: 3px 5px; }
   .fpl-card.dnp:not(.on) .pts b, .fpl-card.dnp:not(.on) .pts .d { color: #8a8a8a; }
   .fpl-card.on .pts, .fpl-card.on .pts .d { border-color: var(--paper); }
   .fpl-card.on .pts i, .fpl-card.on .pts b, .fpl-card.on .pts .d { color: var(--paper); }
   .fpl-card.on .pts .d { background: rgba(255, 255, 255, 0.15); }
   .fpl-card.on .up, .fpl-card.on .down, .fpl-card.on .cap { color: var(--paper); }
-  .fpl-detail .pos { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; margin-left: 8px; }
+  .fpl-detail .pos { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; margin-left: 8px; }
   .fpl-detail { position: relative; }
   .fpl-close { position: absolute; top: 6px; right: 0; padding: 0 6px; font: inherit; font-size: 24px; line-height: 1; color: var(--red); background: none; border: 0; cursor: pointer; }
-  .fpl-detail .cap { color: var(--ink); font-size: 13px; font-weight: 900; margin-left: 6px; }
-  .fpl-bench-label { margin: 16px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+  .fpl-detail .cap { color: var(--ink); font-size: 13px; font-weight: 800; margin-left: 6px; }
+  .fpl-bench-label { margin: 16px 0 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
   .fpl-bench .fpl-line { margin-top: 0; }
   .fpl-bench.out .fpl-card:not(.on) { opacity: 0.65; }
   .fpl-detail { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--red); }
   .fpl-detail h3 { margin: 0 0 10px; font-size: 16px; }
   .fpl-detail dl { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 10px 16px; margin: 0; font-variant-numeric: tabular-nums; }
-  .fpl-detail dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fpl-detail dt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-detail dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
   @media (max-width: 480px) {
     .fpl-card { padding: 5px 2px 4px; }
@@ -702,7 +711,7 @@
         <div class="shelf-lists">
           <p class="intro">Currently Reading</p>
           <ul class="shelf-list" id="shelf-current"></ul>
-          <p class="intro">A non-exhaustive list of books that have indelibly impacted me:</p>
+          <p class="intro-line">A non-exhaustive list of books that have impacted me:</p>
           <ul class="shelf-list" id="shelf-main"></ul>
         </div>
         <aside class="shelf-preview" id="shelf-preview" aria-hidden="true">
@@ -844,8 +853,9 @@
       </div>
       </div>
       <div id="fpl-view"></div>
-      <p class="fpl-note">xPTS swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
+      <details class="fpl-help fpl-how"><summary>How <span class="lc">x</span>PTS works</summary>xPTS swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted.</details>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
+      <p class="fpl-note fpl-upd"><span id="fpl-updated"></span></p>
     </section>
   </main>
 
@@ -1826,8 +1836,14 @@
     if (pop && !e.target.closest(".fn-pop")) closePop();
   });
   addEventListener("hashchange", closePop);
-  window.addEventListener("hashchange", show);
+  window.addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
   show();
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  // Opening a link like #books makes the browser jump down to that section: start at the top instead,
+  // unless the visitor has already started scrolling while the page loaded
+  let touched = false;
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => touched = true, { once: true, passive: true }));
+  scrollTo(0, 0); addEventListener("load", () => { if (!touched) scrollTo(0, 0); });
 </script>
 </body>
 </html>
