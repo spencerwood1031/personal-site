@@ -418,6 +418,10 @@
   .fpl-two td.tot b { font-weight: 600; }
   /* Narrower number columns; row labels in normal case */
   .fpl-two td.kind { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
+  /* Player column only as wide as the names; smaller numbers */
+  :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two td.who, :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th:first-child { width: 1%; white-space: nowrap; }
+  .fpl-two td.c { font-size: 13px; }
+  .fpl-two td.pm { font-size: 14px; }
   .fpl-two tbody.total td.c:not(.tot):not(.pm) { font-weight: 400; }
   .fpl-two tbody.bench td { opacity: 0.6; }
   .fpl-two tbody.total td { background: rgba(225, 6, 0, 0.07); font-weight: 800; border-top: 2px solid var(--red) !important; }
