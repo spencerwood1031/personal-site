@@ -551,9 +551,13 @@
   .fpl-pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #c9cfa8; }
   .fpl-pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 1px solid #c9cfa8; border-radius: 50%; }
   .fpl-line { position: relative; z-index: 1; display: flex; justify-content: center; gap: 6px; margin: 6px 0; }
+  /* Bigger photos without bigger cards: the head pops out over the card's top edge (Spencer picked option Y) */
+  .fpl-pitch .fpl-line, .fpl-bench .fpl-line { margin-top: 18px; }
+  .fpl-card .ph { display: block; position: relative; height: 44px; margin: -6px -3px 3px; border-bottom: 1px solid var(--red); background: none; }
+  .fpl-card .ph img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 66px; width: auto; max-width: none; z-index: 1; }
+  .fpl-card.on .ph { border-bottom-color: var(--paper); }
+  @media (max-width: 560px) { .fpl-card .ph { height: 40px; } .fpl-card .ph img { height: 58px; } }
   .fpl-card { flex: 0 1 108px; min-width: 0; font: inherit; color: var(--red); background: var(--paper); border: 1px solid var(--red); padding: 6px 3px 5px; text-align: center; cursor: pointer; font-variant-numeric: tabular-nums; }
-  .fpl-card .ph { display: block; height: 44px; margin: -2px 0 3px; background: var(--paper); isolation: isolate; }
-  .fpl-card .ph img { height: 100%; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .fpl-card .nm { display: block; font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fpl-card .nm .cap { color: var(--ink); margin-left: 3px; font-size: 11px; font-weight: 900; }
   .fpl-card b { display: block; font-size: 21px; font-weight: 800; line-height: 1.15; }
@@ -594,7 +598,7 @@
   @media (max-width: 480px) {
     .fpl-card { padding: 5px 2px 4px; }
     .fpl-card .nm { font-size: 10px; }
-    .fpl-card .ph { height: 42px; }
+    .fpl-card .ph { height: 40px; }
     .fpl-card b { font-size: 17px; }
     .fpl-card .sub { font-size: 9px; }
   }
