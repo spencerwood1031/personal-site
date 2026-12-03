@@ -83,7 +83,7 @@ def gameweek(gw, players, teams, elements):
             tx += x * m
             ta += a * m
         rows.append({
-            "name": pl["web_name"], "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
+            "name": pl["web_name"], "full": f'{pl["first_name"]} {pl["second_name"]}', "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
             "xgc": round(float(s["expected_goals_conceded"]), 2), "act": act, "exp": exp, "xpts": round(x, 2), "pts": a,
@@ -102,7 +102,7 @@ def write_shared(boot, players, teams, live):
     (OUT.parent / "fpl-live").mkdir(exist_ok=True)
     (OUT.parent / "fpl-players.json").write_text(json.dumps({
         "gws": sorted(live), "total_players": boot["total_players"],
-        "players": {el: [pl["web_name"], pl["code"], teams.get(pl["team"]), POS[pl["element_type"]]]
+        "players": {el: [pl["web_name"], pl["code"], teams.get(pl["team"]), POS[pl["element_type"]], f'{pl["first_name"]} {pl["second_name"]}']
                     for el, pl in players.items()},
     }, separators=(",", ":"), ensure_ascii=False) + "\n")
     for gw, elements in live.items():

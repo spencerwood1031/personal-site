@@ -359,7 +359,8 @@
   }
 
   /* FPL xPts */
-  #fpl:not(.wide) { max-width: 600px; }
+  /* Pitch view keeps the pitch 600px wide; the tap-a-player breakdown below it can use the full width */
+  #fpl:not(.wide) .fpl-team, #fpl:not(.wide) .fpl-total, #fpl:not(.wide) .fpl-pitch, #fpl:not(.wide) .fpl-bench { max-width: 600px; }
   .page > main { min-width: 0; } /* lets wide tables scroll inside their box on phones */
   .fpl-team .fpl-gw { margin-left: auto; }
   .fpl-gw { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); background: none; border: 2px solid var(--red); padding: 6px 10px; cursor: pointer; }
@@ -393,6 +394,10 @@
   .fpl-two tr.exp td { border-top: 1px dotted var(--soft); }
   .fpl-two tr.exp td.beside { border-left: 1px solid var(--soft); padding-left: 8px; }
   .fpl-two .c { width: 76px; min-width: 76px; }
+  .fpl-detail .fpl-two { table-layout: fixed; }
+  .fpl-detail .fpl-two .c { width: auto; min-width: 0; padding-left: 4px; padding-right: 6px; }
+  .fpl-detail .fpl-two th { font-size: 10px; letter-spacing: 0.05em; }
+  .fpl-detail .fpl-two td.kind, .fpl-detail .fpl-two th:first-child { width: 92px; }
   .fpl-two td.pm { font-weight: 800; font-size: 16px; }
   .fpl-two tbody.bench td { opacity: 0.45; }
   .fpl-two tbody.bench-first tr.act td, .fpl-two tbody.bench-first td.who { border-top: 3px double var(--red); }
@@ -1245,7 +1250,7 @@
     const p = g.players[fplPick];
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     const cats = p.act ? usedCats([p]) : [];
-    const detail = `<div class="fpl-detail"><h3>${esc(p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3><dl>` +
+    const detail = `<div class="fpl-detail"><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3><dl>` +
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
@@ -1300,7 +1305,7 @@
         FPL_CATS.forEach(([c]) => { act[c] = (s.act || {})[c] || 0; exp[c] = (s.exp || {})[c] || 0; });
         const xpts = Object.values(exp).reduce((x, v) => x + v, 0), pts = s.pts || 0;
         if (m) { tx += xpts * m; ta += pts * m; }
-        return { name: info[0], id: el, code: info[1], team: info[2], pos: info[3], mult: m, min: s.min || 0,
+        return { name: info[0], full: info[4], id: el, code: info[1], team: info[2], pos: info[3], mult: m, min: s.min || 0,
           xg: s.xg || 0, xa: s.xa || 0, xgc: s.xgc || 0, act, exp, xpts, pts };
       });
       const eh = picks.entry_history || {};
