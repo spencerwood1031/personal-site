@@ -463,6 +463,8 @@
   .fpl-card.on .pts .d { background: rgba(255, 255, 255, 0.15); }
   .fpl-card.on .up, .fpl-card.on .down, .fpl-card.on .cap { color: var(--paper); }
   .fpl-detail .pos { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; margin-left: 8px; }
+  .fpl-detail { position: relative; }
+  .fpl-close { position: absolute; top: 6px; right: 0; padding: 0 6px; font: inherit; font-size: 24px; line-height: 1; color: var(--red); background: none; border: 0; cursor: pointer; }
   .fpl-detail .cap { color: var(--ink); font-size: 13px; font-weight: 900; margin-left: 6px; }
   .fpl-bench-label { margin: 16px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
   .fpl-bench .fpl-line { margin-top: 0; }
@@ -1266,7 +1268,7 @@
     let on = g.chip === "bboost" ? idx.slice(0, 11) : idx.filter(i => g.players[i].mult > 0);
     if (on.length !== 11) on = idx.slice(0, 11);
     const bench = idx.filter(i => !on.includes(i));
-    if (fplPick == null || !g.players[fplPick]) fplPick = idx.find(i => g.players[i].mult >= 2) ?? 0;
+    if (fplPick != null && !g.players[fplPick]) fplPick = null;  // nothing selected until a card is tapped
     const card = i => {
       const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k;  // xpts = sum of expected categories
       return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
@@ -1277,10 +1279,10 @@
     };
     const lines = ["GK", "DEF", "MID", "FWD"].map(pos => on.filter(i => g.players[i].pos === pos))
       .filter(l => l.length).map(l => `<div class="fpl-line">${l.map(card).join("")}</div>`).join("");
-    const p = g.players[fplPick];
+    const p = fplPick == null ? null : g.players[fplPick];
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-    const cats = p.act ? usedCats([p]) : [];
-    const detail = `<div class="fpl-detail"><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3><dl>` +
+    const cats = p && p.act ? usedCats([p]) : [];
+    const detail = !p ? "" : `<div class="fpl-detail"><button type="button" class="fpl-close" aria-label="Close">×</button><h3>${esc(p.full || p.name)}${tagOf(p.mult)} <span class="pos">${esc(p.pos)}</span></h3><dl>` +
       stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "") +
       `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G × ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A × 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and −0.5 × " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ×${p.mult} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p></div>`;
@@ -1307,7 +1309,8 @@
   }
   fplView.addEventListener("click", e => {
     const c = e.target.closest(".fpl-card"), m = e.target.closest("[data-mode]");
-    if (c) { fplPick = +c.dataset.i; renderFpl(); }
+    if (c) { fplPick = fplPick === +c.dataset.i ? null : +c.dataset.i; renderFpl(); }  // tap again to deselect
+    else if (e.target.closest(".fpl-close")) { fplPick = null; renderFpl(); }
     else if (m) { fplMode = m.dataset.mode; renderFpl(); }
   });
   // Any visitor's team: picks come through /api/fpl (worker.js), player stats from the
