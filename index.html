@@ -406,6 +406,7 @@
   .ptag { display: inline-block; min-width: 30px; box-sizing: border-box; text-align: center; margin-right: 7px; padding: 3px 4px; border-radius: 3px; vertical-align: 2px;
     font-size: 10px; font-weight: 700; line-height: 1; letter-spacing: 0.06em; color: #fff; }
   .ptag.GK { background: #e8b400; } .ptag.DEF { background: #2f8f4e; } .ptag.MID { background: #2b6cb0; } .ptag.FWD { background: #c0392b; }
+  .lw { text-transform: none !important; }
   .fpl-two td.na { background: rgba(0, 0, 0, 0.04); }  /* numbers and their headers centered */
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two .c { width: 54px; min-width: 54px; padding-left: 4px; padding-right: 4px; }
   :is(#fpl-view, .fpl-pbox) > .fpl-wrap .fpl-two th.c { font-size: 10px; letter-spacing: 0.04em; }
@@ -1347,9 +1348,10 @@
   // bottom third of luck sizes = "a tad", top fifth = "very", the smallest few percent = "about right".
   const LUCK_CUTS = { team: [1, 5, 15], player: [1, 3, 7.5] };  // team gameweek; one player's season
   const luckWord = (d, kind = "team") => {
-    const [even, tad, very] = LUCK_CUTS[kind], a = Math.abs(d), w = d >= 0 ? "LUCKY" : "UNLUCKY";  // always all caps
-    return a < even ? "ABOUT RIGHT" : a < tad ? "A TAD " + w : a <= very ? w : "VERY " + w;
+    const [even, tad, very] = LUCK_CUTS[kind], a = Math.abs(d), w = d >= 0 ? "Lucky" : "Unlucky";  // first letter of each word capitalized
+    return `<span class="lw">${a < even ? "About Right" : a < tad ? "A Tad " + w : a <= very ? w : "Very " + w}</span>`;
   };
+  // (shown as written, not in all caps)
   const diffCls = d => d > 0.05 ? "up" : d < -0.05 ? "down" : "";
   let fplMode = "pitch", fplPick = null, fplFix = null;
   // Yet to play: the club's match this gameweek hasn't kicked off (data/fpl-fixtures.json from the Action).
