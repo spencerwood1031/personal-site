@@ -540,6 +540,8 @@
   .fpl-help[open] summary { margin-bottom: 6px; }
   .fpl-modes { position: relative; z-index: 3; display: flex; margin-bottom: -2px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .fpl-modes button { font: inherit; color: var(--red); background: none; border: 2px solid transparent; border-bottom: 0; padding: 7px 16px 6px; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
+  .fpl-modes button { width: 108px; box-sizing: border-box; text-align: center; }  /* all tabs the same width */
+  @media (max-width: 560px) { .fpl-modes button { width: auto; flex: 1 1 0; } }
   .fpl-modes button.on { border-color: var(--red); background: #e1e3c6; cursor: default; }
   .fpl-modes.table button.on { background: #f3dcd3; }
   #fpl:not(.wide) .fpl-modes { max-width: 600px; }
