@@ -438,7 +438,20 @@
   .fpl-total .fpl-mgr span { font-size: 13px; letter-spacing: 0; text-transform: none; }
   .fpl-total .fpl-mgr b { font-size: 15px; color: inherit; }
   @media (max-width: 480px) { .fpl-mgr { top: 6px; right: 6px; max-width: 30%; padding: 5px 7px; } .fpl-mgr b { font-size: 12px; } .fpl-mgr span { font-size: 11px; } }
-  .fpl-team #fpl-who { flex-basis: 100%; margin-bottom: 4px; font-size: 14px; }
+  .fpl-who { margin: 0 0 10px; font-size: 14px; }
+  .fpl-bar { position: relative; z-index: 3; display: flex; align-items: flex-end; margin-bottom: -2px; }
+  #fpl:not(.wide) .fpl-bar { max-width: 600px; }
+  .fpl-bar .fpl-modes { margin-bottom: 0; }
+  .fpl-bar .fpl-team { margin: 0 0 0 auto; flex-wrap: nowrap; }
+  .fpl-bar .fpl-team .fpl-gw { margin-left: 10px; }
+  /* Phones: search box and GW on their own line on top, then the totals, then the tabs */
+  @media (max-width: 560px) {
+    .fpl-head { display: flex; flex-direction: column; }
+    .fpl-bar { display: contents; }
+    .fpl-bar .fpl-team { order: -1; margin: 0 0 14px; }
+    .fpl-bar .fpl-team .fpl-gw { margin-left: auto; }
+    .fpl-head .fpl-modes { order: 1; margin-bottom: -2px; position: relative; z-index: 3; }
+  }
   .fpl-team label > span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 6px; }
   .fpl-team input { font: inherit; width: 130px; padding: 5px 8px; color: var(--red); background: none; border: 2px solid var(--red); border-right: 0; border-radius: 0; }
   .fpl-team button { font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); background: var(--red); border: 2px solid var(--red); border-radius: 0; padding: 0 12px; cursor: pointer; }
@@ -450,7 +463,7 @@
   .fpl-modes button.on { border-color: var(--red); background: #e1e3c6; cursor: default; }
   .fpl-modes.table button.on { background: #f3dcd3; }
   #fpl:not(.wide) .fpl-modes { max-width: 600px; }
-  .fpl-modes.table + .fpl-wrap .fpl-two { border-width: 2px; }
+  #fpl-view > .fpl-wrap > .fpl-two { border-width: 2px; }
   .fpl-pitch { position: relative; border: 2px solid var(--red); padding: 10px 6px; background: repeating-linear-gradient(to bottom, #e1e3c6 0 48px, #eaead3 48px 96px); }
   .fpl-pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #c9cfa8; }
   .fpl-pitch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 1px solid #c9cfa8; border-radius: 50%; }
@@ -683,12 +696,19 @@
 
     <!-- FPL xPts: numbers come from data/fpl.json, rebuilt every few hours by .github/workflows/fpl.yml -->
     <section id="fpl">
+      <p id="fpl-who" class="fpl-who" hidden></p>
+      <div class="fpl-head">
+      <div id="fpl-top"></div>
+      <!-- Folder tabs on the left, search box and GW on the right, all sitting on the pitch / table's top line -->
+      <div class="fpl-bar">
+      <div id="fpl-modes" class="fpl-modes pitch"><button type="button" data-mode="pitch" class="on">Pitch</button><button type="button" data-mode="table">Table</button></div>
       <form id="fpl-team" class="fpl-team" autocomplete="off">
-        <span id="fpl-who"></span>
         <label><input id="fpl-id" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="FPL Team ID" aria-label="FPL Team ID"></label>
         <button type="submit">Show</button>
         <select id="fpl-gw" class="fpl-gw" aria-label="Gameweek"></select>
       </form>
+      </div>
+      </div>
       <div id="fpl-view"><p>Loading…</p></div>
       <p class="fpl-note">xPts swaps goals and assists for the xG and xA a player actually racked up in the match, and clean sheets for the chance of one given the xGC (expected goals conceded) while they were on the pitch. Tap a player for their breakdown. Expected goals = xG × goal points for the position (GK 10, DEF 6, MID 5, FWD 4), expected assists = xA × 3, expected clean sheet = chance of one × clean sheet points (GK/DEF 4, MID 1) when a player plays 60+ minutes, and keepers and defenders lose 0.5 × xGC. Minutes, saves, defensive contributions, bonus and cards count as they happened. Captain's points shown and counted double; bench not counted. <span id="fpl-updated"></span></p>
       <details class="fpl-help"><summary>Where's my Team ID?</summary>On the FPL site, open your Points page. Your team ID is the number in the address, e.g. fantasy.premierleague.com/entry/<b>1234567</b>/event/13.</details>
@@ -1227,6 +1247,8 @@
   // ---- FPL xPts ----
   let FPL = null, fplLoading = null;
   const fplSel = document.getElementById("fpl-gw"), fplView = document.getElementById("fpl-view");
+  const fplTop = document.getElementById("fpl-top"), fplModes = document.getElementById("fpl-modes");
+  fplModes.addEventListener("click", e => { const m = e.target.closest("[data-mode]"); if (m && FPL) { fplMode = m.dataset.mode; renderFpl(); } });
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(1);
   const X = '<span class="lc">x</span>';
@@ -1323,12 +1345,13 @@
     if (!g) return;
     const diff = g.pts - g.xpts;
     document.getElementById("fpl").classList.toggle("wide", fplMode === "table");  // the table uses the full width; the pitch keeps its shape
-    fplView.innerHTML =
+    fplModes.className = "fpl-modes " + fplMode;
+    fplModes.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === fplMode));
+    fplTop.innerHTML =
       `<div class="fpl-total"><div><b>${g.xpts.toFixed(1)}</b><span>${X}Pts</span></div><div><b>${g.pts}</b><span>Realized</span></div>` +
       `<div><b>${signed(diff)}</b><span>${diff >= 0 ? "Lucky" : "Unlucky"}</span></div>` +
-      (fplMode === "table" ? `<div class="fpl-mgr-row">${fplManager(g)}</div>` : "") + `</div>` +
-      // Folder tabs sitting on top of the pitch / table
-      `<div class="fpl-modes ${fplMode}"><button type="button" data-mode="pitch" class="${fplMode === "pitch" ? "on" : ""}">Pitch</button><button type="button" data-mode="table" class="${fplMode === "table" ? "on" : ""}">Table</button></div>` +
+      (fplMode === "table" ? `<div class="fpl-mgr-row">${fplManager(g)}</div>` : "") + `</div>`;
+    fplView.innerHTML =
       (fplMode === "pitch" ? fplPitch(g) : fplTable(g)) +
       (g.chip ? `<p class="fpl-note">Chip played: ${esc(g.chip)}</p>` : "") +
       (g.hits ? `<p class="fpl-note">Transfer hits: −${g.hits} (not in the totals above)</p>` : "");
