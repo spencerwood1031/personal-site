@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T12:38Z",
+ "updated": "2026-12-05T12:51Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9158,10 +9158,10 @@
      "team": "Chelsea",
      "pos": "MID",
      "mult": 1,
-     "min": 6,
+     "min": 19,
      "xg": 0.0,
      "xa": 0.0,
-     "xgc": 0.1,
+     "xgc": 0.13,
      "gcn": 0,
      "csn": 0,
      "act": {
@@ -9518,11 +9518,11 @@
      "team": "Liverpool",
      "pos": "DEF",
      "mult": 0,
-     "min": 6,
+     "min": 19,
      "xg": 0.0,
      "xa": 0.0,
-     "xgc": 0.03,
-     "gcn": 0,
+     "xgc": 0.15,
+     "gcn": 1,
      "csn": 0,
      "act": {
       "min": 1,
@@ -9543,7 +9543,7 @@
       "g": 0.0,
       "a": 0.0,
       "cs": 0,
-      "gc": -0.0,
+      "gc": -0.01,
       "sv": 0,
       "dc": 0,
       "bon": 0,
@@ -9552,7 +9552,7 @@
       "pen": 0,
       "og": 0
      },
-     "xpts": 1.0,
+     "xpts": 0.99,
      "pts": 1
     },
     {
