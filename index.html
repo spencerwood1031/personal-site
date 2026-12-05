@@ -678,6 +678,14 @@
   .fpl-dl { font: inherit; font-size: 11px; font-weight: 700; color: var(--red); background: none; border: 0; padding: 0; margin-left: 10px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; vertical-align: 1px; }
   .fpl-shot { margin: 14px 0 0; text-align: center; }
   .fpl-dl-pitch { font: inherit; font-size: 12px; font-weight: 700; color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .mtag { display: inline-block; font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; padding: 2px 4px; border-radius: 2px; }
+  .mtag.live { background: var(--red); color: #fff; }
+  .mtag.live::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 3px 1px 0; border-radius: 50%; background: #fff; animation: fpl-pulse 1.4s ease-in-out infinite; }
+  .mtag.ft { background: none; color: #82878f; border: 1px solid #b9bcc1; }
+  .fpl-card .ph .mtag { position: absolute; top: 4px; right: 4px; z-index: 2; }
+  .fpl-two td.who .pos .mtag { margin-left: 6px; vertical-align: 1px; }
+  @keyframes fpl-pulse { 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .mtag.live::before { animation: none; } }
   .fpl-detail h3 { margin: 0 0 10px; font-size: 16px; }
   .fpl-detail dl { display: grid; grid-template-columns: repeat(auto-fill, 72px); gap: 10px 16px; margin: 0; font-variant-numeric: tabular-nums; }
   .fpl-detail dt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -1479,6 +1487,14 @@
     const over = x => x.finished != null ? x.finished : Date.now() > Date.parse(x.ko) + 115 * 60000;
     return f.length && f.every(over) ? f : null;
   };
+  // Match state for players who've played this gameweek: "live" while any of his club's matches is on, "ft" once all are over
+  const matchState = (g, p) => {
+    const f = fixFor(g.gw) && fixFor(g.gw)[p.team];
+    if (!f || !f.length || toPlay(g, p) || dnp(g, p)) return null;
+    const over = x => x.finished != null ? x.finished : Date.now() > Date.parse(x.ko) + 115 * 60000;
+    return f.some(x => x.started && !over(x)) ? "live" : f.every(over) ? "ft" : null;
+  };
+  const stateTag = (g, p) => { const m = matchState(g, p); return m === "live" ? '<span class="mtag live">Live</span>' : m === "ft" ? '<span class="mtag ft">FT</span>' : ""; };
   const oppText = f => f.map(x => `${esc(x.opp)} (${x.home ? "H" : "A"})`).join(", ");
   const koTime = iso => new Date(iso).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
   const fixText = f => f.length ? f.map(x => `${x.opp} (${x.home ? "H" : "A"}) ${koTime(x.ko)}`).join(", ") : "No match this gameweek";
@@ -1639,7 +1655,7 @@
     const rows = g.players.map(p => {
       const bench = p.mult === 0, f = toPlay(g, p), dn = dnp(g, p), cls = (bench ? "bench" + (firstBench ? " bench-first" : "") : "") + (f ? " wait" : "") + (dn ? " dnp" : "");
       if (bench) firstBench = false;
-      const lead = `<td rowspan="2" class="who"><span>${esc(p.name)}</span>${tagOf(p.mult)}<span class="pos"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
+      const lead = `<td rowspan="2" class="who"><span>${esc(p.name)}</span>${tagOf(p.mult)}<span class="pos"><span class="ptag ${esc(p.pos)}">${esc(p.pos)}</span>${dn ? oppText(dn) : f ? (f.length ? oppText(f) : "No match") : p.min + "′"}${stateTag(g, p)}</span>${f && f.length ? `<span class="pos">${f.map(x => koTime(x.ko)).join(", ")}</span>` : ""}</td>`;
       if (dn) return `<tbody class="${cls}"><tr class="exp r1">${lead}<td class="kind">Expected</td><td class="c tot"><b>0.0</b></td><td rowspan="2" class="c pm">0.0</td>` +
         `<td rowspan="2" colspan="${cats.length}" class="dnp-cell">Didn’t play</td></tr><tr class="act r2"><td class="kind beside">Realized</td><td class="c tot"><b>0.0</b></td></tr></tbody>`;
       return `<tbody class="${cls}">${breakdownRows(p, cats, lead)}</tbody>`;
@@ -1663,7 +1679,7 @@
       const p = g.players[i], k = mul(p), d = (p.pts - p.xpts) * k, f = toPlay(g, p), dn = dnp(g, p);  // xpts = sum of expected categories
       const pts = f ? `<span class="pts fix">${f.length ? f.map(x => `<span class="vs">vs ${esc(x.opp)} (${x.home ? "H" : "A"})</span><span class="ko">${koTime(x.ko)}</span>`).join("") : `<span class="vs">No match</span>`}</span>` : null;
       return `<button type="button" class="fpl-card${i === fplPick ? " on" : ""}${f ? " wait" : ""}${dn ? " dnp" : ""}" data-i="${i}" aria-pressed="${i === fplPick}">` +
-        `<span class="ph">${photo(p)}</span>` +
+        `<span class="ph">${photo(p)}${stateTag(g, p)}</span>` +
         `<span class="nm">${esc(p.name)}${tagOf(p.mult)}</span>` +
         (pts || `<span class="pts"><span class="x"><i>${X}PTS</i><b>${(p.xpts * k).toFixed(1)}</b></span><span class="r"><i>Points</i><b>${p.pts * k}</b></span>` +
         `<span class="d ${d > 0.05 ? "up" : d < -0.05 ? "down" : "even"}">${signed(d)}</span></span>`) + `</button>`;
