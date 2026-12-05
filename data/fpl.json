@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T20:26Z",
+ "updated": "2026-12-05T20:39Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9293,7 +9293,7 @@
      "team": "Man City",
      "pos": "FWD",
      "mult": 2,
-     "min": 23,
+     "min": 35,
      "xg": 0.0,
      "xa": 0.01,
      "xgc": 0.35,
