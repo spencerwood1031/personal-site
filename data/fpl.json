@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T17:58Z",
+ "updated": "2026-12-05T17:59Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -8933,7 +8933,7 @@
      "team": "Brighton",
      "pos": "GK",
      "mult": 1,
-     "min": 25,
+     "min": 27,
      "xg": 0.0,
      "xa": 0.0,
      "xgc": 0.47,
@@ -9068,7 +9068,7 @@
      "team": "Brighton",
      "pos": "DEF",
      "mult": 1,
-     "min": 25,
+     "min": 27,
      "xg": 0.0,
      "xa": 0.04,
      "xgc": 0.47,
@@ -9473,7 +9473,7 @@
      "team": "Brighton",
      "pos": "MID",
      "mult": 0,
-     "min": 25,
+     "min": 27,
      "xg": 0.0,
      "xa": 0.0,
      "xgc": 0.47,
