@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T15:31Z",
+ "updated": "2026-12-05T15:44Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9023,10 +9023,10 @@
      "team": "Leeds",
      "pos": "DEF",
      "mult": 1,
-     "min": 30,
+     "min": 42,
      "xg": 0.0,
      "xa": 0.01,
-     "xgc": 0.0,
+     "xgc": 0.1,
      "gcn": 0,
      "csn": 0,
      "act": {
@@ -9037,7 +9037,7 @@
       "gc": 0,
       "sv": 0,
       "dc": 0,
-      "bon": 1,
+      "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
@@ -9051,14 +9051,14 @@
       "gc": -0.0,
       "sv": 0,
       "dc": 0,
-      "bon": 1,
+      "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 2.03,
-     "pts": 2
+     "xpts": 1.03,
+     "pts": 1
     },
     {
      "name": "De Cuyper",
@@ -9203,10 +9203,10 @@
      "team": "Bournemouth",
      "pos": "MID",
      "mult": 1,
-     "min": 29,
+     "min": 42,
      "xg": 0.05,
      "xa": 0.11,
-     "xgc": 0.04,
+     "xgc": 0.08,
      "gcn": 1,
      "csn": 0,
      "act": {
@@ -9248,11 +9248,11 @@
      "team": "Aston Villa",
      "pos": "MID",
      "mult": 1,
-     "min": 30,
+     "min": 43,
      "xg": 0.02,
      "xa": 0.01,
-     "xgc": 0.03,
-     "gcn": 1,
+     "xgc": 0.07,
+     "gcn": 3,
      "csn": 0,
      "act": {
       "min": 1,
@@ -9338,10 +9338,10 @@
      "team": "Leeds",
      "pos": "FWD",
      "mult": 1,
-     "min": 30,
+     "min": 42,
      "xg": 0.22,
      "xa": 0.0,
-     "xgc": 0.0,
+     "xgc": 0.1,
      "gcn": 0,
      "csn": 0,
      "act": {
@@ -9601,8 +9601,8 @@
      "pts": 0
     }
    ],
-   "xpts": 15.4,
-   "pts": 18,
+   "xpts": 14.4,
+   "pts": 17,
    "hits": 0,
    "overall_rank": 31694,
    "total": 861
