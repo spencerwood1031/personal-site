@@ -1667,7 +1667,7 @@
       `<td rowspan="2" class="who">${esc(FPL.team_name || "Team Total")}<span class="pos ${diffCls(diff)}">${g.upcoming ? "" : `GW${g.gw}: `}${luckWord(diff)}</span></td>`)}</tbody>`;
     if (!g.upcoming) rows.unshift(team);
     return `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Player</th>")}${rows.join("")}</table></div>` +
-      `<p class="fpl-note">Each player has two rows: expected points, then realized points (as they actually happened). Goals and Assists show the counts (goals and ${X}G, assists and ${X}A); the Points columns next to them, clean sheet and goals conceded use ${X}G, ${X}A and ${X}GC; every other column is the same in both rows. Captain's points shown doubled.</p>`;
+      `<p class="fpl-note">Captain's points shown doubled.</p>`;
   }
   function fplPitch(g) {
     const idx = g.players.map((p, i) => i);
@@ -1695,7 +1695,7 @@
        dnp(g, p) ? `<div class="fpl-status dnp"><b>Didn’t play</b>${dnp(g, p).length ? `<span>vs ${esc(oppText(dnp(g, p)))}</span>` : ""}</div>` :
       `<dl>` + stat("Min", p.min) + stat(`${X}G`, fix(p.xg, 2)) + stat(`${X}A`, fix(p.xa, 2)) + stat(`${X}GC`, p.pos === "FWD" ? "–" : fix(p.xgc, 2)) + `</dl>` +
       (p.act ? `<div class="fpl-wrap" style="margin-top:14px"><table class="fpl-table fpl-two">${breakdownHead(cats, "")}<tbody>${breakdownRows(p, cats, "")}</tbody></table></div>` : "")) +
-      (toPlay(g, p) || dnp(g, p) ? "" : `<p class="fpl-note" style="margin-top:12px">Points by how they were scored. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G · ${({ GK: 10, DEF: 6, MID: 5, FWD: 4 })[p.pos]}, ${X}A · 3, the chance of a clean sheet${p.pos === "GK" || p.pos === "DEF" ? " and the expected −1 per 2 goals conceded from " + X + "GC" : ""}.${p.mult > 1 ? ` Points shown ${p.mult === 3 ? "tripled" : "doubled"} for the ${p.mult === 3 ? "triple " : ""}captaincy.` : ""}</p>`) + `</div>`;
+      (toPlay(g, p) || dnp(g, p) ? "" : (p.mult > 1 ? `<p class="fpl-note" style="margin-top:12px">Points shown ${p.mult === 3 ? "tripled" : "doubled"} for the ${p.mult === 3 ? "triple " : ""}captaincy.</p>` : "")) + `</div>`;
     return `<div class="fpl-shotarea" data-gw="${g.gw}"><div class="fpl-pitch">${fplSum(g)}${fplManager(g)}${lines}</div>` +
       `<div class="fpl-bench${g.chip === "bboost" ? "" : " out"}"><div class="fpl-bench-label">Bench${g.chip === "bboost" ? " (Bench Boost: counted)" : ""}</div>` +
       `<div class="fpl-line">${bench.map(card).join("")}</div></div></div>` +
@@ -1769,7 +1769,7 @@
       return search + `<div class="fpl-phead"><span class="ph">${photo(p)}</span><div><h3>${esc(p.show)}</h3><span class="pos">${esc(p.pos)} · ${esc(p.team || "")} · ${p.min.toLocaleString("en-US")} min</span>${ranks}</div>` +
         `<button type="button" class="fpl-pback">← All players</button></div>` +
         `<div class="fpl-wrap"><table class="fpl-table fpl-two">${breakdownHead(cats, "<th>Gameweek</th>")}${rows.join("")}</table></div>` +
-        `<p class="fpl-note">Every gameweek he played or scored, newest first. Expected swaps goals, assists, clean sheet and goals conceded for ${X}G, ${X}A and ${X}GC; everything else counts as it happened.</p>`;
+        "";
     }
     // No player picked: leaderboard, either season totals (270+ minutes) or the chosen gameweek (anyone who played)
     const gw = +fplScope;  // fplScope is "season" or a gameweek number
