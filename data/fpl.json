@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T14:51Z",
+ "updated": "2026-12-05T15:04Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9023,14 +9023,14 @@
      "team": "Leeds",
      "pos": "DEF",
      "mult": 1,
-     "min": 0,
+     "min": 2,
      "xg": 0.0,
      "xa": 0.0,
      "xgc": 0.0,
      "gcn": 0,
      "csn": 0,
      "act": {
-      "min": 0,
+      "min": 1,
       "g": 0,
       "a": 0,
       "cs": 0,
@@ -9044,11 +9044,11 @@
       "og": 0
      },
      "exp": {
-      "min": 0,
-      "g": 0,
-      "a": 0,
+      "min": 1,
+      "g": 0.0,
+      "a": 0.0,
       "cs": 0,
-      "gc": 0,
+      "gc": -0.0,
       "sv": 0,
       "dc": 0,
       "bon": 0,
@@ -9057,8 +9057,8 @@
       "pen": 0,
       "og": 0
      },
-     "xpts": 0,
-     "pts": 0
+     "xpts": 1.0,
+     "pts": 1
     },
     {
      "name": "De Cuyper",
@@ -9203,14 +9203,14 @@
      "team": "Bournemouth",
      "pos": "MID",
      "mult": 1,
-     "min": 0,
+     "min": 1,
      "xg": 0.0,
      "xa": 0.0,
      "xgc": 0.0,
      "gcn": 0,
      "csn": 0,
      "act": {
-      "min": 0,
+      "min": 1,
       "g": 0,
       "a": 0,
       "cs": 0,
@@ -9224,9 +9224,9 @@
       "og": 0
      },
      "exp": {
-      "min": 0,
-      "g": 0,
-      "a": 0,
+      "min": 1,
+      "g": 0.0,
+      "a": 0.0,
       "cs": 0,
       "gc": 0,
       "sv": 0,
@@ -9237,8 +9237,8 @@
       "pen": 0,
       "og": 0
      },
-     "xpts": 0,
-     "pts": 0
+     "xpts": 1.0,
+     "pts": 1
     },
     {
      "name": "Manzambi",
@@ -9292,7 +9292,7 @@
      "code": 223094,
      "team": "Man City",
      "pos": "FWD",
-     "mult": 2,
+     "mult": 0,
      "min": 0,
      "xg": 0.0,
      "xa": 0.0,
@@ -9337,15 +9337,15 @@
      "code": 177815,
      "team": "Leeds",
      "pos": "FWD",
-     "mult": 1,
-     "min": 0,
+     "mult": 2,
+     "min": 2,
      "xg": 0.0,
      "xa": 0.0,
      "xgc": 0.0,
      "gcn": 0,
      "csn": 0,
      "act": {
-      "min": 0,
+      "min": 1,
       "g": 0,
       "a": 0,
       "cs": 0,
@@ -9359,9 +9359,9 @@
       "og": 0
      },
      "exp": {
-      "min": 0,
-      "g": 0,
-      "a": 0,
+      "min": 1,
+      "g": 0.0,
+      "a": 0.0,
       "cs": 0,
       "gc": 0,
       "sv": 0,
@@ -9372,8 +9372,8 @@
       "pen": 0,
       "og": 0
      },
-     "xpts": 0,
-     "pts": 0
+     "xpts": 1.0,
+     "pts": 1
     },
     {
      "name": "Barry",
@@ -9601,8 +9601,8 @@
      "pts": 0
     }
    ],
-   "xpts": 4.8,
-   "pts": 5,
+   "xpts": 8.8,
+   "pts": 9,
    "hits": 0,
    "overall_rank": 31694,
    "total": 861
