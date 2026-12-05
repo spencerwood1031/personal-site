@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T20:39Z",
+ "updated": "2026-12-05T20:52Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9293,21 +9293,21 @@
      "team": "Man City",
      "pos": "FWD",
      "mult": 2,
-     "min": 35,
-     "xg": 0.0,
+     "min": 45,
+     "xg": 0.79,
      "xa": 0.01,
-     "xgc": 0.35,
+     "xgc": 0.43,
      "gcn": 0,
      "csn": 0,
      "act": {
       "min": 1,
-      "g": 0,
+      "g": 4,
       "a": 0,
       "cs": 0,
       "gc": 0,
       "sv": 0,
       "dc": 0,
-      "bon": 0,
+      "bon": 3,
       "yc": 0,
       "rc": 0,
       "pen": 0,
@@ -9315,20 +9315,20 @@
      },
      "exp": {
       "min": 1,
-      "g": 0.0,
+      "g": 3.16,
       "a": 0.03,
       "cs": 0,
       "gc": 0,
       "sv": 0,
       "dc": 0,
-      "bon": 0,
+      "bon": 3,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 1.03,
-     "pts": 1
+     "xpts": 7.19,
+     "pts": 8
     },
     {
      "name": "Calvert-Lewin",
@@ -9601,8 +9601,8 @@
      "pts": 0
     }
    ],
-   "xpts": 38.2,
-   "pts": 42,
+   "xpts": 50.5,
+   "pts": 56,
    "hits": 0,
    "overall_rank": 31694,
    "total": 861
