@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-05T15:58Z",
+ "updated": "2026-12-05T16:11Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9023,7 +9023,7 @@
      "team": "Leeds",
      "pos": "DEF",
      "mult": 1,
-     "min": 45,
+     "min": 50,
      "xg": 0.0,
      "xa": 0.01,
      "xgc": 0.1,
@@ -9203,7 +9203,7 @@
      "team": "Bournemouth",
      "pos": "MID",
      "mult": 1,
-     "min": 45,
+     "min": 50,
      "xg": 0.07,
      "xa": 0.11,
      "xgc": 0.31,
@@ -9338,7 +9338,7 @@
      "team": "Leeds",
      "pos": "FWD",
      "mult": 1,
-     "min": 45,
+     "min": 50,
      "xg": 0.22,
      "xa": 0.01,
      "xgc": 0.1,
