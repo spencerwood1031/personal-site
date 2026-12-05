@@ -1856,6 +1856,7 @@
       throw new Error(e.message === "404" ? `There's no FPL team with ID ${id}.` : "FPL isn't answering right now. Try again in a minute.");
     });
     const gws = meta.gws.filter(gw => gw >= (entry.started_event || 1));
+    fplFix = fplFix || await fetch("data/fpl-fixtures.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
     const built = await Promise.all(gws.map(async gw => {
       fplLive[gw] = fplLive[gw] || getJSON(`data/fpl-live/${gw}.json`);
       const [live, picks] = await Promise.all([fplLive[gw], getJSON(`/api/fpl/entry/${id}/event/${gw}/picks/`).catch(() => null)]);
@@ -1865,7 +1866,10 @@
       picks.picks.forEach(p => { mult[p.element] = p.multiplier; });
       (picks.automatic_subs || []).forEach(s => { mult[s.element_in] = 1; mult[s.element_out] = 0; });
       const cap = picks.picks.find(p => p.is_captain)?.element, vice = picks.picks.find(p => p.is_vice_captain)?.element;
-      if (cap && vice && mins(cap) === 0 && mins(vice) > 0) { mult[vice] = mult[cap]; mult[cap] = 0; }
+      // Vice gets the armband only once the captain's matches are over and he didn't play
+      const fx = fplFix && fplFix.gw === gw ? fplFix.clubs : null, capTeam = cap && (meta.players[cap] || [])[2];
+      const capDone = !fx || (fx[capTeam] || []).every(f => f.finished);
+      if (cap && vice && capDone && mins(cap) === 0 && mins(vice) > 0) { mult[vice] = mult[cap]; mult[cap] = 0; }
       let tx = 0, ta = 0;
       const players = picks.picks.map(p => {
         const el = p.element, s = st(el), info = meta.players[el] || ["?", null, null, "MID"], m = mult[el];

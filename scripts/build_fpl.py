@@ -68,7 +68,12 @@ def gameweek(gw, players, teams, elements):
         mult[sub["element_in"]], mult[sub["element_out"]] = 1, 0
     cap = next(p["element"] for p in picks["picks"] if p["is_captain"])
     vice = next(p["element"] for p in picks["picks"] if p["is_vice_captain"])
-    if live[cap]["minutes"] == 0 and live[vice]["minutes"] > 0:
+    # Vice takes the armband only once the captain's matches are all over and he didn't play
+    # (before his match he simply has 0 minutes, which isn't the same thing)
+    fx = get(f"fixtures/?event={gw}")
+    cap_team = players[cap]["team"]
+    cap_done = all(f.get("finished") or f.get("finished_provisional") for f in fx if cap_team in (f["team_h"], f["team_a"]))
+    if cap_done and live[cap]["minutes"] == 0 and live[vice]["minutes"] > 0:
         mult[vice], mult[cap] = mult[cap], 0
 
     rows, tx, ta = [], 0.0, 0
