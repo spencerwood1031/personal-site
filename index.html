@@ -1902,7 +1902,7 @@
       });
       const eh = picks.entry_history || {};
       return { gw, chip: picks.active_chip, players, xpts: Math.round(tx * 10) / 10, pts: ta,
-        hits: eh.event_transfers_cost || 0, overall_rank: eh.overall_rank, total: eh.total_points };
+        hits: eh.event_transfers_cost || 0, overall_rank: gw === entry.current_event && entry.summary_overall_rank ? entry.summary_overall_rank : eh.overall_rank, total: eh.total_points };  // latest gameweek: the team summary's rank is fresher
     }));
     const gameweeks = built.filter(Boolean);
     if (!gameweeks.length) throw new Error("That team has no gameweeks to show yet.");

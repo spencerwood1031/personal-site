@@ -250,9 +250,15 @@ def main():
         except urllib.error.HTTPError as e:
             if e.code != 404:  # 404 = team didn't exist yet that gameweek
                 raise
+    entry = get(f"entry/{TEAM_ID}/")
+    # The gameweek picks data only gets its overall rank when FPL finishes a ranking pass; the team
+    # summary (what the FPL app's league list shows) is updated sooner, so use it for the latest gameweek
+    if gws and entry.get("summary_overall_rank") and gws[-1]["gw"] == entry.get("current_event"):
+        gws[-1]["overall_rank"] = entry["summary_overall_rank"]
+        gws[-1]["total"] = entry.get("summary_overall_points", gws[-1].get("total"))
     OUT.write_text(json.dumps({
         "team_id": TEAM_ID,
-        "team_name": get(f"entry/{TEAM_ID}/").get("name", ""),
+        "team_name": entry.get("name", ""),
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "gameweeks": gws,
     }, indent=1) + "\n")
