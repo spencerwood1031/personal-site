@@ -57,7 +57,7 @@ def dc_prob(k, t, a, b, need):
 
 
 def xdefcon_table(players, live):
-    """{(gw, element): expected DEFCON points}. Each game is graded against the player's level from
+    """{(gw, element): (expected DEFCON points, expected defensive actions)}. Each game is graded against the player's level from
     all his OTHER games this season (plus a quarter-weight of last season), pulled toward his
     position average, so the game being graded never vouches for itself."""
     try:
@@ -84,7 +84,9 @@ def xdefcon_table(players, live):
             f, g = DC_LEVEL_VAR[pos]
             var = DC_VAR_SCALE * (f + g * DC_PRIOR_GAMES / (n + DC_PRIOR_GAMES))
             mean = max(mean, 0.2)
-            out[(gw, el)] = round(2 * dc_prob(k, t, mean * mean / var, mean / var, DC_THRESHOLD[pos]), 2)
+            a, b = mean * mean / var, mean / var
+            # (expected points, expected actions in a replay of this match: his updated level x minutes)
+            out[(gw, el)] = (round(2 * dc_prob(k, t, a, b, DC_THRESHOLD[pos]), 2), round((a + k) / (b + t) * t, 1))
     return out
 
 
@@ -144,7 +146,7 @@ def gameweek(gw, players, teams, elements):
         if sum(act.values()) != a:  # FPL added something we don't have a category for
             act["oth"] = act.get("oth", 0) + a - sum(act.values())
             print(f"GW{gw} {pl['web_name']}: points not in explain, shown as Other")
-        exp = expected_points(s, pl["element_type"], act, XDC.get((gw, el)))
+        exp = expected_points(s, pl["element_type"], act, XDC.get((gw, el), (None,))[0])
         x = sum(exp.values())
         if m:
             tx += x * m
@@ -153,7 +155,7 @@ def gameweek(gw, players, teams, elements):
             "name": pl["web_name"], "full": f'{pl["first_name"]} {pl["second_name"]}', "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
-            "xgc": round(float(s["expected_goals_conceded"]), 2), "gcn": s["goals_conceded"], "csn": s["clean_sheets"], "dcn": s.get("defensive_contribution", 0),
+            "xgc": round(float(s["expected_goals_conceded"]), 2), "gcn": s["goals_conceded"], "csn": s["clean_sheets"], "dcn": s.get("defensive_contribution", 0), "xdcn": XDC.get((gw, el), (0, 0))[1],
             "act": act, "exp": exp, "xpts": round(x, 2), "pts": a,
         })
     eh = picks["entry_history"]
@@ -184,11 +186,11 @@ def write_shared(boot, players, teams, live):
                 act["oth"] = act.get("oth", 0) + s["total_points"] - sum(act.values())
             if not s["minutes"] and not any(act.values()):
                 continue
-            exp = expected_points(s, players[el]["element_type"], act, XDC.get((gw, el)))
+            exp = expected_points(s, players[el]["element_type"], act, XDC.get((gw, el), (None,))[0])
             out[el] = {"min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
                        "xa": round(float(s["expected_assists"]), 2),
                        "xgc": round(float(s["expected_goals_conceded"]), 2), "pts": s["total_points"],
-                       "gcn": s["goals_conceded"], "csn": s["clean_sheets"], "dcn": s.get("defensive_contribution", 0),
+                       "gcn": s["goals_conceded"], "csn": s["clean_sheets"], "dcn": s.get("defensive_contribution", 0), "xdcn": XDC.get((gw, el), (0, 0))[1],
                        "act": {k: v for k, v in act.items() if v}, "exp": {k: v for k, v in exp.items() if v}}
         (OUT.parent / "fpl-live" / f"{gw}.json").write_text(
             json.dumps({"gw": gw, "p": out}, separators=(",", ":")) + "\n")
