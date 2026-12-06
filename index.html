@@ -1867,7 +1867,8 @@
   // shared files the GitHub Action writes (data/fpl-players.json, data/fpl-live/<gw>.json)
   let MINE = null, fplMeta = null;
   const fplTeams = {}, fplLive = {};
-  const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  // Always revalidate the data files: they change every refresh, and a stale copy shows old or missing numbers
+  const getJSON = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   async function loadTeam(id) {
     fplMeta = fplMeta || getJSON("data/fpl-players.json");
     const meta = await fplMeta;
