@@ -33,6 +33,64 @@ IDENT = {"minutes": "min", "goals_scored": "g", "assists": "a", "clean_sheets": 
          "penalties_missed": "pen", "own_goals": "og"}
 
 
+# ---- xDEFCON: expected defensive-contribution points ----
+# Settings chosen by a backtest (forecast each 2025/26 and 2026/27 game from earlier games only,
+# scored with a Brier score; see the "Polish FPL xPTS tab design" thread, Dec 2026).
+DC_THRESHOLD = {2: 10, 3: 12, 4: 12}          # actions needed for the 2 points (GK can't earn them)
+DC_POS_MEAN = {2: 7.69, 3: 8.58, 4: 4.80}      # average actions per 90 by position (2025/26)
+DC_LEVEL_VAR = {2: (3.3, 2.8), 3: (4.65, 3.95), 4: (1.73, 1.47)}  # (floor, extra while data is thin)
+DC_PRIOR_GAMES = 2      # the position average counts as this many games of evidence
+DC_LAST_WEIGHT = 0.25   # last season's games count a quarter as much as this season's
+DC_VAR_SCALE = 0.5      # best-calibrated in the backtest
+LAST_SEASON = pathlib.Path(__file__).resolve().parent.parent / "data" / "fpl-dc-last.json"
+
+
+def dc_prob(k, t, a, b, need):
+    """Chance a replay of the match reaches `need` actions, after seeing k actions in t (x 90 min).
+    His level per 90 ~ Gamma(a, b) before the match; after it, Gamma(a + k, b + t).
+    A replay's count is then negative binomial."""
+    A, B = a + k, b + t
+    q = B / (B + t)
+    below = sum(math.exp(math.lgamma(x + A) - math.lgamma(A) - math.lgamma(x + 1) + A * math.log(q) + x * math.log(1 - q))
+                for x in range(need))
+    return max(0.0, 1.0 - below)
+
+
+def xdefcon_table(players, live):
+    """{(gw, element): expected DEFCON points}. Each game is graded against the player's level from
+    all his OTHER games this season (plus a quarter-weight of last season), pulled toward his
+    position average, so the game being graded never vouches for itself."""
+    try:
+        last = json.loads(LAST_SEASON.read_text())["p"]
+    except (OSError, ValueError, KeyError):
+        last = {}
+    games = {}
+    for gw, elements in live.items():
+        for e in elements:
+            s, pl = e["stats"], players.get(e["id"])
+            if pl and pl["element_type"] in DC_THRESHOLD and s["minutes"] > 0 and "defensive_contribution" in s:
+                games.setdefault(e["id"], []).append((gw, s["minutes"], s["defensive_contribution"]))
+    out = {}
+    for el, gl in games.items():
+        pos = players[el]["element_type"]
+        tot_k, tot_t = sum(g[2] for g in gl), sum(g[1] for g in gl) / 90
+        lk, lm, lpos = last.get(str(players[el]["code"]), [0, 0, None])
+        if lpos != POS[pos]:
+            lk, lm = 0, 0  # counted differently in another position (CBIT vs CBIRT)
+        for gw, mins, k in gl:
+            t = mins / 90
+            n = (tot_t - t) + DC_LAST_WEIGHT * lm / 90
+            mean = ((tot_k - k) + DC_LAST_WEIGHT * lk + DC_PRIOR_GAMES * DC_POS_MEAN[pos]) / (n + DC_PRIOR_GAMES)
+            f, g = DC_LEVEL_VAR[pos]
+            var = DC_VAR_SCALE * (f + g * DC_PRIOR_GAMES / (n + DC_PRIOR_GAMES))
+            mean = max(mean, 0.2)
+            out[(gw, el)] = round(2 * dc_prob(k, t, mean * mean / var, mean / var, DC_THRESHOLD[pos]), 2)
+    return out
+
+
+XDC = {}
+
+
 def actual_points(explain):
     """Actual points by category, straight from FPL's own breakdown (summed over fixtures)."""
     act = dict.fromkeys(CATS, 0)
@@ -43,7 +101,7 @@ def actual_points(explain):
     return act
 
 
-def expected_points(s, pos, act):
+def expected_points(s, pos, act, xdc=None):
     """Same categories, with goals, assists, clean sheet and goals conceded swapped for their
     expected versions. Every other category is copied from the actual points."""
     exp = dict(act)
@@ -56,6 +114,8 @@ def expected_points(s, pos, act):
     # -1 per 2 goals conceded, with goals conceded ~ Poisson(xGC) (same model as the clean sheet):
     # E[floor(N/2)] = (xGC - P(N odd)) / 2, and P(N odd) = (1 - e^(-2 xGC)) / 2
     exp["gc"] = round(-(xgc - (1 - math.exp(-2 * xgc)) / 2) / 2, 2) if pos in (1, 2) else 0
+    if xdc is not None:
+        exp["dc"] = xdc
     return exp
 
 
@@ -84,7 +144,7 @@ def gameweek(gw, players, teams, elements):
         if sum(act.values()) != a:  # FPL added something we don't have a category for
             act["oth"] = act.get("oth", 0) + a - sum(act.values())
             print(f"GW{gw} {pl['web_name']}: points not in explain, shown as Other")
-        exp = expected_points(s, pl["element_type"], act)
+        exp = expected_points(s, pl["element_type"], act, XDC.get((gw, el)))
         x = sum(exp.values())
         if m:
             tx += x * m
@@ -93,7 +153,7 @@ def gameweek(gw, players, teams, elements):
             "name": pl["web_name"], "full": f'{pl["first_name"]} {pl["second_name"]}', "id": el, "code": pl["code"], "team": teams.get(pl["team"]), "pos": POS[pl["element_type"]], "mult": m,
             "min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
             "xa": round(float(s["expected_assists"]), 2),
-            "xgc": round(float(s["expected_goals_conceded"]), 2), "gcn": s["goals_conceded"], "csn": s["clean_sheets"],
+            "xgc": round(float(s["expected_goals_conceded"]), 2), "gcn": s["goals_conceded"], "csn": s["clean_sheets"], "dcn": s.get("defensive_contribution", 0),
             "act": act, "exp": exp, "xpts": round(x, 2), "pts": a,
         })
     eh = picks["entry_history"]
@@ -124,11 +184,11 @@ def write_shared(boot, players, teams, live):
                 act["oth"] = act.get("oth", 0) + s["total_points"] - sum(act.values())
             if not s["minutes"] and not any(act.values()):
                 continue
-            exp = expected_points(s, players[el]["element_type"], act)
+            exp = expected_points(s, players[el]["element_type"], act, XDC.get((gw, el)))
             out[el] = {"min": s["minutes"], "xg": round(float(s["expected_goals"]), 2),
                        "xa": round(float(s["expected_assists"]), 2),
                        "xgc": round(float(s["expected_goals_conceded"]), 2), "pts": s["total_points"],
-                       "gcn": s["goals_conceded"], "csn": s["clean_sheets"],
+                       "gcn": s["goals_conceded"], "csn": s["clean_sheets"], "dcn": s.get("defensive_contribution", 0),
                        "act": {k: v for k, v in act.items() if v}, "exp": {k: v for k, v in exp.items() if v}}
         (OUT.parent / "fpl-live" / f"{gw}.json").write_text(
             json.dumps({"gw": gw, "p": out}, separators=(",", ":")) + "\n")
@@ -177,6 +237,7 @@ def main():
     teams = {t["id"]: t["name"] for t in boot["teams"]}
     started = [e["id"] for e in boot["events"] if e["finished"] or e["is_current"]]
     live = {gw: get(f"event/{gw}/live/")["elements"] for gw in started}
+    XDC.update(xdefcon_table(players, live))
     write_shared(boot, players, teams, live)
     if started:
         write_fixtures(boot, max(started))
