@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-06T14:38Z",
+ "updated": "2026-12-06T14:51Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -9113,11 +9113,11 @@
      "team": "Newcastle",
      "pos": "MID",
      "mult": 1,
-     "min": 36,
+     "min": 45,
      "xg": 0.12,
      "xa": 0.01,
-     "xgc": 0.0,
-     "gcn": 0,
+     "xgc": 0.79,
+     "gcn": 1,
      "csn": 0,
      "act": {
       "min": 1,
@@ -9127,7 +9127,7 @@
       "gc": 0,
       "sv": 0,
       "dc": 0,
-      "bon": 1,
+      "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
@@ -9141,14 +9141,14 @@
       "gc": 0,
       "sv": 0,
       "dc": 0,
-      "bon": 1,
+      "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 2.63,
-     "pts": 2
+     "xpts": 1.63,
+     "pts": 1
     },
     {
      "name": "Palmer",
@@ -9383,7 +9383,7 @@
      "team": "Everton",
      "pos": "FWD",
      "mult": 1,
-     "min": 35,
+     "min": 45,
      "xg": 0.51,
      "xa": 0.0,
      "xgc": 0.8,
@@ -9601,8 +9601,8 @@
      "pts": 0
     }
    ],
-   "xpts": 55.4,
-   "pts": 62,
+   "xpts": 54.4,
+   "pts": 61,
    "hits": 0,
    "overall_rank": 25492,
    "total": 913
