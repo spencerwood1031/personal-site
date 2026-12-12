@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-12T18:27Z",
+ "updated": "2026-12-12T18:40Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -1089,14 +1089,14 @@
       "cs": 0.12,
       "gc": 0,
       "sv": 0,
-      "dc": 0.47,
+      "dc": 0.46,
       "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 2.9,
+     "xpts": 2.89,
      "pts": 4
     },
     {
@@ -6126,7 +6126,7 @@
      "gcn": 1,
      "csn": 0,
      "dcn": 1,
-     "xdcn": 3.3,
+     "xdcn": 3.2,
      "act": {
       "min": 2,
       "g": 0,
@@ -10415,14 +10415,14 @@
      "team": "Chelsea",
      "pos": "MID",
      "mult": 1,
-     "min": 45,
+     "min": 47,
      "xg": 0.0,
      "xa": 0.02,
      "xgc": 0.68,
      "gcn": 0,
      "csn": 0,
      "dcn": 4,
-     "xdcn": 3.2,
+     "xdcn": 3.3,
      "act": {
       "min": 1,
       "g": 0,
@@ -10462,10 +10462,10 @@
      "team": "Man City",
      "pos": "FWD",
      "mult": 2,
-     "min": 45,
+     "min": 47,
      "xg": 0.55,
      "xa": 0.01,
-     "xgc": 1.13,
+     "xgc": 1.12,
      "gcn": 1,
      "csn": 0,
      "dcn": 1,
@@ -10740,7 +10740,7 @@
    "xpts": 25.4,
    "pts": 19,
    "hits": 0,
-   "overall_rank": 7384,
+   "overall_rank": 7385,
    "total": 952
   }
  ]
