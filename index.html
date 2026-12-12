@@ -1944,10 +1944,12 @@
       fplSel.innerHTML = d.gameweeks.slice().reverse().map(g => `<option value="${g.gw}">GW ${g.gw}</option>`).join("");
       const now = d.gameweeks.filter(g => !g.upcoming).pop();
       if (now) fplSel.value = now.gw;  // open on the gameweek being played, the next one is one click away
+      // Phones can reload the page (pull-to-refresh, Safari freeing memory) - keep the gameweek they picked
+      try { const keep = JSON.parse(sessionStorage.getItem("fplGw") || "null"); if (keep && keep.team === d.team_id && Date.now() - keep.t < 1800000 && d.gameweeks.some(g => g.gw === keep.gw)) fplSel.value = keep.gw; } catch (e) {}
     }
     if (!fplSel.dataset.on) {
       fplSel.dataset.on = 1;
-      fplSel.addEventListener("change", () => { fplPick = null; renderFpl(); });
+      fplSel.addEventListener("change", () => { fplPick = null; try { sessionStorage.setItem("fplGw", JSON.stringify({ team: FPL.team_id, gw: +fplSel.value, t: Date.now() })); } catch (e) {} renderFpl(); });
       if (MINE) document.getElementById("fpl-updated").textContent = "Updated " + new Date(MINE.updated.replace("Z", ":00Z")).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
     }
     renderFpl();
