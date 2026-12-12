@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-12T17:25Z",
+ "updated": "2026-12-12T17:38Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -2980,7 +2980,7 @@
      "gcn": 3,
      "csn": 0,
      "dcn": 7,
-     "xdcn": 7.1,
+     "xdcn": 7.0,
      "act": {
       "min": 2,
       "g": 0,
@@ -3002,14 +3002,14 @@
       "cs": 0.11,
       "gc": -1.54,
       "sv": 0,
-      "dc": 0.39,
+      "dc": 0.38,
       "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 2.85,
+     "xpts": 2.84,
      "pts": 4
     },
     {
@@ -4553,7 +4553,7 @@
      "gcn": 0,
      "csn": 1,
      "dcn": 11,
-     "xdcn": 7.8,
+     "xdcn": 7.7,
      "act": {
       "min": 2,
       "g": 0,
@@ -10415,16 +10415,16 @@
      "team": "Chelsea",
      "pos": "MID",
      "mult": 1,
-     "min": 0,
+     "min": 5,
      "xg": 0.0,
-     "xa": 0.0,
+     "xa": 0.01,
      "xgc": 0.0,
      "gcn": 0,
      "csn": 0,
      "dcn": 0,
-     "xdcn": 0,
+     "xdcn": 0.3,
      "act": {
-      "min": 0,
+      "min": 1,
       "g": 0,
       "a": 0,
       "cs": 0,
@@ -10438,21 +10438,21 @@
       "og": 0
      },
      "exp": {
-      "min": 0,
-      "g": 0,
-      "a": 0,
+      "min": 1,
+      "g": 0.0,
+      "a": 0.03,
       "cs": 0,
       "gc": 0,
       "sv": 0,
-      "dc": 0,
+      "dc": 0.0,
       "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 0,
-     "pts": 0
+     "xpts": 1.03,
+     "pts": 1
     },
     {
      "name": "Haaland",
@@ -10462,16 +10462,16 @@
      "team": "Man City",
      "pos": "FWD",
      "mult": 2,
-     "min": 0,
+     "min": 5,
      "xg": 0.0,
      "xa": 0.0,
-     "xgc": 0.0,
+     "xgc": 0.13,
      "gcn": 0,
      "csn": 0,
      "dcn": 0,
-     "xdcn": 0,
+     "xdcn": 0.2,
      "act": {
-      "min": 0,
+      "min": 1,
       "g": 0,
       "a": 0,
       "cs": 0,
@@ -10485,21 +10485,21 @@
       "og": 0
      },
      "exp": {
-      "min": 0,
-      "g": 0,
-      "a": 0,
+      "min": 1,
+      "g": 0.0,
+      "a": 0.0,
       "cs": 0,
       "gc": 0,
       "sv": 0,
-      "dc": 0,
+      "dc": 0.0,
       "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 0,
-     "pts": 0
+     "xpts": 1.0,
+     "pts": 1
     },
     {
      "name": "Calvert-Lewin",
@@ -10737,11 +10737,11 @@
      "pts": 0
     }
    ],
-   "xpts": 17.9,
-   "pts": 16,
+   "xpts": 20.9,
+   "pts": 19,
    "hits": 0,
-   "overall_rank": 7839,
-   "total": 949
+   "overall_rank": 7376,
+   "total": 952
   }
  ]
 }
