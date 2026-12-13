@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-13T18:01Z",
+ "updated": "2026-12-13T18:15Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -7030,7 +7030,7 @@
      "gcn": 2,
      "csn": 0,
      "dcn": 2,
-     "xdcn": 2.9,
+     "xdcn": 2.8,
      "act": {
       "min": 2,
       "g": 4,
@@ -10740,7 +10740,7 @@
    "xpts": 59.8,
    "pts": 51,
    "hits": 0,
-   "overall_rank": 15301,
+   "overall_rank": 17811,
    "total": 984
   }
  ]
