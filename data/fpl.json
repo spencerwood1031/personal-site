@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2026-12-26T20:09Z",
+ "updated": "2026-12-26T20:23Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -6889,7 +6889,7 @@
      "gcn": 3,
      "csn": 0,
      "dcn": 0,
-     "xdcn": 3.1,
+     "xdcn": 3.0,
      "act": {
       "min": 2,
       "g": 0,
@@ -7605,7 +7605,7 @@
      "gcn": 1,
      "csn": 0,
      "dcn": 0,
-     "xdcn": 3.1,
+     "xdcn": 3.0,
      "act": {
       "min": 2,
       "g": 0,
@@ -9706,7 +9706,7 @@
      "gcn": 1,
      "csn": 0,
      "dcn": 6,
-     "xdcn": 4.1,
+     "xdcn": 4.0,
      "act": {
       "min": 2,
       "g": 4,
@@ -11800,14 +11800,14 @@
      "team": "Newcastle",
      "pos": "MID",
      "mult": 1,
-     "min": 8,
+     "min": 20,
      "xg": 0.0,
      "xa": 0.01,
-     "xgc": 0.0,
-     "gcn": 0,
+     "xgc": 0.58,
+     "gcn": 1,
      "csn": 0,
-     "dcn": 0,
-     "xdcn": 0.5,
+     "dcn": 1,
+     "xdcn": 1.3,
      "act": {
       "min": 1,
       "g": 0,
@@ -11847,23 +11847,23 @@
      "team": "Man City",
      "pos": "FWD",
      "mult": 2,
-     "min": 8,
-     "xg": 0.0,
+     "min": 20,
+     "xg": 0.58,
      "xa": 0.0,
-     "xgc": 0.33,
+     "xgc": 0.13,
      "gcn": 0,
      "csn": 0,
      "dcn": 0,
-     "xdcn": 0.3,
+     "xdcn": 0.8,
      "act": {
       "min": 1,
-      "g": 0,
+      "g": 4,
       "a": 0,
       "cs": 0,
       "gc": 0,
       "sv": 0,
       "dc": 0,
-      "bon": 0,
+      "bon": 3,
       "yc": 0,
       "rc": 0,
       "pen": 0,
@@ -11871,20 +11871,20 @@
      },
      "exp": {
       "min": 1,
-      "g": 0.0,
+      "g": 2.32,
       "a": 0.0,
       "cs": 0,
       "gc": 0,
       "sv": 0,
       "dc": 0.0,
-      "bon": 0,
+      "bon": 3,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 1.0,
-     "pts": 1
+     "xpts": 6.32,
+     "pts": 8
     },
     {
      "name": "Calvert-Lewin",
@@ -12169,11 +12169,11 @@
      "pts": 2
     }
    ],
-   "xpts": 43.3,
-   "pts": 39,
+   "xpts": 53.9,
+   "pts": 53,
    "hits": 0,
-   "overall_rank": 7997,
-   "total": 1130
+   "overall_rank": 7584,
+   "total": 1138
   }
  ]
 }
