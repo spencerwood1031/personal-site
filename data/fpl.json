@@ -1,7 +1,7 @@
 {
  "team_id": 7357037,
  "team_name": "swood",
- "updated": "2027-01-02T13:22Z",
+ "updated": "2027-01-02T13:35Z",
  "gameweeks": [
   {
    "gw": 1,
@@ -785,7 +785,7 @@
      "gcn": 2,
      "csn": 0,
      "dcn": 5,
-     "xdcn": 7.1,
+     "xdcn": 7.0,
      "act": {
       "min": 2,
       "g": 0,
@@ -11572,7 +11572,7 @@
      "gcn": 0,
      "csn": 1,
      "dcn": 0,
-     "xdcn": 2.5,
+     "xdcn": 2.4,
      "act": {
       "min": 2,
       "g": 0,
@@ -11735,14 +11735,14 @@
       "cs": 0.73,
       "gc": 0,
       "sv": 0,
-      "dc": 0.17,
+      "dc": 0.16,
       "bon": 0,
       "yc": 0,
       "rc": 0,
       "pen": 0,
       "og": 0
      },
-     "xpts": 6.22,
+     "xpts": 6.21,
      "pts": 3
     },
     {
@@ -12997,14 +12997,14 @@
      "team": "Brighton",
      "pos": "DEF",
      "mult": 1,
-     "min": 45,
+     "min": 46,
      "xg": 0.5,
      "xa": 0.05,
      "xgc": 0.45,
      "gcn": 0,
      "csn": 0,
      "dcn": 0,
-     "xdcn": 1.5,
+     "xdcn": 1.6,
      "act": {
       "min": 1,
       "g": 6,
@@ -13467,14 +13467,14 @@
      "team": "Brighton",
      "pos": "MID",
      "mult": 0,
-     "min": 45,
+     "min": 46,
      "xg": 0.0,
      "xa": 0.54,
      "xgc": 0.45,
      "gcn": 0,
      "csn": 0,
      "dcn": 2,
-     "xdcn": 3.2,
+     "xdcn": 3.3,
      "act": {
       "min": 1,
       "g": 0,
